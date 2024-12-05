@@ -1,0 +1,48 @@
+<!-- Quiz Scene -->
+<div id="quiz" class="container hidden">
+  <h2 class="title">Quiz</h2>
+  <div class="grid">
+    <div class="card" onclick="showScene('quizHeadAndSkull')">
+      <img
+        src="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/skull%20icon.png?v=1733415136523"
+        alt="Head and Skull"
+      />
+      <p>Head and Skull</p>
+    </div>
+    <div class="card" onclick="showScene('quizCardiovascular')">
+      <img
+      src=https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/cardio%20icon.png?v=1733415125592"
+      alt="Cardiovascular System">
+      <p>Cardiovascular</p>
+    </div>
+    <div class="card" onclick="showScene('quizReproductive')">
+      <img
+        src="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/repro%20icon.png?v=1733415124962"
+        alt="Reproductive System"
+      />
+      <p>Reproductive</p>
+    </div>
+    <div class="card">
+      <p>More to come...</p>
+    </div>
+  </div>
+  <button class="button" onclick="showScene('home')">Back to Menu</button>
+</div>
+
+<!-- Individual Quiz Scenes -->
+<div id="quizHeadAndSkull" class="container hidden">
+  <h2>Head and Skull Quiz</h2>
+  <div id="quiz-container"></div>
+  <button class="button" onclick="showScene('quiz')">Back to Quiz</button>
+</div>
+
+<div id="quizCardiovascular" class="container hidden">
+  <h2>Cardiovascular Quiz</h2>
+  <p>Placeholder for quiz questions about the cardiovascular system.</p>
+  <button class="button" onclick="showScene('quiz')">Back to Quiz</button>
+</div>
+<div id="quizReproductive" class="container hidden">
+  <h2>Reproductive System Quiz</h2>
+  <p>Placeholder for quiz questions about the reproductive system.</p>
+  <button class="button" onclick="showScene('quiz')">Back to Quiz</button>
+</div>

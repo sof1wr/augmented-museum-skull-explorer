@@ -1,33 +1,48 @@
-<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Home - Anatomy Museum</title>
-    <link rel="stylesheet" href="style.css" />
-    <script src="script.js" defer></script> <!-- Ensure the JS file exists -->
+    <title>Augmented Anatomy Museum</title>
+    <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+    <script src="https://cdn.rawgit.com/jeromeetienne/AR.js/1.6.2/aframe/build/aframe-ar.js"></script>
   </head>
   <body>
-    <div class="container">
-      <!-- Exit Button -->
+    <!-- Main Menu -->
+    <div id="home" class="container">
       <button class="exit-button" onclick="exitApp()">X</button>
-
-      <!-- Logo -->
       <div class="logo">
-        <img src="dummy-logo.png" alt="App Logo" />
+        <img
+          src="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/app%20icon.svg?v=1733417165030"
+          alt="App Logo"
+        />
       </div>
-
-      <!-- Main Title -->
       <h1 class="title">Augmented</h1>
       <p class="subtitle">ANATOMY MUSEUM</p>
+      <button class="button" onclick="showScene('ar')">AR Camera</button>
+      <button class="button" onclick="showScene('catalogue')">Catalogue</button>
+      <button class="button" onclick="showScene('quiz')">Quiz</button>
+      <button class="button" onclick="showScene('manual')">Manual</button>
+    </div>
 
-      <!-- Navigation Buttons -->
-      <nav>
-        <button class="button" onclick="navigateTo('ar.html')">AR Camera</button>
-        <button class="button" onclick="navigateTo('catalogue.html')">Catalogue</button>
-        <button class="button" onclick="navigateTo('quiz.html')">Quiz</button>
-        <button class="button" onclick="navigateTo('manual.html')">Manual</button>
-      </nav>
+    <!-- AR Camera -->
+    <div id="ar" class="container hidden">
+      <div id="arContainer"></div>
+      <button class="button" onclick="showScene('home')">Back to Menu</button>
+    </div>
+
+    <!-- Catalogue Scene -->
+    <div id="catalogue" class="container hidden">
+      <h2>Catalogue</h2>
+      <button class="button" onclick="showScene('headAndSkull')">
+        Head and Skull
+      </button>
+      <button class="button" onclick="showScene('cardiovascular')">
+        Cardiovascular System
+      </button>
+      <button class="button" onclick="showScene('reproductive')">
+        Reproductive System
+      </button>
+      <button class="button" onclick="showScene('home')">Back to Menu</button>
     </div>
   </body>
 </html>
