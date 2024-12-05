@@ -1,8 +1,7 @@
-document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
-    anchor.addEventListener('click', function(e) {
-        e.preventDefault();
-        document.querySelector(this.getAttribute('href')).scrollIntoView({
-            behavior: 'smooth'
-        });
-    });
-});
+function navigateTo(page) {
+  window.location.href = `${page}.html`;
+}
+
+function exitApp() {
+  alert('Exiting the app');
+}

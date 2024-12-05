@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home - Anatomy Museum</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script> <!-- Ensure the JS file exists -->
+  </head>
+  <body>
+    <div class="container">
+      <!-- Exit Button -->
+      <button class="exit-button" onclick="exitApp()">X</button>
+
+      <!-- Logo -->
+      <div class="logo">
+        <img src="dummy-logo.png" alt="App Logo" />
+      </div>
+
+      <!-- Main Title -->
+      <h1 class="title">Augmented</h1>
+      <p class="subtitle">ANATOMY MUSEUM</p>
+
+      <!-- Navigation Buttons -->
+      <nav>
+        <button class="button" onclick="navigateTo('ar.html')">AR Camera</button>
+        <button class="button" onclick="navigateTo('catalogue.html')">Catalogue</button>
+        <button class="button" onclick="navigateTo('quiz.html')">Quiz</button>
+        <button class="button" onclick="navigateTo('manual.html')">Manual</button>
+      </nav>
+    </div>
+  </body>
+</html>
