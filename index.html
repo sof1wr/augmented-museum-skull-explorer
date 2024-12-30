@@ -1,17 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>Hello!</title>
+    <title>GLB Skull Model</title>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <!-- import the webpage's stylesheet -->
-    <link rel="stylesheet" href="/style.css" />
+    <!-- Import A-Frame -->
     <script src="https://aframe.io/releases/0.8.0/aframe.min.js"></script>
     <script src="https://cdn.rawgit.com/jeromeetienne/AR.js/1.6.0/aframe/build/aframe-ar.js"></script>
-    <!-- import the webpage's javascript file -->
-    <script src="/script.js" defer></script>
 
     <style>
       .icon {
@@ -24,7 +21,7 @@
     </style>
   </head>
   <body>
-    <!-- Add the small icon -->
+    <!-- Add small icon -->
     <img
       class="icon"
       src="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/skull%20icon.png?v=1733415136523"
@@ -32,31 +29,23 @@
     />
 
     <a-scene embedded arjs="sourceType: webcam;">
-      <!-- Replace box with 3D model -->
+      <!-- Preload assets -->
+      <a-assets>
+        <a-asset-item id="skullModel" src="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/SKULL%203D.glb?v=1735542854531"></a-asset-item>
+      </a-assets>
+
+      <!-- Load the GLB model -->
       <a-entity
         position="0 0 0"
-        scale="0.8 0.8 0.8"
-        rotation="-90 0 0"
-        gltf-model="url(https://cdn.glitch.global/bdfcff8a-26f7-46a0-a60f-4e8c8d10d4fe/SKULL%203D.glb?v=1735542978580)"
+        scale="0.2 0.2 0.2"
+        gltf-model="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/SKULL%203D.glb?v=1735542854531"
       ></a-entity>
 
+      <!-- Marker for AR -->
       <a-marker-camera
         type="pattern"
         url="https://cdn.glitch.com/418c9d09-ea8f-42a9-a6b8-65fe2a5baa88%2Fpattern-marker%20(3).patt?1528056640776"
       ></a-marker-camera>
     </a-scene>
-
-    <p>
-      I'm your cool new webpage. Made with
-      <a href="https://glitch.com">Glitch</a>!
-    </p>
-
-    <!-- include the Glitch button to show what the webpage is about and
-          to make it easier for folks to view source and remix -->
-    <div
-      class="glitchButton"
-      style="position: fixed; top: 20px; right: 20px"
-    ></div>
-    <script src="https://button.glitch.me/button.js"></script>
   </body>
 </html>
