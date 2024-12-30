@@ -1,48 +1,38 @@
+<!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Augmented Anatomy Museum</title>
-    <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
-    <script src="https://cdn.rawgit.com/jeromeetienne/AR.js/1.6.2/aframe/build/aframe-ar.js"></script>
+    <title>Hello!</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- import the webpage's stylesheet -->
+    <link rel="stylesheet" href="/style.css" />
+    <script src="https://aframe.io/releases/0.8.0/aframe.min.js"></script>
+    <script src="https://cdn.rawgit.com/jeromeetienne/AR.js/1.6.0/aframe/build/aframe-ar.js"></script>
+    <!-- import the webpage's javascript file -->
+    <script src="/script.js" defer></script>
   </head>
   <body>
-    <!-- Main Menu -->
-    <div id="home" class="container">
-      <button class="exit-button" onclick="exitApp()">X</button>
-      <div class="logo">
-        <img
-          src="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/app%20icon.svg?v=1733417165030"
-          alt="App Logo"
-        />
-      </div>
-      <h1 class="title">Augmented</h1>
-      <p class="subtitle">ANATOMY MUSEUM</p>
-      <button class="button" onclick="showScene('ar')">AR Camera</button>
-      <button class="button" onclick="showScene('catalogue')">Catalogue</button>
-      <button class="button" onclick="showScene('quiz')">Quiz</button>
-      <button class="button" onclick="showScene('manual')">Manual</button>
-    </div>
+    <a-scene embedded arjs="sourceType: webcam;">
+      <a-box position="0 0.5 0" material="opacity: 0.5;"></a-box>
+      <a-marker-camera
+        type="pattern"
+        url="https://cdn.glitch.com/418c9d09-ea8f-42a9-a6b8-65fe2a5baa88%2Fpattern-marker%20(3).patt?1528056640776"
+      ></a-marker-camera>
+    </a-scene>
 
-    <!-- AR Camera -->
-    <div id="ar" class="container hidden">
-      <div id="arContainer"></div>
-      <button class="button" onclick="showScene('home')">Back to Menu</button>
-    </div>
+    <p>
+      I'm your cool new webpage. Made with
+      <a href="https://glitch.com">Glitch</a>!
+    </p>
 
-    <!-- Catalogue Scene -->
-    <div id="catalogue" class="container hidden">
-      <h2>Catalogue</h2>
-      <button class="button" onclick="showScene('headAndSkull')">
-        Head and Skull
-      </button>
-      <button class="button" onclick="showScene('cardiovascular')">
-        Cardiovascular System
-      </button>
-      <button class="button" onclick="showScene('reproductive')">
-        Reproductive System
-      </button>
-      <button class="button" onclick="showScene('home')">Back to Menu</button>
-    </div>
+    <!-- include the Glitch button to show what the webpage is about and
+          to make it easier for folks to view source and remix -->
+    <div
+      class="glitchButton"
+      style="position: fixed; top: 20px; right: 20px"
+    ></div>
+    <script src="https://button.glitch.me/button.js"></script>
   </body>
 </html>
