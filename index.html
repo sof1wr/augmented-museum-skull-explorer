@@ -21,30 +21,27 @@
     </style>
   </head>
   <body>
-    <!-- Add small icon -->
-    <img
-      class="icon"
-      src="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/skull%20icon.png?v=1733415136523"
-      alt="Skull Icon"
-    />
-
     <a-scene embedded arjs="sourceType: webcam;">
       <!-- Preload assets -->
       <a-assets>
-        <a-asset-item id="skullModel" src="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/SKULL%203D.glb?v=1735542854531"></a-asset-item>
+        <a-asset-item
+          id="skullModel"
+          src="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/SKULL%203D.glb?v=1735542854531"
+        ></a-asset-item>
       </a-assets>
 
       <!-- Load the GLB model -->
       <a-entity
-        position="0 0 0"
+        position="0 0.5 0"
         scale="0.2 0.2 0.2"
-        gltf-model="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/SKULL%203D.glb?v=1735542854531"
+        rotation="90 0 0"
+        gltf-model="#skullModel"
       ></a-entity>
 
       <!-- Marker for AR -->
       <a-marker-camera
         type="pattern"
-        url="https://cdn.glitch.com/418c9d09-ea8f-42a9-a6b8-65fe2a5baa88%2Fpattern-marker%20(3).patt?1528056640776"
+        url="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/pattern-Lkmkk.patt?v=1735574848369"
       ></a-marker-camera>
     </a-scene>
   </body>
