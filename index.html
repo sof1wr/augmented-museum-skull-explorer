@@ -1,237 +1,101 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>AR Camera</title>
+    <title>AR Scene with Quiz</title>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1"
+    />
     <script src="https://aframe.io/releases/0.8.0/aframe.min.js"></script>
     <script src="https://cdn.rawgit.com/jeromeetienne/AR.js/1.6.0/aframe/build/aframe-ar.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/aframe-gesture-controls/dist/aframe-gesture-controls.min.js"></script>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap"
-      rel="stylesheet"
-    />
-    <script>
-      let isPanMode = false; // Tracks the state of pan mode
-
-      function toggleLabeling() {
-        const toggle = document.getElementById("labelToggle");
-        if (toggle.checked) {
-          alert("Labeling ON (functionality pending)");
-        } else {
-          alert("Labeling OFF (functionality pending)");
-        }
-      }
-
-      function toggleInfo() {
-        const manual = document.getElementById("infoManual");
-        if (manual.style.display === "none" || manual.style.display === "") {
-          manual.style.display = "block";
-        } else {
-          manual.style.display = "none";
-        }
-      }
-
-      function togglePanMode() {
-        isPanMode = !isPanMode;
-        const message = isPanMode
-          ? "Pan mode ON. Drag the screen to pan."
-          : "Pan mode OFF. Dragging will rotate the model.";
-        alert(message);
-
-        // Update gesture-controls' mode dynamically
-        const entity = document.querySelector("[gesture-controls]");
-        entity.setAttribute(
-          "gesture-controls",
-          `enabled: ${!isPanMode}; panEnabled: ${isPanMode}`
-        );
-      }
-    </script>
     <style>
-      /* Add your CSS styles here */
       body {
         margin: 0;
-        overflow: hidden;
         font-family: "Montserrat", sans-serif;
+        background: linear-gradient(to bottom, #7c4c84, #562b5f);
+        color: #ffffff;
+        overflow: hidden;
       }
 
-      .header {
-        position: absolute;
+      .container {
+        position: fixed;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
         top: 0;
-        width: 100%;
-        background-color: #7d4b8c;
-        color: #ffd700;
+        left: 0;
+        z-index: 1000; /* Ensure it's above the AR scene */
+        background: linear-gradient(to bottom, #7c4c84, #562b5f);
         text-align: center;
-        font-size: 2rem;
-        font-weight: 700;
-        padding: 20px 0;
-        z-index: 10;
+        padding: 20px;
       }
 
-      .switch-container {
-        position: absolute;
-        top: 90px;
-        width: 100%;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 0 15px;
-        z-index: 10;
+      .container.hidden {
+        display: none;
       }
 
-      .switch-label {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        color: white;
-        font-size: 1rem;
+      .title {
+        font-size: 6vw;
+        font-weight: bold;
+        margin: -20px 0 10px;
+        color: #edb232;
       }
 
-      .switch-toggle input[type="checkbox"] {
-        width: 40px;
-        height: 20px;
-        appearance: none;
-        background: #ccc;
-        border-radius: 10px;
-        position: relative;
-        cursor: pointer;
-        outline: none;
-        transition: 0.2s ease-in-out;
-      }
-
-      .switch-toggle input[type="checkbox"]:checked {
-        background: #ffd700;
-      }
-
-      .switch-toggle input[type="checkbox"]::before {
-        content: "";
-        position: absolute;
-        width: 16px;
-        height: 16px;
-        border-radius: 50%;
-        background: white;
-        top: 2px;
-        left: 2px;
-        transition: 0.2s ease-in-out;
-      }
-
-      .switch-toggle input[type="checkbox"]:checked::before {
-        left: 22px;
-      }
-
-      .info-button {
-        background-color: #f8c8dc;
+      .button,
+      .small-button {
+        margin: 10px 0;
+        padding: 12px 20px;
+        width: 80%;
+        max-width: 300px;
+        background: #e8b1f2;
+        color: #562b5f;
         border: none;
-        border-radius: 50%;
-        width: 40px;
-        height: 40px;
-        font-size: 1.5rem;
-        text-align: center;
-        line-height: 40px;
+        border-radius: 25px;
+        font-size: 4vw;
+        font-weight: bold;
         cursor: pointer;
         box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
       }
 
-      .info-button:hover {
-        background-color: #f4a3c1;
+      .button:hover,
+      .small-button:hover {
+        transform: scale(1.05);
       }
 
-      .info-manual {
-        position: absolute;
-        top: 150px;
+      .quiz-button {
+        position: fixed;
+        bottom: 15px;
         left: 50%;
         transform: translateX(-50%);
-        background-color: #fff;
-        border: 2px solid #7d4b8c;
-        border-radius: 10px;
-        padding: 20px;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-        z-index: 20;
-        display: none;
-        width: 80%;
-        text-align: center;
-        font-size: 1rem;
-        line-height: 1.5;
-      }
-      
-            .quiz-button,
-      .video-button {
-        position: fixed;
-        bottom: 80px;
-        width: 45%;
-        max-width: 150px;
-        font-size: 4vw;
-        padding: 12px;
-        background: #562b5f;
-        color: white;
-        border-radius: 20px;
-        border: none;
-        cursor: pointer;
         z-index: 1000;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        padding: 12px 20px;
+        font-size: 5vw;
+        border-radius: 25px;
+        background: #562b5f;
+        color: #ffffff;
       }
 
-      .pan-button {
-        background-color: #f8c8dc;
-        border: none;
-        border-radius: 50%;
-        width: 40px;
-        height: 40px;
-        font-size: 1rem;
-        text-align: center;
-        line-height: 40px;
-        cursor: pointer;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-      }
-
-      .controls {
-        position: absolute;
-        bottom: 20px;
-        width: 100%;
-        text-align: center;
-        z-index: 10;
-      }
-
-      .controls button {
-        margin: 0 10px;
-        background-color: #f8c8dc;
-        border: none;
-        border-radius: 20px;
-        padding: 10px 20px;
-        font-size: 1rem;
-        cursor: pointer;
-      }
-
-      .controls button:hover {
-        background-color: #f4a3c1;
+      a-scene {
+        width: 100vw;
+        height: 100vh;
+        position: relative;
+        z-index: 1; /* Keep AR scene behind other elements */
       }
     </style>
   </head>
   <body>
-    <div class="header">AR Camera</div>
-
-    <div class="switch-container">
-      <button class="info-button" onclick="toggleInfo()">¡</button>
-      <label class="switch-label">
-        <span>Label</span>
-        <div class="switch-toggle">
-          <input id="labelToggle" type="checkbox" onchange="toggleLabeling()" />
-        </div>
-      </label>
-      <button class="pan-button" onclick="togglePanMode()">Pan</button>
-    </div>
-
-    <div id="infoManual" class="info-manual">
-      <p><strong>Gesture Manual:</strong></p>
-      <ul>
-        <li>Rotate: Touch and drag the model.</li>
-        <li>Zoom: Pinch in or out with two fingers.</li>
-        <li>Pan: Turn on the pan mode and drag the screen.</li>
-      </ul>
-    </div>
-
-    <a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false;">
+    <!-- AR Scene -->
+    <a-scene
+      id="ar-scene"
+      embedded
+      arjs="sourceType: webcam; debugUIEnabled: false;"
+    >
       <a-marker-camera
+        id="marker-camera"
         type="pattern"
         url="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/418c9d09-ea8f-42a9-a6b8-65fe2a5baa88_pattern-marker%20(3).patt?v=1735575308399"
       >
@@ -240,14 +104,153 @@
           position="0 0.5 0"
           scale="0.3 0.3 0.3"
           rotation="-90 0 0"
-          gesture-controls="enabled: true; panEnabled: false; rotateEnabled: true; zoomEnabled: true"
-        ></a-entity>
+        >
+        </a-entity>
       </a-marker-camera>
     </a-scene>
 
-    <div class="controls">
-      <button onclick="alert('Quiz Coming Soon')">Quiz</button>
-      <button onclick="alert('Video Coming Soon')">Video</button>
+    <!-- Quiz Button -->
+    <button class="quiz-button" onclick="showScene('quiz-section')">
+      Quiz
+    </button>
+
+    <!-- Quiz Section -->
+    <div id="quiz-section" class="container hidden">
+      <h2 class="title">Choose a Quiz Section</h2>
+      <button class="button" onclick="startQuiz('facial')">
+        Facial Expressions
+      </button>
+      <button class="button" onclick="startQuiz('skull')">Skull</button>
+      <button class="button" onclick="startQuiz('vein')">Vein</button>
+      <button class="button" onclick="startQuiz('challenge')">
+        Challenge Mode
+      </button>
+      <button class="small-button" onclick="showScene('home')">
+        Back to Menu
+      </button>
     </div>
+
+    <!-- Quiz Scene -->
+    <div id="quiz" class="container hidden">
+      <h2 class="question-header" id="question-header">Question 1</h2>
+      <p id="question-text"></p>
+      <div id="options-container"></div>
+      <button class="button" id="next-button" onclick="nextQuestion()">
+        Next
+      </button>
+    </div>
+
+    <!-- Result Scene -->
+    <div id="result" class="container hidden">
+      <h2 class="title">Quiz Results</h2>
+      <p class="score" id="result-score"></p>
+      <p class="result-message" id="result-message"></p>
+      <button class="small-button" onclick="showScene('home')">
+        Back to Menu
+      </button>
+      <button class="small-button" onclick="selectQuizSection()">
+        Choose Another Section
+      </button>
+    </div>
+
+    <script>
+      const quizData = {
+        facial: [{ question: "What muscle is labeled around the lips?", options: ["Masseter", "Orbicularis oculi", "Orbicularis oris", "Buccinator"], correct: 2 },
+          { question: "What muscle is labeled covering the cheek?", options: ["Buccinator", "Masseter", "Orbicularis oris", "Zygomaticus major"], correct: 0 },
+        ],
+        skull: [
+          { question: "What is the labeled opening below the orbit?", options: ["Infraorbital foramen", "Supraorbital foramen", "Mental foramen", "Zygomatic foramen"], correct: 0 },
+          { question: "What is the labeled bone forming the lower jaw?", options: ["Mandible", "Maxilla", "Zygomatic bone", "Nasal bone"], correct: 0 },
+        ],
+        vein: [
+          { question: "What structure connects the angular and supratrochlear veins?", options: ["Supraorbital vein", "Deep facial vein", "Retromandibular vein", "Facial vein"], correct: 0 },
+          { question: "Which vein runs along the mandibular region?", options: ["Facial vein", "Retromandibular vein", "Deep facial vein", "Mastoid emissary vein"], correct: 1 },
+        ],
+        challenge: [],
+      };
+
+      let currentQuiz = [];
+      let currentQuestionIndex = 0;
+      let correctAnswers = 0;
+
+      function showScene(scene) {
+        document.querySelectorAll('.container').forEach(el => el.classList.add('hidden'));
+        if (scene === 'home') {
+          document.getElementById('ar-scene').style.visibility = 'visible';
+        } else {
+          document.getElementById('ar-scene').style.visibility = 'hidden';
+          document.getElementById(scene).classList.remove('hidden');
+        }
+      }
+
+      function startQuiz(section) {
+        currentQuiz = section === 'challenge'
+          ? [...quizData.facial, ...quizData.skull, ...quizData.vein]
+          : quizData[section];
+        currentQuestionIndex = 0;
+        correctAnswers = 0;
+        loadQuestion();
+        showScene('quiz');
+      }
+
+      function loadQuestion() {
+        const question = currentQuiz[currentQuestionIndex];
+        document.getElementById("question-header").textContent = Question ${currentQuestionIndex + 1};
+        document.getElementById("question-text").textContent = question.question;
+
+        const optionsContainer = document.getElementById("options-container");
+        optionsContainer.innerHTML = "";
+
+        question.options.forEach((option, index) => {
+          const button = document.createElement("button");
+          button.classList.add("button");
+          button.textContent = option;
+          button.onclick = () => handleAnswer(index);
+          optionsContainer.appendChild(button);
+        });
+
+        document.getElementById("next-button").style.display = "none";
+      }
+
+      function handleAnswer(selectedIndex) {
+        const question = currentQuiz[currentQuestionIndex];
+        const buttons = document.querySelectorAll("#options-container .button");
+
+        buttons.forEach((button, index) => {
+          button.disabled = true;
+          button.style.backgroundColor = index === question.correct ? "green" : "red";
+        });
+
+        if (selectedIndex === question.correct) correctAnswers++;
+        document.getElementById("next-button").style.display = "block";
+      }
+
+      function nextQuestion() {
+        currentQuestionIndex++;
+        if (currentQuestionIndex < currentQuiz.length) {
+          loadQuestion();
+        } else {
+          showResults();
+        }
+      }
+
+      function showResults() {
+        const resultMessage = document.getElementById("result-message");
+        const resultScore = document.getElementById("result-score");
+
+        const totalQuestions = currentQuiz.length;
+        const scorePercentage = Math.round((correctAnswers / totalQuestions) * 100);
+
+        resultScore.textContent = Score: ${scorePercentage}%;
+        resultMessage.textContent =
+          correctAnswers === totalQuestions
+            ? "🎉 Amazing work! Perfect score!"
+            : correctAnswers >= totalQuestions / 2
+            ? "👏 Great effort! Keep practicing!"
+            : "💪 Don’t worry! You’ll ace it next time!";
+
+        showScene('result');
+      }
+    </script>
   </body>
 </html>
