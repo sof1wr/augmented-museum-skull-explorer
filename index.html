@@ -1,26 +1,235 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>AR Scene</title>
+    <title>AR Camera</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script src="https://aframe.io/releases/0.8.0/aframe.min.js"></script>
     <script src="https://cdn.rawgit.com/jeromeetienne/AR.js/1.6.0/aframe/build/aframe-ar.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      function toggleLabeling() {
+        const toggle = document.getElementById("labelToggle");
+        if (toggle.checked) {
+          alert("Labeling ON (functionality pending)");
+        } else {
+          alert("Labeling OFF (functionality pending)");
+        }
+      }
+
+      function toggleInfo() {
+        const manual = document.getElementById("infoManual");
+        if (manual.style.display === "none" || manual.style.display === "") {
+          manual.style.display = "block";
+        } else {
+          manual.style.display = "none";
+        }
+      }
+
+      function togglePanMode() {
+        alert("Pan mode toggled (functionality pending)");
+      }
+    </script>
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+        font-family: "Montserrat", sans-serif;
+      }
+
+      .header {
+        position: absolute;
+        top: 0;
+        width: 100%;
+        background-color: #7d4b8c;
+        color: #ffd700;
+        text-align: center;
+        font-size: 2rem;
+        font-weight: 700;
+        padding: 20px 0;
+        z-index: 10;
+      }
+
+      .switch-container {
+        position: absolute;
+        top: 90px;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 15px;
+        z-index: 10;
+      }
+
+      .switch-label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: white;
+        font-size: 1rem;
+      }
+
+      .switch-toggle input[type="checkbox"] {
+        width: 40px;
+        height: 20px;
+        appearance: none;
+        background: #ccc;
+        border-radius: 10px;
+        position: relative;
+        cursor: pointer;
+        outline: none;
+        transition: 0.2s ease-in-out;
+      }
+
+      .switch-toggle input[type="checkbox"]:checked {
+        background: #ffd700;
+      }
+
+      .switch-toggle input[type="checkbox"]::before {
+        content: "";
+        position: absolute;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: white;
+        top: 2px;
+        left: 2px;
+        transition: 0.2s ease-in-out;
+      }
+
+      .switch-toggle input[type="checkbox"]:checked::before {
+        left: 22px;
+      }
+
+      .info-button {
+        background-color: #f8c8dc;
+        border: none;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        font-size: 1.5rem;
+        text-align: center;
+        line-height: 40px;
+        cursor: pointer;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+      }
+
+      .info-button:hover {
+        background-color: #f4a3c1;
+      }
+
+      .info-manual {
+        position: absolute;
+        top: 150px;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: #fff;
+        border: 2px solid #7d4b8c;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        z-index: 20;
+        display: none;
+        width: 80%;
+        text-align: center;
+        font-size: 1rem;
+        line-height: 1.5;
+      }
+
+      .pan-button {
+        background-color: #f8c8dc;
+        border: none;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+        text-align: center;
+        line-height: 40px;
+        cursor: pointer;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+      }
+
+      .pan-button:hover {
+        background-color: #f4a3c1;
+      }
+
+      .controls {
+        position: absolute;
+        bottom: 20px;
+        width: 100%;
+        text-align: center;
+        z-index: 10;
+      }
+
+      .controls button {
+        margin: 0 10px;
+        background-color: #f8c8dc;
+        border: none;
+        border-radius: 20px;
+        padding: 10px 20px;
+        font-size: 1rem;
+        cursor: pointer;
+      }
+
+      .controls button:hover {
+        background-color: #f4a3c1;
+      }
+    </style>
   </head>
   <body>
+    <!-- Header -->
+    <div class="header">AR Camera</div>
+
+    <!-- Switch Container -->
+    <div class="switch-container">
+      <!-- Info Button -->
+      <button class="info-button" onclick="toggleInfo()">¡</button>
+
+      <!-- Label Toggle -->
+      <label class="switch-label">
+        <span>Label</span>
+        <div class="switch-toggle">
+          <input id="labelToggle" type="checkbox" onchange="toggleLabeling()" />
+        </div>
+      </label>
+
+      <!-- Pan Button -->
+      <button class="pan-button" onclick="togglePanMode()">Pan</button>
+    </div>
+
+    <!-- Info Manual Popup -->
+    <div id="infoManual" class="info-manual">
+      <p><strong>Gesture Manual:</strong></p>
+      <ul>
+        <li>Rotate: Touch and drag the model.</li>
+        <li>Zoom: Pinch in or out with two fingers.</li>
+        <li>Pan: Turn on the pan mode and drag the screen.</li>
+      </ul>
+    </div>
+
+    <!-- AR Scene -->
     <a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false;">
       <a-marker-camera
         type="pattern"
         url="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/418c9d09-ea8f-42a9-a6b8-65fe2a5baa88_pattern-marker%20(3).patt?v=1735575308399"
       >
-        <!-- Load your custom 3D model -->
-        <a-entity 
-          gltf-model="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/SKULL%203D.glb?v=1735542854531" 
-          position="0 0.5 0" 
+        <a-entity
+          gltf-model="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/SKULL%203D.glb?v=1735542854531"
+          position="0 0.5 0"
           scale="0.3 0.3 0.3"
-          rotation="-90 0 0">
-        </a-entity>
+          rotation="-90 0 0"
+          gesture-controls
+        ></a-entity>
       </a-marker-camera>
     </a-scene>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button onclick="alert('Quiz Coming Soon')">Quiz</button>
+      <button onclick="alert('Video Coming Soon')">Video</button>
+    </div>
   </body>
 </html>
