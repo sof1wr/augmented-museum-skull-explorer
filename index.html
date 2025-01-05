@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>AR Scene with Enhanced Rotation</title>
+    <title>AR Scene with Scaling and Rotation</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
@@ -30,7 +30,6 @@
         type="pattern"
         url="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/marker.patt?v=1736055265031"
       >
-        <!-- Skull Model -->
         <a-entity
           id="skull-model"
           gltf-model="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/asset.glb?v=1736055281951"
@@ -46,7 +45,6 @@
         type="pattern"
         url="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/418c9d09-ea8f-42a9-a6b8-65fe2a5baa88_pattern-marker%20(3).patt?v=1735575308399"
       >
-        <!-- A-Box -->
         <a-box
           id="box"
           position="0 0.5 0"
@@ -71,62 +69,80 @@
         });
       });
 
-      // Variables for rotation
-      let activeModel = null;
-      let rotation = { x: 0, y: 0, z: 0 };
-
-      // Listen for click events to select the model
-      document.querySelectorAll(".interactive").forEach((model) => {
-        model.addEventListener("click", () => {
-          activeModel = model;
-          const currentRotation = activeModel.getAttribute("rotation");
-          rotation.x = currentRotation.x;
-          rotation.y = currentRotation.y;
-          rotation.z = currentRotation.z;
-        });
-      });
-
       // Gesture Handling
-      const scene = document.querySelector("a-scene");
-      const hammer = new Hammer(scene);
+      const models = document.querySelectorAll(".interactive");
 
-      // Drag to Rotate
-      hammer.get("pan").set({ direction: Hammer.DIRECTION_ALL });
-      hammer.on("panmove", (ev) => {
-        if (activeModel) {
-          const deltaX = ev.deltaX * 0.2; // Horizontal drag affects Y-axis
-          const deltaY = ev.deltaY * 0.2; // Vertical drag affects X-axis
-          activeModel.setAttribute("rotation", {
-            x: rotation.x - deltaY,
-            y: rotation.y + deltaX,
-            z: rotation.z,
-          });
-        }
-      });
+      models.forEach((model) => {
+        let initialRotation = { x: 0, y: 0 }; // Store initial rotation
+        let isDragging = false;
+        let lastMousePosition = { x: 0, y: 0 };
 
-      hammer.on("panend", (ev) => {
-        if (activeModel) {
-          rotation.x -= ev.deltaY * 0.2;
-          rotation.y += ev.deltaX * 0.2;
-        }
-      });
+        // Hammer.js for Pinch and Rotate
+        const hammer = new Hammer(model);
+        hammer.get("pinch").set({ enable: true });
+        hammer.get("rotate").set({ enable: true });
 
-      // Pinch-Twist to Rotate
-      hammer.get("rotate").set({ enable: true });
-      hammer.on("rotatemove", (ev) => {
-        if (activeModel) {
-          activeModel.setAttribute("rotation", {
-            x: rotation.x,
-            y: rotation.y + ev.rotation,
-            z: rotation.z,
-          });
-        }
-      });
+        // Pinch and Rotate
+        hammer.on("rotatemove", (ev) => {
+          const newRotationY = initialRotation.y + ev.rotation;
+          model.setAttribute("rotation", `-90 ${newRotationY} 0`);
+        });
 
-      hammer.on("rotateend", (ev) => {
-        if (activeModel) {
-          rotation.y += ev.rotation;
-        }
+        hammer.on("rotateend", (ev) => {
+          initialRotation.y += ev.rotation;
+        });
+
+        // Drag-to-Rotate with Mouse
+        model.addEventListener("mousedown", (e) => {
+          isDragging = true;
+          lastMousePosition = { x: e.clientX, y: e.clientY };
+        });
+
+        window.addEventListener("mousemove", (e) => {
+          if (!isDragging) return;
+
+          const deltaX = e.clientX - lastMousePosition.x;
+          const deltaY = e.clientY - lastMousePosition.y;
+
+          initialRotation.y += deltaX * 0.5;
+          initialRotation.x -= deltaY * 0.5;
+
+          model.setAttribute("rotation", `${initialRotation.x} ${initialRotation.y} 0`);
+          lastMousePosition = { x: e.clientX, y: e.clientY };
+        });
+
+        window.addEventListener("mouseup", () => {
+          isDragging = false;
+        });
+
+        // Drag-to-Rotate with Touch
+        model.addEventListener("touchstart", (e) => {
+          isDragging = true;
+          lastMousePosition = {
+            x: e.touches[0].clientX,
+            y: e.touches[0].clientY,
+          };
+        });
+
+        window.addEventListener("touchmove", (e) => {
+          if (!isDragging || e.touches.length !== 1) return;
+
+          const deltaX = e.touches[0].clientX - lastMousePosition.x;
+          const deltaY = e.touches[0].clientY - lastMousePosition.y;
+
+          initialRotation.y += deltaX * 0.5;
+          initialRotation.x -= deltaY * 0.5;
+
+          model.setAttribute("rotation", `${initialRotation.x} ${initialRotation.y} 0`);
+          lastMousePosition = {
+            x: e.touches[0].clientX,
+            y: e.touches[0].clientY,
+          };
+        });
+
+        window.addEventListener("touchend", () => {
+          isDragging = false;
+        });
       });
     </script>
   </body>
