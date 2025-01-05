@@ -80,14 +80,14 @@
         hammer.get("rotate").set({ enable: true });
         hammer.get("pan").set({ enable: true, direction: Hammer.DIRECTION_ALL });
 
-        // Handle pinch-twist rotation
+        // Handle pinch-twist rotation (slower multiplier)
         hammer.on("rotatemove", (ev) => {
           const currentRotation = model.getAttribute("rotation");
-          const newRotationY = currentRotation.y + ev.rotation * 0.02; // Reduced multiplier for slower rotation
+          const newRotationY = currentRotation.y + ev.rotation * 0.01; // Reduced multiplier for slower rotation
           model.setAttribute("rotation", `${currentRotation.x} ${newRotationY} ${currentRotation.z}`);
         });
 
-        // Handle single-finger swipe for logical rotation
+        // Handle single-finger swipe for logical and smoother rotation
         hammer.on("panstart", (ev) => {
           isDragging = true;
           lastTouchPosition = { x: ev.center.x, y: ev.center.y };
@@ -101,14 +101,9 @@
             const currentRotation = model.getAttribute("rotation");
 
             // Logical rotation mapping:
-            // - Swiping right increases rotation on the Y-axis (horizontal rotation)
-            // - Swiping left decreases rotation on the Y-axis
-            // - Swiping up increases rotation on the X-axis (vertical rotation)
-            // - Swiping down decreases rotation on the X-axis
-            // - Diagonal movement affects Z-axis (for a logical spin effect)
-            const newRotationX = currentRotation.x - deltaY * 0.1; // Inverted Y for logical up/down
-            const newRotationY = currentRotation.y + deltaX * 0.1; // X for logical left/right
-            const newRotationZ = currentRotation.z + (deltaX - deltaY) * 0.05; // Diagonal spin effect
+            const newRotationX = currentRotation.x - deltaY * 0.2; // Faster vertical rotation
+            const newRotationY = currentRotation.y + deltaX * 0.2; // Faster horizontal rotation
+            const newRotationZ = currentRotation.z + (deltaX - deltaY) * 0.1; // Diagonal spin effect
 
             model.setAttribute(
               "rotation",
@@ -117,6 +112,7 @@
 
             lastTouchPosition = { x: ev.center.x, y: ev.center.y };
           }
+        });
 
         hammer.on("panend", () => {
           isDragging = false;
