@@ -75,11 +75,10 @@
       models.forEach((model) => {
         let isDragging = false;
         let lastTouchPosition = { x: 0, y: 0 };
-        let initialRotation = model.getAttribute("rotation");
 
-        // Attach Hammer.js to the scene element
         const hammer = new Hammer(document.querySelector("a-scene"));
         hammer.get("rotate").set({ enable: true });
+        hammer.get("pan").set({ enable: true, direction: Hammer.DIRECTION_ALL });
 
         // Handle pinch-twist rotation
         hammer.on("rotatemove", (ev) => {
@@ -88,6 +87,40 @@
           model.setAttribute("rotation", `${currentRotation.x} ${newRotationY} ${currentRotation.z}`);
         });
 
+        // Handle single-finger swipe for logical rotation
+        hammer.on("panstart", (ev) => {
+          isDragging = true;
+          lastTouchPosition = { x: ev.center.x, y: ev.center.y };
+        });
+
+        hammer.on("panmove", (ev) => {
+          if (isDragging) {
+            const deltaX = ev.center.x - lastTouchPosition.x;
+            const deltaY = ev.center.y - lastTouchPosition.y;
+
+            const currentRotation = model.getAttribute("rotation");
+
+            // Logical rotation mapping:
+            // - Swiping right increases rotation on the Y-axis (horizontal rotation)
+            // - Swiping left decreases rotation on the Y-axis
+            // - Swiping up increases rotation on the X-axis (vertical rotation)
+            // - Swiping down decreases rotation on the X-axis
+            // - Diagonal movement affects Z-axis (for a logical spin effect)
+            const newRotationX = currentRotation.x - deltaY * 0.1; // Inverted Y for logical up/down
+            const newRotationY = currentRotation.y + deltaX * 0.1; // X for logical left/right
+            const newRotationZ = currentRotation.z + (deltaX - deltaY) * 0.05; // Diagonal spin effect
+
+            model.setAttribute(
+              "rotation",
+              `${newRotationX.toFixed(2)} ${newRotationY.toFixed(2)} ${newRotationZ.toFixed(2)}`
+            );
+
+            lastTouchPosition = { x: ev.center.x, y: ev.center.y };
+          }
+
+        hammer.on("panend", () => {
+          isDragging = false;
+        });
       });
     </script>
   </body>
