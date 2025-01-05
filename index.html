@@ -21,12 +21,12 @@
       embedded
       arjs="sourceType: webcam; debugUIEnabled: false; trackingMethod: best; smooth: true; smoothCount: 5; smoothTolerance: 0.01; smoothThreshold: 2;"
     >
-      <!-- Existing marker with 3D model -->
       <a-marker-camera
         type="pattern"
         url="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/marker.patt?v=1736055265031"
         emitevents="true"
       >
+        <!-- 3D model -->
         <a-entity
           id="model"
           gltf-model="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/asset.glb?v=1736055281951"
@@ -36,68 +36,6 @@
         >
         </a-entity>
       </a-marker-camera>
-
-      <!-- New marker with a-box -->
-      <a-marker-camera
-        type="pattern"
-        url="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/418c9d09-ea8f-42a9-a6b8-65fe2a5baa88_pattern-marker%20(3).patt?v=1735575308399"
-        emitevents="true"
-      >
-        <a-box
-          id="box"
-          position="0 0.5 0"
-          rotation="0 45 0"
-          color="#4CC3D9"
-          scale="0.5 0.5 0.5"
-        ></a-box>
-      </a-marker-camera>
     </a-scene>
-
-    <script>
-      const model = document.querySelector("#model");
-      const panToggle = document.querySelector("#pan-toggle");
-      const hammer = new Hammer(document.body);
-
-      let panMode = false;
-
-      // Toggle pan mode
-      panToggle.addEventListener("click", () => {
-        panMode = !panMode;
-        panToggle.textContent = panMode ? "Disable Pan" : "Enable Pan";
-      });
-
-      // Handle gestures
-      hammer.get("pan").set({ direction: Hammer.DIRECTION_ALL });
-      hammer.get("pinch").set({ enable: true });
-
-      hammer.on("pan", (ev) => {
-        if (panMode) {
-          // Pan Mode: Move the model's position
-          const position = model.getAttribute("position");
-          position.x += ev.deltaX * 0.001; // Adjust sensitivity as needed
-          position.y -= ev.deltaY * 0.001;
-          model.setAttribute("position", position);
-        } else {
-          // Rotation Mode: Rotate the model
-          const rotation = model.getAttribute("rotation");
-          if (ev.direction === Hammer.DIRECTION_LEFT) rotation.y += 2;
-          if (ev.direction === Hammer.DIRECTION_RIGHT) rotation.y -= 2;
-          if (ev.direction === Hammer.DIRECTION_UP) rotation.x += 2;
-          if (ev.direction === Hammer.DIRECTION_DOWN) rotation.x -= 2;
-          model.setAttribute("rotation", rotation);
-        }
-      });
-
-      hammer.on("pinch", (ev) => {
-        // Scale the model
-        const scale = model.getAttribute("scale");
-        const newScale = ev.scale * 0.5; // Adjust base scale factor as needed
-        model.setAttribute("scale", {
-          x: newScale,
-          y: newScale,
-          z: newScale,
-        });
-      });
-    </script>
   </body>
 </html>
