@@ -73,9 +73,9 @@
       const models = document.querySelectorAll(".interactive");
 
       models.forEach((model) => {
-        let initialRotation = { x: 0, y: 0 };
         let isDragging = false;
-        let lastMousePosition = { x: 0, y: 0 };
+        let lastTouchPosition = { x: 0, y: 0 };
+        let initialRotation = model.getAttribute("rotation");
 
         // Attach Hammer.js to the scene element
         const hammer = new Hammer(document.querySelector("a-scene"));
@@ -84,7 +84,7 @@
         // Handle pinch-twist rotation
         hammer.on("rotatemove", (ev) => {
           const currentRotation = model.getAttribute("rotation");
-          const newRotationY = currentRotation.y + ev.rotation * 0.05; // Reduced multiplier for slower rotation
+          const newRotationY = currentRotation.y + ev.rotation * 0.02; // Reduced multiplier for slower rotation
           model.setAttribute("rotation", `${currentRotation.x} ${newRotationY} ${currentRotation.z}`);
         });
 
@@ -92,25 +92,25 @@
         model.addEventListener("touchstart", (e) => {
           if (e.touches.length === 1) {
             isDragging = true;
-            lastMousePosition = {
+            lastTouchPosition = {
               x: e.touches[0].clientX,
               y: e.touches[0].clientY,
             };
+            initialRotation = model.getAttribute("rotation");
           }
         });
 
         window.addEventListener("touchmove", (e) => {
           if (!isDragging || e.touches.length !== 1) return;
 
-          const deltaX = e.touches[0].clientX - lastMousePosition.x;
-          const deltaY = e.touches[0].clientY - lastMousePosition.y;
+          const deltaX = e.touches[0].clientX - lastTouchPosition.x;
+          const deltaY = e.touches[0].clientY - lastTouchPosition.y;
 
-          const currentRotation = model.getAttribute("rotation");
-          const newRotationX = currentRotation.x - deltaY * 0.2; // Adjust drag speed
-          const newRotationY = currentRotation.y + deltaX * 0.2; // Adjust drag speed
+          const newRotationX = parseFloat(initialRotation.x) - deltaY * 0.1; // Adjust drag speed
+          const newRotationY = parseFloat(initialRotation.y) + deltaX * 0.1; // Adjust drag speed
 
-          model.setAttribute("rotation", `${newRotationX} ${newRotationY} ${currentRotation.z}`);
-          lastMousePosition = {
+          model.setAttribute("rotation", `${newRotationX} ${newRotationY} ${initialRotation.z}`);
+          lastTouchPosition = {
             x: e.touches[0].clientX,
             y: e.touches[0].clientY,
           };
