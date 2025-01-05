@@ -73,55 +73,30 @@
       const models = document.querySelectorAll(".interactive");
 
       models.forEach((model) => {
-        let initialRotation = { x: 0, y: 0 }; // Store initial rotation
+        let initialRotation = { x: 0, y: 0 };
         let isDragging = false;
         let lastMousePosition = { x: 0, y: 0 };
 
-        // Hammer.js for Pinch and Rotate
-        const hammer = new Hammer(model);
-        hammer.get("pinch").set({ enable: true });
+        // Attach Hammer.js to the scene element
+        const hammer = new Hammer(document.querySelector("a-scene"));
         hammer.get("rotate").set({ enable: true });
 
-        // Pinch and Rotate
+        // Handle pinch-twist rotation
         hammer.on("rotatemove", (ev) => {
-          const newRotationY = initialRotation.y + ev.rotation;
-          model.setAttribute("rotation", `-90 ${newRotationY} 0`);
-        });
-
-        hammer.on("rotateend", (ev) => {
-          initialRotation.y += ev.rotation;
-        });
-
-        // Drag-to-Rotate with Mouse
-        model.addEventListener("mousedown", (e) => {
-          isDragging = true;
-          lastMousePosition = { x: e.clientX, y: e.clientY };
-        });
-
-        window.addEventListener("mousemove", (e) => {
-          if (!isDragging) return;
-
-          const deltaX = e.clientX - lastMousePosition.x;
-          const deltaY = e.clientY - lastMousePosition.y;
-
-          initialRotation.y += deltaX * 0.5;
-          initialRotation.x -= deltaY * 0.5;
-
-          model.setAttribute("rotation", `${initialRotation.x} ${initialRotation.y} 0`);
-          lastMousePosition = { x: e.clientX, y: e.clientY };
-        });
-
-        window.addEventListener("mouseup", () => {
-          isDragging = false;
+          const currentRotation = model.getAttribute("rotation");
+          const newRotationY = currentRotation.y + ev.rotation * 0.05; // Reduced multiplier for slower rotation
+          model.setAttribute("rotation", `${currentRotation.x} ${newRotationY} ${currentRotation.z}`);
         });
 
         // Drag-to-Rotate with Touch
         model.addEventListener("touchstart", (e) => {
-          isDragging = true;
-          lastMousePosition = {
-            x: e.touches[0].clientX,
-            y: e.touches[0].clientY,
-          };
+          if (e.touches.length === 1) {
+            isDragging = true;
+            lastMousePosition = {
+              x: e.touches[0].clientX,
+              y: e.touches[0].clientY,
+            };
+          }
         });
 
         window.addEventListener("touchmove", (e) => {
@@ -130,10 +105,11 @@
           const deltaX = e.touches[0].clientX - lastMousePosition.x;
           const deltaY = e.touches[0].clientY - lastMousePosition.y;
 
-          initialRotation.y += deltaX * 0.5;
-          initialRotation.x -= deltaY * 0.5;
+          const currentRotation = model.getAttribute("rotation");
+          const newRotationX = currentRotation.x - deltaY * 0.2; // Adjust drag speed
+          const newRotationY = currentRotation.y + deltaX * 0.2; // Adjust drag speed
 
-          model.setAttribute("rotation", `${initialRotation.x} ${initialRotation.y} 0`);
+          model.setAttribute("rotation", `${newRotationX} ${newRotationY} ${currentRotation.z}`);
           lastMousePosition = {
             x: e.touches[0].clientX,
             y: e.touches[0].clientY,
