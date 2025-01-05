@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>AR Scene with Scaling and Rotation</title>
+    <title>AR Scene with Enhanced Rotation</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
@@ -71,26 +71,62 @@
         });
       });
 
-      // Pinch-Twist Rotation Feature
-      const models = document.querySelectorAll(".interactive");
-      models.forEach((model) => {
-        const hammer = new Hammer.Manager(model);
+      // Variables for rotation
+      let activeModel = null;
+      let rotation = { x: 0, y: 0, z: 0 };
 
-        // Add pinch and rotate recognizers
-        const pinch = new Hammer.Pinch();
-        const rotate = new Hammer.Rotate();
-        hammer.add([pinch, rotate]);
-
-        let initialRotation = 0;
-
-        hammer.on("rotatemove", (ev) => {
-          const rotation = initialRotation + ev.rotation;
-          model.setAttribute("rotation", `-90 ${rotation} 0`);
+      // Listen for click events to select the model
+      document.querySelectorAll(".interactive").forEach((model) => {
+        model.addEventListener("click", () => {
+          activeModel = model;
+          const currentRotation = activeModel.getAttribute("rotation");
+          rotation.x = currentRotation.x;
+          rotation.y = currentRotation.y;
+          rotation.z = currentRotation.z;
         });
+      });
 
-        hammer.on("rotateend", (ev) => {
-          initialRotation += ev.rotation;
-        });
+      // Gesture Handling
+      const scene = document.querySelector("a-scene");
+      const hammer = new Hammer(scene);
+
+      // Drag to Rotate
+      hammer.get("pan").set({ direction: Hammer.DIRECTION_ALL });
+      hammer.on("panmove", (ev) => {
+        if (activeModel) {
+          const deltaX = ev.deltaX * 0.2; // Horizontal drag affects Y-axis
+          const deltaY = ev.deltaY * 0.2; // Vertical drag affects X-axis
+          activeModel.setAttribute("rotation", {
+            x: rotation.x - deltaY,
+            y: rotation.y + deltaX,
+            z: rotation.z,
+          });
+        }
+      });
+
+      hammer.on("panend", (ev) => {
+        if (activeModel) {
+          rotation.x -= ev.deltaY * 0.2;
+          rotation.y += ev.deltaX * 0.2;
+        }
+      });
+
+      // Pinch-Twist to Rotate
+      hammer.get("rotate").set({ enable: true });
+      hammer.on("rotatemove", (ev) => {
+        if (activeModel) {
+          activeModel.setAttribute("rotation", {
+            x: rotation.x,
+            y: rotation.y + ev.rotation,
+            z: rotation.z,
+          });
+        }
+      });
+
+      hammer.on("rotateend", (ev) => {
+        if (activeModel) {
+          rotation.y += ev.rotation;
+        }
       });
     </script>
   </body>
