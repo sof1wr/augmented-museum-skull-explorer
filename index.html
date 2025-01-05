@@ -136,51 +136,6 @@
           isDragging = false;
         });
       });
-
-      // Add event listeners to markers
-      document.querySelectorAll("a-marker").forEach((marker) => {
-        const markerId = marker.getAttribute("id");
-        const model = marker.querySelector(".interactive");
-
-        let isModelFollowingCamera = false; // Track if the model is following the camera
-
-        marker.addEventListener("markerFound", () => {
-          console.log(`${markerId} detected`);
-          model.setAttribute("visible", "true");
-          isModelFollowingCamera = false; // Stop following the camera
-        });
-
-        marker.addEventListener("markerLost", () => {
-          console.log(`${markerId} lost`);
-          isModelFollowingCamera = true; // Start following the camera
-        });
-
-        // Update the model's position to follow the camera
-        const camera = document.querySelector("[camera]");
-        const scene = document.querySelector("a-scene");
-
-        scene.addEventListener("renderstart", () => {
-          scene.renderer.setAnimationLoop(() => {
-            if (isModelFollowingCamera) {
-              const cameraWorldPosition = new THREE.Vector3();
-              const cameraWorldRotation = new THREE.Quaternion();
-
-              // Get the camera's world position and rotation
-              camera.object3D.getWorldPosition(cameraWorldPosition);
-              camera.object3D.getWorldQuaternion(cameraWorldRotation);
-
-              // Update the model's position and rotation to match the camera
-              model.object3D.position.copy(cameraWorldPosition);
-              model.object3D.quaternion.copy(cameraWorldRotation);
-
-              // Offset the model to appear in front of the camera
-              const offset = new THREE.Vector3(0, 0, -1);
-              offset.applyQuaternion(cameraWorldRotation);
-              model.object3D.position.add(offset);
-            }
-          });
-        });
-      });
     </script>
   </body>
 </html>
