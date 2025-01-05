@@ -88,37 +88,6 @@
           model.setAttribute("rotation", `${currentRotation.x} ${newRotationY} ${currentRotation.z}`);
         });
 
-        // Drag-to-Rotate with Touch
-        model.addEventListener("touchstart", (e) => {
-          if (e.touches.length === 1) {
-            isDragging = true;
-            lastTouchPosition = {
-              x: e.touches[0].clientX,
-              y: e.touches[0].clientY,
-            };
-            initialRotation = model.getAttribute("rotation");
-          }
-        });
-
-        window.addEventListener("touchmove", (e) => {
-          if (!isDragging || e.touches.length !== 1) return;
-
-          const deltaX = e.touches[0].clientX - lastTouchPosition.x;
-          const deltaY = e.touches[0].clientY - lastTouchPosition.y;
-
-          const newRotationX = parseFloat(initialRotation.x) - deltaY * 0.1; // Adjust drag speed
-          const newRotationY = parseFloat(initialRotation.y) + deltaX * 0.1; // Adjust drag speed
-
-          model.setAttribute("rotation", `${newRotationX} ${newRotationY} ${initialRotation.z}`);
-          lastTouchPosition = {
-            x: e.touches[0].clientX,
-            y: e.touches[0].clientY,
-          };
-        });
-
-        window.addEventListener("touchend", () => {
-          isDragging = false;
-        });
       });
     </script>
   </body>
