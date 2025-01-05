@@ -18,7 +18,13 @@
       max="2"
       step="0.1"
       value="1"
-      style="position: absolute; top: 50%; left: 10px; z-index: 1000; transform: rotate(-90deg);"
+      style="
+        position: absolute;
+        top: 50%;
+        left: 10px;
+        z-index: 1000;
+        transform: rotate(-90deg);
+      "
     />
 
     <a-scene
@@ -27,6 +33,7 @@
     >
       <!-- Marker 1 -->
       <a-marker
+        id="marker1"
         type="pattern"
         url="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/marker.patt?v=1736055265031"
       >
@@ -42,6 +49,7 @@
 
       <!-- Marker 2 -->
       <a-marker
+        id="marker2"
         type="pattern"
         url="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/418c9d09-ea8f-42a9-a6b8-65fe2a5baa88_pattern-marker%20(3).patt?v=1735575308399"
       >
@@ -65,7 +73,10 @@
       scaleSlider.addEventListener("input", () => {
         const scaleValue = scaleSlider.value;
         document.querySelectorAll(".interactive").forEach((model) => {
-          model.setAttribute("scale", `${scaleValue} ${scaleValue} ${scaleValue}`);
+          model.setAttribute(
+            "scale",
+            `${scaleValue} ${scaleValue} ${scaleValue}`
+          );
         });
       });
 
@@ -78,13 +89,18 @@
 
         const hammer = new Hammer(document.querySelector("a-scene"));
         hammer.get("rotate").set({ enable: true });
-        hammer.get("pan").set({ enable: true, direction: Hammer.DIRECTION_ALL });
+        hammer
+          .get("pan")
+          .set({ enable: true, direction: Hammer.DIRECTION_ALL });
 
         // Handle pinch-twist rotation (slower multiplier)
         hammer.on("rotatemove", (ev) => {
           const currentRotation = model.getAttribute("rotation");
           const newRotationY = currentRotation.y + ev.rotation * 0.01; // Reduced multiplier for slower rotation
-          model.setAttribute("rotation", `${currentRotation.x} ${newRotationY} ${currentRotation.z}`);
+          model.setAttribute(
+            "rotation",
+            `${currentRotation.x} ${newRotationY} ${currentRotation.z}`
+          );
         });
 
         // Handle single-finger swipe for logical and smoother rotation
@@ -107,7 +123,9 @@
 
             model.setAttribute(
               "rotation",
-              `${newRotationX.toFixed(2)} ${newRotationY.toFixed(2)} ${newRotationZ.toFixed(2)}`
+              `${newRotationX.toFixed(2)} ${newRotationY.toFixed(
+                2
+              )} ${newRotationZ.toFixed(2)}`
             );
 
             lastTouchPosition = { x: ev.center.x, y: ev.center.y };
@@ -116,6 +134,51 @@
 
         hammer.on("panend", () => {
           isDragging = false;
+        });
+      });
+
+      // Add event listeners to markers
+      document.querySelectorAll("a-marker").forEach((marker) => {
+        const markerId = marker.getAttribute("id");
+        const model = marker.querySelector(".interactive");
+
+        let isModelFollowingCamera = false; // Track if the model is following the camera
+
+        marker.addEventListener("markerFound", () => {
+          console.log(`${markerId} detected`);
+          model.setAttribute("visible", "true");
+          isModelFollowingCamera = false; // Stop following the camera
+        });
+
+        marker.addEventListener("markerLost", () => {
+          console.log(`${markerId} lost`);
+          isModelFollowingCamera = true; // Start following the camera
+        });
+
+        // Update the model's position to follow the camera
+        const camera = document.querySelector("[camera]");
+        const scene = document.querySelector("a-scene");
+
+        scene.addEventListener("renderstart", () => {
+          scene.renderer.setAnimationLoop(() => {
+            if (isModelFollowingCamera) {
+              const cameraWorldPosition = new THREE.Vector3();
+              const cameraWorldRotation = new THREE.Quaternion();
+
+              // Get the camera's world position and rotation
+              camera.object3D.getWorldPosition(cameraWorldPosition);
+              camera.object3D.getWorldQuaternion(cameraWorldRotation);
+
+              // Update the model's position and rotation to match the camera
+              model.object3D.position.copy(cameraWorldPosition);
+              model.object3D.quaternion.copy(cameraWorldRotation);
+
+              // Offset the model to appear in front of the camera
+              const offset = new THREE.Vector3(0, 0, -1);
+              offset.applyQuaternion(cameraWorldRotation);
+              model.object3D.position.add(offset);
+            }
+          });
         });
       });
     </script>
