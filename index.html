@@ -4,60 +4,27 @@
     <title>AR Scene</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    
     <script src="https://aframe.io/releases/0.8.0/aframe.min.js"></script>
     <script src="https://cdn.rawgit.com/jeromeetienne/AR.js/1.6.0/aframe/build/aframe-ar.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/hammer.js/2.0.8/hammer.min.js"></script>
   </head>
   <body>
-    <a-scene
-      embedded
-      arjs="sourceType: webcam; debugUIEnabled: false; trackingMethod: best; smooth: true; smoothCount: 5; smoothTolerance: 0.01; smoothThreshold: 2;"
-    >
+    <a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false; trackingMethod: best; smooth: true; smoothCount: 5; smoothTolerance: 0.01; smoothThreshold: 2;">
       <a-marker-camera
         type="pattern"
         url="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/marker.patt?v=1736055265031"
-        emitevents="true"
-      >
+        emitevents="true">
+        
         <!-- 3D model -->
-        <a-entity
-          id="3d-model"
-          gltf-model="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/asset.glb?v=1736055281951"
-          position="0 0.8 0"
+        <a-entity 
+          gltf-model="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/asset.glb?v=1736055281951" 
+          position="0 0.8 0" 
           scale="0.5 0.5 0.5"
-          rotation="-90 0 0"
-          visible="false"
-        ></a-entity>
-
-        <!-- Debugging Box -->
-        <a-box
-          id="debug-box"
-          position="0 0.5 0"
-          color="red"
-          visible="false"
-        ></a-box>
+          rotation="-90 0 0">
+        </a-entity>
+        
       </a-marker-camera>
     </a-scene>
-
-    <script>
-      const marker = document.querySelector("a-marker-camera");
-      const model = document.getElementById("3d-model");
-      const debugBox = document.getElementById("debug-box");
-
-      // Marker found
-      marker.addEventListener("markerFound", () => {
-        model.setAttribute("visible", "true");
-        debugBox.setAttribute("visible", "true"); // Visual debug aid
-        console.log("Marker found! Model visible.");
-      });
-
-      // Marker lost
-      marker.addEventListener("markerLost", () => {
-        model.setAttribute("visible", "false");
-        debugBox.setAttribute("visible", "false"); // Visual debug aid
-        console.log("Marker lost! Model hidden.");
-      });
-
-      // Check initial model state
-      console.log("3D model visibility:", model.getAttribute("visible"));
-    </script>
   </body>
 </html>
