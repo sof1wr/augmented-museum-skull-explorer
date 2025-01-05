@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>AR Scene</title>
+    <title>AR Scene with Scaling and Rotation</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
@@ -10,32 +10,88 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/hammer.js/2.0.8/hammer.min.js"></script>
   </head>
   <body>
-    <button
-      id="pan-toggle"
-      style="position: absolute; top: 10px; left: 10px; z-index: 1000; padding: 10px; font-size: 16px;"
-    >
-      Enable Pan
-    </button>
+    <!-- Slider for scaling -->
+    <input
+      id="scale-slider"
+      type="range"
+      min="0.5"
+      max="2"
+      step="0.1"
+      value="1"
+      style="position: absolute; top: 50%; left: 10px; z-index: 1000; transform: rotate(-90deg);"
+    />
 
     <a-scene
       embedded
       arjs="sourceType: webcam; debugUIEnabled: false; trackingMethod: best; smooth: true; smoothCount: 5; smoothTolerance: 0.01; smoothThreshold: 2;"
     >
-      <a-marker-camera
+      <!-- Marker 1 -->
+      <a-marker
         type="pattern"
         url="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/marker.patt?v=1736055265031"
-        emitevents="true"
       >
-        <!-- 3D model -->
+        <!-- Skull Model -->
         <a-entity
-          id="model"
+          id="skull-model"
           gltf-model="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/asset.glb?v=1736055281951"
           position="0 0.8 0"
-          scale="0.5 0.5 0.5"
+          scale="1 1 1"
           rotation="-90 0 0"
-        >
-        </a-entity>
-      </a-marker-camera>
+          class="interactive"
+        ></a-entity>
+      </a-marker>
+
+      <!-- Marker 2 -->
+      <a-marker
+        type="pattern"
+        url="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/418c9d09-ea8f-42a9-a6b8-65fe2a5baa88_pattern-marker%20(3).patt?v=1735575308399"
+      >
+        <!-- A-Box -->
+        <a-box
+          id="box"
+          position="0 0.5 0"
+          rotation="0 45 0"
+          scale="1 1 1"
+          color="blue"
+          class="interactive"
+        ></a-box>
+      </a-marker>
+
+      <!-- Camera -->
+      <a-entity camera></a-entity>
     </a-scene>
+
+    <script>
+      // Scaling Feature
+      const scaleSlider = document.getElementById("scale-slider");
+      scaleSlider.addEventListener("input", () => {
+        const scaleValue = scaleSlider.value;
+        document.querySelectorAll(".interactive").forEach((model) => {
+          model.setAttribute("scale", `${scaleValue} ${scaleValue} ${scaleValue}`);
+        });
+      });
+
+      // Pinch-Twist Rotation Feature
+      const models = document.querySelectorAll(".interactive");
+      models.forEach((model) => {
+        const hammer = new Hammer.Manager(model);
+
+        // Add pinch and rotate recognizers
+        const pinch = new Hammer.Pinch();
+        const rotate = new Hammer.Rotate();
+        hammer.add([pinch, rotate]);
+
+        let initialRotation = 0;
+
+        hammer.on("rotatemove", (ev) => {
+          const rotation = initialRotation + ev.rotation;
+          model.setAttribute("rotation", `-90 ${rotation} 0`);
+        });
+
+        hammer.on("rotateend", (ev) => {
+          initialRotation += ev.rotation;
+        });
+      });
+    </script>
   </body>
 </html>
