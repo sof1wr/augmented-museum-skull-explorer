@@ -4,27 +4,59 @@
     <title>AR Scene</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    
+
     <script src="https://aframe.io/releases/0.8.0/aframe.min.js"></script>
     <script src="https://cdn.rawgit.com/jeromeetienne/AR.js/1.6.0/aframe/build/aframe-ar.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/hammer.js/2.0.8/hammer.min.js"></script>
   </head>
   <body>
-    <a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false; trackingMethod: best; smooth: true; smoothCount: 5; smoothTolerance: 0.01; smoothThreshold: 2;">
+    <a-scene
+      embedded
+      arjs="sourceType: webcam; debugUIEnabled: false; trackingMethod: best; smooth: true; smoothCount: 5; smoothTolerance: 0.01; smoothThreshold: 2;"
+    >
       <a-marker-camera
         type="pattern"
         url="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/marker.patt?v=1736055265031"
-        emitevents="true">
-        
+        emitevents="true"
+      >
         <!-- 3D model -->
-        <a-entity 
-          gltf-model="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/asset.glb?v=1736055281951" 
-          position="0 0.8 0" 
+        <a-entity
+          id="model"
+          gltf-model="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/asset.glb?v=1736055281951"
+          position="0 0.8 0"
           scale="0.5 0.5 0.5"
-          rotation="-90 0 0">
+          rotation="-90 0 0"
+        >
         </a-entity>
-        
       </a-marker-camera>
     </a-scene>
+
+    <script>
+      const model = document.querySelector("#model");
+      const hammer = new Hammer(document.body);
+
+      // Configure Hammer.js gestures
+      hammer.get("pan").set({ direction: Hammer.DIRECTION_ALL });
+      hammer.get("pinch").set({ enable: true });
+
+      // Rotation Logic
+      hammer.on("pan", (ev) => {
+        const rotation = model.getAttribute("rotation");
+
+        if (ev.direction === Hammer.DIRECTION_LEFT) rotation.y = (rotation.y + 2) % 360;
+        if (ev.direction === Hammer.DIRECTION_RIGHT) rotation.y = (rotation.y - 2 + 360) % 360;
+        if (ev.direction === Hammer.DIRECTION_UP) rotation.x = (rotation.x + 2) % 360;
+        if (ev.direction === Hammer.DIRECTION_DOWN) rotation.x = (rotation.x - 2 + 360) % 360;
+
+        model.setAttribute("rotation", rotation);
+      });
+
+      // Pinch-to-Zoom Logic
+      hammer.on("pinch", (ev) => {
+        const scale = model.getAttribute("scale");
+        const newScale = Math.min(Math.max(ev.scale * 0.5, 0.2), 3); // Limit scaling between 0.2x and 3x
+        model.setAttribute("scale", { x: newScale, y: newScale, z: newScale });
+      });
+    </script>
   </body>
 </html>
