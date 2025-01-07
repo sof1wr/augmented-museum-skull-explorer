@@ -52,3 +52,146 @@ THIS IS BACKUP!!!!! (AR CAMERA)
   </body>
 </html>
 
+-----------------------------------------------------------------------------------------------------------
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>AR Camera</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+
+    <script src="https://aframe.io/releases/0.8.0/aframe.min.js"></script>
+    <script src="https://cdn.rawgit.com/jeromeetienne/AR.js/1.6.0/aframe/build/aframe-ar.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/hammer.js/2.0.8/hammer.min.js"></script>
+  </head>
+  <body>
+    <!-- Slider for scaling -->
+    <input
+      id="scale-slider"
+      type="range"
+      min="0.5"
+      max="2"
+      step="0.1"
+      value="1"
+      style="
+        position: absolute;
+        top: 50%;
+        left: 10px;
+        z-index: 1000;
+        transform: rotate(-90deg);
+      "
+    />
+
+    <a-scene
+      embedded
+      arjs="sourceType: webcam; debugUIEnabled: false; trackingMethod: best; smooth: true; smoothCount: 5; smoothTolerance: 0.01; smoothThreshold: 2;"
+    >
+      <!-- Marker 1 -->
+      <a-marker
+        id="marker1"
+        type="pattern"
+        url="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/marker.patt?v=1736055265031"
+      >
+        <a-entity
+          id="skull-model"
+          gltf-model="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/asset.glb?v=1736055281951"
+          position="0 0.8 0"
+          scale="1 1 1"
+          rotation="-90 0 0"
+          class="interactive"
+        ></a-entity>
+      </a-marker>
+
+      <!-- Marker 2 -->
+      <a-marker
+        id="marker2"
+        type="pattern"
+        url="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/418c9d09-ea8f-42a9-a6b8-65fe2a5baa88_pattern-marker%20(3).patt?v=1735575308399"
+      >
+        <a-box
+          id="box"
+          position="0 0.5 0"
+          rotation="0 45 0"
+          scale="1 1 1"
+          color="blue"
+          class="interactive"
+        ></a-box>
+      </a-marker>
+
+      <!-- Camera -->
+      <a-entity camera></a-entity>
+    </a-scene>
+
+    <script>
+      // Scaling Feature
+      const scaleSlider = document.getElementById("scale-slider");
+      scaleSlider.addEventListener("input", () => {
+        const scaleValue = scaleSlider.value;
+        document.querySelectorAll(".interactive").forEach((model) => {
+          model.setAttribute(
+            "scale",
+            `${scaleValue} ${scaleValue} ${scaleValue}`
+          );
+        });
+      });
+
+      // Gesture Handling
+      const models = document.querySelectorAll(".interactive");
+
+      models.forEach((model) => {
+        let isDragging = false;
+        let lastTouchPosition = { x: 0, y: 0 };
+
+        const hammer = new Hammer(document.querySelector("a-scene"));
+        hammer.get("rotate").set({ enable: true });
+        hammer
+          .get("pan")
+          .set({ enable: true, direction: Hammer.DIRECTION_ALL });
+
+        // Handle pinch-twist rotation (slower multiplier)
+        hammer.on("rotatemove", (ev) => {
+          const currentRotation = model.getAttribute("rotation");
+          const newRotationY = currentRotation.y + ev.rotation * 0.01; // Reduced multiplier for slower rotation
+          model.setAttribute(
+            "rotation",
+            `${currentRotation.x} ${newRotationY} ${currentRotation.z}`
+          );
+        });
+
+        // Handle single-finger swipe for logical and smoother rotation
+        hammer.on("panstart", (ev) => {
+          isDragging = true;
+          lastTouchPosition = { x: ev.center.x, y: ev.center.y };
+        });
+
+        hammer.on("panmove", (ev) => {
+          if (isDragging) {
+            const deltaX = ev.center.x - lastTouchPosition.x;
+            const deltaY = ev.center.y - lastTouchPosition.y;
+
+            const currentRotation = model.getAttribute("rotation");
+
+            // Logical rotation mapping:
+            const newRotationX = currentRotation.x - deltaY * 0.2; // Faster vertical rotation
+            const newRotationY = currentRotation.y + deltaX * 0.2; // Faster horizontal rotation
+            const newRotationZ = currentRotation.z + (deltaX - deltaY) * 0.1; // Diagonal spin effect
+
+            model.setAttribute(
+              "rotation",
+              `${newRotationX.toFixed(2)} ${newRotationY.toFixed(
+                2
+              )} ${newRotationZ.toFixed(2)}`
+            );
+
+            lastTouchPosition = { x: ev.center.x, y: ev.center.y };
+          }
+        });
+
+        hammer.on("panend", () => {
+          isDragging = false;
+        });
+      });
+    </script>
+  </body>
+</html>
