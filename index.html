@@ -10,7 +10,8 @@
 </head>
 <body>
 
-  <a-scene mindar-image="imageTargetSrc: https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/targets.mind?v=1736479101926; filterMinCF: 0.3; filterBeta: 5;" 
+  <a-scene mindar-image="imageTargetSrc: https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/targets.mind?v=1736479101926; filterMinCF: 0.5; filterBeta: 10;" 
+           
              color-space="sRGB" 
              renderer="colorManagement: true, physicallyCorrectLights" 
              vr-mode-ui="enabled: false" 
@@ -25,7 +26,7 @@
 
     <!-- Entities for each target -->
     <a-entity mindar-image-target="targetIndex: 0" stable="true">
-      <a-gltf-model rotation="45 90 0" position="0 0 0" scale="0.1 0.1 0.1" src="#head" animation-mixer></a-gltf-model>
+      <a-gltf-model rotation="0 90 0" position="0 0 0" scale="0.1 0.1 0.1" src="#head" animation-mixer></a-gltf-model>
     </a-entity>
 
     <a-entity mindar-image-target="targetIndex: 1" stable="true">
