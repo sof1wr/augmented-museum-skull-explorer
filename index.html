@@ -280,29 +280,29 @@
     animationVideo.pause();
   });
 
-// Ensure the button appears only when the skull marker is detected
-skullTarget.addEventListener("targetFound", () => {
-  console.log("Skull marker detected.");
-  jawButtonContainer.style.display = "block"; // Show the button
-});
+// Function to toggle the visibility of the jaw button
+function toggleJawButton() {
+  if (skullTarget.object3D.visible) {
+    jawButtonContainer.style.display = 'block'; // Show the button
+  } else {
+    jawButtonContainer.style.display = 'none'; // Hide the button
+  }
+}
 
-// Hide the button when the skull marker is lost
-skullTarget.addEventListener("targetLost", () => {
-  console.log("Skull marker lost.");
-  jawButtonContainer.style.display = "none"; // Hide the button
-  jawEntity.setAttribute("visible", "true"); // Hide the jaw model
-});
-  
-jawButton.addEventListener("click", () => {
-  console.log("Jaw model button clicked.");
-  jawEntity.setAttribute("gltf-model", jawModelURL); // Set the model URL
-  jawEntity.setAttribute("visible", "true"); // Make it visible
-jawEntity.setAttribute("position", "0 1 -2"); // Adjust for better visibility
-  jawEntity.setAttribute("scale", "0.1 0.1 0.1"); // Adjust scale
-  console.log("Jaw model attributes updated.");
-  console.log("Jaw entity attributes:", jawEntity.getAttribute("gltf-model"), jawEntity.getAttribute("visible"));
-});
+// Set an interval to continuously check the visibility of the skull target
+setInterval(toggleJawButton, 100);
 
+// Replace the skull model with the jaw model
+jawButton.addEventListener('click', () => {
+  // Hide the skull model
+  skull.setAttribute('visible', 'false');
+
+  // Set the jaw model attributes to make it visible and replace the skull
+  jawEntity.setAttribute('gltf-model', jawModelURL);
+  jawEntity.setAttribute('visible', 'true');
+
+  console.log('Jaw model is now visible, replacing the skull model.');
+});
 
 </script>
   </body>
