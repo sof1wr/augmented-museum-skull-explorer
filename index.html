@@ -58,29 +58,6 @@
     </a-scene>
 
     <script>
-      // Handle Target 1 (Head)
-      const target1 = document.getElementById("target1");
-      const model1 = document.getElementById("model1");
-
-      target1.addEventListener("targetFound", () => {
-        model1.setAttribute("visible", true);
-      });
-
-      target1.addEventListener("targetLost", () => {
-        model1.setAttribute("visible", true); // Keep the model visible
-      });
-
-      // Handle Target 2 (Skull)
-      const target2 = document.getElementById("target2");
-      const model2 = document.getElementById("model2");
-
-      target2.addEventListener("targetFound", () => {
-        model2.setAttribute("visible", true);
-      });
-
-      target2.addEventListener("targetLost", () => {
-        model2.setAttribute("visible", true); // Keep the model visible
-      });
 
       // Gesture Detector Component for Rotation & Zoom
       AFRAME.registerComponent("gesture-detector", {
