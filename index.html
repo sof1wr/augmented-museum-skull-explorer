@@ -95,6 +95,42 @@
       input:checked + .slider:before {
         transform: translateX(25px);
       }
+
+      /* Popup Styles */
+      #animation-content {
+        display: none;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 2000;
+        background-color: white;
+        padding: 20px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        border-radius: 10px;
+      }
+
+      #animation-content video {
+        display: block;
+        margin: 0 auto;
+        max-width: 100%;
+      }
+
+      #close-popup {
+        display: block;
+        margin: 10px auto;
+        padding: 5px 10px;
+        font-size: 14px;
+        background-color: red;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      #close-popup:hover {
+        background-color: darkred;
+      }
     </style>
   </head>
   <body>
@@ -110,6 +146,15 @@
     <!-- Animation Button -->
     <div class="button-container">
       <button id="playAnimation">Play Animation</button>
+    </div>
+
+    <!-- Popup Content -->
+    <div id="animation-content">
+      <video id="animation-video" width="320" height="240" controls>
+        <source src="animation.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+      <button id="close-popup">Close</button>
     </div>
 
     <a-scene
@@ -148,9 +193,9 @@
       const skull = document.getElementById("skull");
       const labelToggle = document.getElementById("labelToggle");
       const playAnimation = document.getElementById("playAnimation");
-      const skullTarget = document.querySelector(
-        '[mindar-image-target="targetIndex: 1"]'
-      );
+      const animationContent = document.getElementById("animation-content");
+      const animationVideo = document.getElementById("animation-video");
+      const closePopup = document.getElementById("close-popup");
 
       // Model URLs
       const head_normal =
@@ -179,26 +224,25 @@
         }
       });
 
-      // Animation Button Behavior
+      // Play Animation Button Logic
       playAnimation.addEventListener("click", () => {
-        if (!labelToggle.checked) {
+        const isHeadVisible = head.getAttribute("visible");
+        const isSkullVisible = skull.getAttribute("visible");
+
+        if (isHeadVisible) {
+          // Show popup for head animation
+          animationContent.style.display = "block";
+        } else if (isSkullVisible) {
+          // Switch to animated model for skull
           skull.setAttribute("gltf-model", skull_animated);
-        } else {
-          alert("Turn off labels to view the animation!");
         }
       });
 
-      // Function to toggle the visibility of the animation button
-      function toggleAnimationButton() {
-        if (skullTarget.object3D.visible) {
-          playAnimation.style.display = "block"; // Show the button
-        } else {
-          playAnimation.style.display = "none"; // Hide the button
-        }
-      }
-
-      // Set an interval to continuously check the visibility of the skull target
-      setInterval(toggleAnimationButton, 100);
+      // Close Popup
+      closePopup.addEventListener("click", () => {
+        animationContent.style.display = "none";
+        animationVideo.pause();
+      });
     </script>
   </body>
 </html>
