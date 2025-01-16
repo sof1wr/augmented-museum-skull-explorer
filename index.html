@@ -131,6 +131,28 @@
       #close-popup:hover {
         background-color: darkred;
       }
+      
+            /* Jaw Button */
+      #jawButton {
+        display: none;
+        position: absolute;
+        bottom: 20px;
+        left: 40%;
+        z-index: 1000;
+        font-family: "Inter", sans-serif;
+        padding: 10px 20px;
+        font-size: 16px;
+        font-weight: 700;
+        border: none;
+        border-radius: 5px;
+        background-color: #28a745;
+        color: white;
+        cursor: pointer;
+      }
+
+      #jawButton:hover {
+        background-color: #218838;
+      }
     </style>
   </head>
   <body>
@@ -187,6 +209,11 @@
         ></a-gltf-model>
       </a-entity>
     </a-scene>
+    
+          <!-- Jaw Model -->
+      <a-entity id="jaw" visible="false" position="0 0 0" scale="0.1 0.1 0.1">
+        <a-gltf-model src="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/jaw_model.glb"></a-gltf-model>
+      </a-entity>
 
 <script>
   const head = document.getElementById("head");
@@ -198,6 +225,8 @@
   const closePopup = document.getElementById("close-popup");
   const skullTarget = document.querySelector('[mindar-image-target="targetIndex: 1"]');
   const headTarget = document.querySelector('[mindar-image-target="targetIndex: 0"]');
+        const jawButton = document.getElementById("jawButton");
+      const jaw = document.getElementById("jaw");
 
   // Model URLs
   const head_normal = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head%20(no%20animation).glb?v=1736479108551";
@@ -223,12 +252,12 @@
 
   // Play Animation Button Logic
   playAnimation.addEventListener("click", () => {
-    // Check if the head target is visible
+    // Check if the head model is visible
     if (headTarget.object3D.visible) {
       // Open popup video player for head
       animationContent.style.display = "block";
     }
-    // Check if the skull target is visible and labels are off
+    // Check if the skull model is visible and labels are off
     else if (skullTarget.object3D.visible && !labelToggle.checked) {
       // Switch to animated model for skull
       skull.setAttribute("gltf-model", skull_animated);
@@ -243,18 +272,21 @@
     animationVideo.pause();
   });
 
-  // Show/Hide Play Animation Button Based on Target Visibility
-  function toggleAnimationButtonVisibility() {
-    if (headTarget.object3D.visible || skullTarget.object3D.visible) {
-      playAnimation.style.display = "block"; // Show the button if any target is visible
-    } else {
-      playAnimation.style.display = "none"; // Hide the button if neither target is visible
-    }
-  }
+  // Ensure that the Play Animation button is always visible
+  playAnimation.style.display = "block";  // Force it to always be visible
+ 
+  // Show Jaw Button when Skull is detected
+      skullTarget.addEventListener("model-loaded", () => {
+        jawButton.style.display = "block"; // Show the button
+      });
 
-  // Watch for model visibility changes
-  setInterval(toggleAnimationButtonVisibility, 500);
-</script>
+      // Display Jaw Model when Jaw button is clicked
+      jawButton.addEventListener("click", () => {
+        jaw.setAttribute("visible", "true"); // Show jaw model
+      });
+    
+    </script>
 
+  
   </body>
 </html>
