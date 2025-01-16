@@ -217,8 +217,8 @@
       </a-entity>
       
       <!-- Jaw Model -->
-<a-entity id="jawModel" position="0 1 -2" visible="false">
-  <a-gltf-model rotation="0 0 0" scale="0.5 0.3 0.3"></a-gltf-model>
+<a-entity id="jawModel" position="0 0 0" visible="false">
+  <a-gltf-model rotation="0 0 0" scale="0.5 0.5 0.5"></a-gltf-model>
 </a-entity>
     </a-scene>
     
@@ -294,7 +294,7 @@ skullTarget.addEventListener("targetFound", () => {
 skullTarget.addEventListener("targetLost", () => {
   console.log("Skull marker lost.");
   jawButtonContainer.style.display = "none"; // Hide the button
-  jawEntity.setAttribute("visible", "false"); // Hide the jaw model
+  jawEntity.setAttribute("visible", "true"); // Hide the jaw model
 });
 
 // Log when the skull model is loaded
@@ -310,14 +310,24 @@ skullEntity.addEventListener("model-error", () => {
 // Handle jaw button click
 jawButton.addEventListener("click", () => {
   if (jawModelURL) {
-    jawEntity.setAttribute("gltf-model", jawModelURL); // Set the jaw model
-    jawEntity.setAttribute("visible", "true"); // Make the jaw model visible
+    jawEntity.setAttribute("gltf-model", jawModelURL); // Load the jaw model
+    jawEntity.setAttribute("visible", "true"); // Show the jaw model
     skullEntity.setAttribute("visible", "false"); // Hide the skull model
-    console.log("Jaw model displayed!"); // Log instead of alert
+    console.log("Jaw model displayed!");
   } else {
     console.error("Jaw model URL is missing!");
   }
 });
+
+  
+  jawEntity.addEventListener("model-loaded", () => {
+  console.log("Jaw model loaded successfully!");
+});
+
+jawEntity.addEventListener("model-error", () => {
+  console.error("Failed to load jaw model.");
+});
+
 
 
 </script>
