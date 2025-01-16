@@ -218,7 +218,7 @@
       
       <!-- Jaw Model -->
 <a-entity id="jawModel" position="0 1 -2" visible="false">
-  <a-gltf-model rotation="0 0 0" scale="0.3 0.3 0.3"></a-gltf-model>
+  <a-gltf-model rotation="0 0 0" scale="0.5 0.3 0.3"></a-gltf-model>
 </a-entity>
     </a-scene>
     
@@ -244,7 +244,7 @@
   const skull_normal = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/SKULL.glb?v=1735542854531";
   const skull_labeled = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head%20(no%20animation).glb?v=1736479108551";
   const skull_animated = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/skull_jaw_animated.glb?v=1737047600479";
-    const jaw =
+    const jawModelURL =
     "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/jaw.glb?v=1737040339379";
 
   // Initialize models
@@ -284,38 +284,42 @@
     animationVideo.pause();
   });
 
-  // Ensure that the Play Animation button is always visible
-  playAnimation.style.display = "block";  // Force it to always be visible
-  
-  // Check if the skull model is loaded successfully
-  skullEntity.addEventListener("model-loaded", () => {
-    console.log("Skull model loaded.");
-    jawButtonContainer.style.display = "block"; // Show the button
-  });
+// Ensure the button appears only when the skull marker is detected
+skullTarget.addEventListener("targetFound", () => {
+  console.log("Skull marker detected.");
+  jawButtonContainer.style.display = "block"; // Show the button
+});
 
-  // Log an error if the model fails to load
-  skullEntity.addEventListener("model-error", () => {
-    console.error("Failed to load skull model.");
-  });
+// Hide the button when the skull marker is lost
+skullTarget.addEventListener("targetLost", () => {
+  console.log("Skull marker lost.");
+  jawButtonContainer.style.display = "none"; // Hide the button
+  jawEntity.setAttribute("visible", "false"); // Hide the jaw model
+});
 
-  // Fallback: Show the button after a delay if the event doesn't fire
-  setTimeout(() => {
-    if (skullEntity.object3D.children.length > 0) {
-      console.log("Skull model appears to be loaded (fallback).");
-      jawButtonContainer.style.display = "block";
-    }
-  }, 3000); // Adjust delay based on model load time
+// Log when the skull model is loaded
+skullEntity.addEventListener("model-loaded", () => {
+  console.log("Skull model loaded successfully.");
+});
 
-  // Handle button click to show the jaw model
-  jawButton.addEventListener("click", () => {
-    if (jawModelURL) {
-      jawEntity.setAttribute("gltf-model", jawModelURL); // Set jaw model
-      jawEntity.setAttribute("visible", "true"); // Make jaw model visible
-      alert("Jaw model displayed!");
-    } else {
-      alert("Jaw model URL is missing!");
-    }
-  });
+// Log error if the skull model fails to load
+skullEntity.addEventListener("model-error", () => {
+  console.error("Failed to load skull model.");
+});
+
+// Handle jaw button click
+jawButton.addEventListener("click", () => {
+  if (jawModelURL) {
+    jawEntity.setAttribute("gltf-model", jawModelURL); // Set the jaw model
+    jawEntity.setAttribute("visible", "true"); // Make the jaw model visible
+    skullEntity.setAttribute("visible", "false"); // Hide the skull model
+    console.log("Jaw model displayed!"); // Log instead of alert
+  } else {
+    console.error("Jaw model URL is missing!");
+  }
+});
+
+
 </script>
 
 
