@@ -1,178 +1,204 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <title>Reproduction System</title>
-  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+    />
+    <title>Reproduction System</title>
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 
-  <style>
-    /* UI Containers */
-    .ui-container {
-      position: absolute;
-      font-family: 'Inter', sans-serif;
-      font-weight: 700;
-      top: 25px;
-      left: 10px;
-      z-index: 1000;
-      color: white;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    <style>
+      /* Common Styles */
+      .button-container {
+        position: absolute;
+        font-family: "Inter", sans-serif;
+        top: 25px;
+        right: 10px;
+        z-index: 1000;
+      }
 
-    /* Buttons */
-    .button {
-      padding: 10px 15px;
-      border: none;
-      border-radius: 5px;
-      font-size: 16px;
-      cursor: pointer;
-    }
+      button {
+        padding: 10px 20px;
+        font-size: 16px;
+        font-weight: 700;
+        border: none;
+        border-radius: 5px;
+        background-color: #007bff;
+        color: white;
+        cursor: pointer;
+        margin-bottom: 10px;
+      }
 
-    .button-play {
-      background-color: blue;
-      color: white;
-    }
+      button:hover {
+        background-color: #0056b3;
+      }
 
-    .button-play:hover {
-      background-color: darkblue;
-    }
+      /* Label Toggle */
+      .switch-container {
+        position: absolute;
+        font-family: "Inter", sans-serif;
+        top: 75px;
+        left: 10px;
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+      }
 
-    /* Slider Toggle */
-    .switch {
-      position: relative;
-      display: inline-block;
-      width: 50px;
-      height: 25px;
-    }
+      .switch-label {
+        margin-right: 10px;
+        color: white;
+        font-size: 16px;
+      }
 
-    .switch input {
-      display: none;
-    }
+      .switch {
+        position: relative;
+        display: inline-block;
+        width: 50px;
+        height: 25px;
+      }
 
-    .slider {
-      position: absolute;
-      cursor: pointer;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background-color: red;
-      transition: 0.4s;
-      border-radius: 25px;
-    }
+      .switch input {
+        display: none;
+      }
 
-    .slider:before {
-      position: absolute;
-      content: "";
-      height: 19px;
-      width: 19px;
-      left: 3px;
-      bottom: 3px;
-      background-color: white;
-      transition: 0.4s;
-      border-radius: 50%;
-    }
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: red;
+        transition: 0.4s;
+        border-radius: 25px;
+      }
 
-    input:checked + .slider {
-      background-color: green;
-    }
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 19px;
+        width: 19px;
+        left: 3px;
+        bottom: 3px;
+        background-color: white;
+        transition: 0.4s;
+        border-radius: 50%;
+      }
 
-    input:checked + .slider:before {
-      transform: translateX(25px);
-    }
-  </style>
-</head>
-<body>
-  <div class="ui-container">
-    <div>
-      <label>Switch Models:</label>
+      input:checked + .slider {
+        background-color: green;
+      }
+
+      input:checked + .slider:before {
+        transform: translateX(25px);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Label Toggle -->
+    <div class="switch-container">
+      <span class="switch-label">Label Toggle</span>
       <label class="switch">
-        <input type="checkbox" id="modelToggle">
+        <input type="checkbox" id="labelToggle" />
         <span class="slider"></span>
       </label>
     </div>
-    <button class="button button-play" id="playAnimation" disabled>Play Skull Animation</button>
-  </div>
 
-  <a-scene mindar-image="imageTargetSrc: https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/targets.mind?v=1736479101926; 
-    filterMinCF: 0.0005; filterBeta: 0.002;" 
-    color-space="sRGB" 
-    renderer="colorManagement: true, physicallyCorrectLights" 
-    vr-mode-ui="enabled: false" 
-    device-orientation-permission-ui="enabled: false">
+    <!-- Animation Button -->
+    <div class="button-container">
+      <button id="playAnimation">Play Animation</button>
+    </div>
 
-    <a-camera position="0 1.5 3" look-controls="enabled: false"></a-camera>
+    <a-scene
+      mindar-image="imageTargetSrc: https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/targets.mind?v=1736479101926; 
+    filterMinCF: 0.0005; filterBeta: 0.002;"
+      color-space="sRGB"
+      renderer="colorManagement: true, physicallyCorrectLights"
+      vr-mode-ui="enabled: false"
+      device-orientation-permission-ui="enabled: false"
+    >
+      <a-camera position="0 1.5 3" look-controls="enabled: false"></a-camera>
 
-    <!-- Target and models for targetIndex: 0 -->
-    <a-entity mindar-image-target="targetIndex: 0" stabilized="true">
-      <a-gltf-model id="head" rotation="0 0 0" position="0 0 0" scale="0.1 0.1 0.1"></a-gltf-model>
-    </a-entity>
+      <!-- Head Model -->
+      <a-entity mindar-image-target="targetIndex: 0" stabilized="true">
+        <a-gltf-model
+          id="head"
+          rotation="0 0 0"
+          position="0 0 0"
+          scale="0.1 0.1 0.1"
+        ></a-gltf-model>
+      </a-entity>
 
-    <!-- Target and models for targetIndex: 1 -->
-    <a-entity mindar-image-target="targetIndex: 1" stabilized="true">
-      <a-gltf-model id="skull" rotation="0 0 0" position="0 0 0" scale="0.5 0.5 0.5" animation-mixer="clip: none;"></a-gltf-model>
-    </a-entity>
+      <!-- Skull Model -->
+      <a-entity mindar-image-target="targetIndex: 1" stabilized="true">
+        <a-gltf-model
+          id="skull"
+          rotation="0 0 0"
+          position="0 0 0"
+          scale="0.5 0.5 0.5"
+        ></a-gltf-model>
+      </a-entity>
+    </a-scene>
 
-  </a-scene>
+    <script>
+      const head = document.getElementById("head");
+      const skull = document.getElementById("skull");
+      const labelToggle = document.getElementById("labelToggle");
+      const playAnimation = document.getElementById("playAnimation");
+      const skullTarget = document.querySelector(
+        '[mindar-image-target="targetIndex: 1"]'
+      );
 
-  <script>
-    const head = document.getElementById("head");
-    const skull = document.getElementById("skull");
-    const playButton = document.getElementById("playAnimation");
-    const toggleSwitch = document.getElementById("modelToggle");
+      // Model URLs
+      const head_normal =
+        "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head%20(no%20animation).glb?v=1736479108551";
+      const head_labeled =
+        "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/SKULL.glb?v=1735542854531";
+      const skull_normal =
+        "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/SKULL.glb?v=1735542854531";
+      const skull_labeled =
+        "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head%20(no%20animation).glb?v=1736479108551";
+      const skull_animated =
+        "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/skull_jaw_animated.glb?v=1737047600479";
 
-    // Model URLs
-    const headNormal = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head%20(no%20animation).glb?v=1736479108551";
-    const headLabeled = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/asset.glb?v=1736055281951";
-    const skullStatic = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/SKULL.glb?v=1735542854531";
-    const skullAnimated = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/skull_jaw_animated.glb?v=1737047600479";
+      // Initialize models
+      head.setAttribute("gltf-model", head_normal);
+      skull.setAttribute("gltf-model", skull_normal);
 
-    // Initial state
-    let labelOn = false;
-    let skullStaticVisible = true;
+      // Label Toggle Behavior
+      labelToggle.addEventListener("change", () => {
+        if (labelToggle.checked) {
+          head.setAttribute("gltf-model", head_labeled);
+          skull.setAttribute("gltf-model", skull_labeled);
+        } else {
+          head.setAttribute("gltf-model", head_normal);
+          skull.setAttribute("gltf-model", skull_normal);
+        }
+      });
 
-    head.setAttribute("gltf-model", headNormal);
-    skull.setAttribute("gltf-model", skullStatic);
+      // Animation Button Behavior
+      playAnimation.addEventListener("click", () => {
+        if (!labelToggle.checked) {
+          skull.setAttribute("gltf-model", skull_animated);
+        } else {
+          alert("Turn off labels to view the animation!");
+        }
+      });
 
-    // Toggle models
-    toggleSwitch.addEventListener("change", () => {
-      labelOn = toggleSwitch.checked;
-
-      // Head model toggle
-      if (labelOn) {
-        head.setAttribute("gltf-model", headLabeled);
-      } else {
-        head.setAttribute("gltf-model", headNormal);
+      // Function to toggle the visibility of the animation button
+      function toggleAnimationButton() {
+        if (skullTarget.object3D.visible) {
+          playAnimation.style.display = "block"; // Show the button
+        } else {
+          playAnimation.style.display = "none"; // Hide the button
+        }
       }
 
-      // Skull visibility logic
-      updateSkullVisibility();
-    });
-
-    // Play animation button
-    playButton.addEventListener("click", () => {
-      if (skullStaticVisible && !labelOn) {
-        skull.setAttribute("gltf-model", skullAnimated);
-        skull.setAttribute("animation-mixer", "clip: default;");
-        playButton.disabled = true;
-      }
-    });
-
-    // Update skull visibility
-    function updateSkullVisibility() {
-      if (!labelOn) {
-        skullStaticVisible = true;
-        skull.setAttribute("gltf-model", skullStatic);
-        playButton.disabled = false;
-      } else {
-        skullStaticVisible = false;
-        skull.setAttribute("gltf-model", "");
-        playButton.disabled = true;
-      }
-    }
-  </script>
-</body>
+      // Set an interval to continuously check the visibility of the skull target
+      setInterval(toggleAnimationButton, 100);
+    </script>
+  </body>
 </html>
