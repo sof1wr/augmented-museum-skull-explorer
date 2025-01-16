@@ -94,53 +94,53 @@
 
     <!-- Target and models for targetIndex: 0 -->
     <a-entity mindar-image-target="targetIndex: 0" stabilized="true">
-      <a-gltf-model id="model0" rotation="0 0 0" position="0 0 0" scale="0.1 0.1 0.1">
+      <a-gltf-model id="head" rotation="0 0 0" position="0 0 0" scale="0.1 0.1 0.1">
       </a-gltf-model>
     </a-entity>
 
     <!-- Target and models for targetIndex: 1 -->
     <a-entity mindar-image-target="targetIndex: 1" stabilized="true">
-      <a-gltf-model id="model1" rotation="0 0 0" position="0 0 0" scale="0.1 0.1 0.1">
+      <a-gltf-model id="skull" rotation="0 0 0" position="0 0 0" scale="0.5 0.5 0.5">
       </a-gltf-model>
     </a-entity>
 
   </a-scene>
 
   <script>
-    let model0 = document.getElementById('model0');
-    let model1 = document.getElementById('model1');
+    let head = document.getElementById('head');
+    let skull = document.getElementById('skull');
 
     // Define 3D model URLs for both targets
-    let model0A = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head%20(no%20animation).glb?v=1736479108551";
-    let model0B = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/asset.glb?v=1736055281951";
+    let head_normal = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head%20(no%20animation).glb?v=1736479108551";
+    let head_labeled = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/asset.glb?v=1736055281951";
     
-    let model1A = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/skull_jaw_animated.glb?v=1737047600479";
-    let model1B = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/SKULL.glb?v=1735542854531";
+    let skull_normal = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/skull_jaw_animated.glb?v=1737047600479";
+    let skull_labeled = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/SKULL.glb?v=1735542854531";
 
     // Store the previous model states for both targets
-    let previousModel0 = model0A;
-    let previousModel1 = model1A;
+    let previousHead = head_normal;
+    let previousSkull = skull_normal;
 
     // Start with initial models
-    model0.setAttribute('gltf-model', model0A);
-    model1.setAttribute('gltf-model', model1A);
+    head.setAttribute('gltf-model', head_normal);
+    skull.setAttribute('gltf-model', skull_normal);
 
     // Toggle models when the slider is toggled
     document.getElementById('modelToggle').addEventListener('change', function () {
       // Toggle models for targetIndex: 0
-      if (model0.getAttribute('gltf-model') === model0A) {
-        previousModel0 = model0A;
-        model0.setAttribute('gltf-model', model0B);
+      if (head.getAttribute('gltf-model') === head_normal) {
+        previousHead = head_normal;
+        head.setAttribute('gltf-model', head_labeled);
       } else {
-        model0.setAttribute('gltf-model', previousModel0);
+        head.setAttribute('gltf-model', previousHead);
       }
 
       // Toggle models for targetIndex: 1
-      if (model1.getAttribute('gltf-model') === model1A) {
-        previousModel1 = model1A;
-        model1.setAttribute('gltf-model', model1B);
+      if (skull.getAttribute('gltf-model') === skull_normal) {
+        previousSkull = skull_normal;
+        skull.setAttribute('gltf-model', skull_labeled);
       } else {
-        model1.setAttribute('gltf-model', previousModel1);
+        skull.setAttribute('gltf-model', previousSkull);
       }
     });
   </script>
