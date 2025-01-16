@@ -8,24 +8,36 @@
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 
   <style>
-    /* Slider Container */
-    .switch-container {
+    /* UI Containers */
+    .ui-container {
       position: absolute;
       font-family: 'Inter', sans-serif;
       font-weight: 700;
       top: 25px;
       left: 10px;
-      text-transform: uppercase;
       z-index: 1000;
+      color: white;
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    /* Slider Label */
-    .switch-label {
-      margin-right: 10px;
-      color: white;
+    /* Buttons */
+    .button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
       font-size: 16px;
+      cursor: pointer;
+    }
+
+    .button-play {
+      background-color: blue;
+      color: white;
+    }
+
+    .button-play:hover {
+      background-color: darkblue;
     }
 
     /* Slider Toggle */
@@ -74,13 +86,15 @@
   </style>
 </head>
 <body>
-  <!-- Slider Toggle Container -->
-  <div class="switch-container">
-    <span class="switch-label">Switch Models</span>
-    <label class="switch">
-      <input type="checkbox" id="modelToggle">
-      <span class="slider"></span>
-    </label>
+  <div class="ui-container">
+    <div>
+      <label>Switch Models:</label>
+      <label class="switch">
+        <input type="checkbox" id="modelToggle">
+        <span class="slider"></span>
+      </label>
+    </div>
+    <button class="button button-play" id="playAnimation" disabled>Play Skull Animation</button>
   </div>
 
   <a-scene mindar-image="imageTargetSrc: https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/targets.mind?v=1736479101926; 
@@ -94,55 +108,71 @@
 
     <!-- Target and models for targetIndex: 0 -->
     <a-entity mindar-image-target="targetIndex: 0" stabilized="true">
-      <a-gltf-model id="head" rotation="0 0 0" position="0 0 0" scale="0.1 0.1 0.1">
-      </a-gltf-model>
+      <a-gltf-model id="head" rotation="0 0 0" position="0 0 0" scale="0.1 0.1 0.1"></a-gltf-model>
     </a-entity>
 
     <!-- Target and models for targetIndex: 1 -->
     <a-entity mindar-image-target="targetIndex: 1" stabilized="true">
-      <a-gltf-model id="skull" rotation="0 0 0" position="0 0 0" scale="0.5 0.5 0.5">
-      </a-gltf-model>
+      <a-gltf-model id="skull" rotation="0 0 0" position="0 0 0" scale="0.5 0.5 0.5" animation-mixer="clip: none;"></a-gltf-model>
     </a-entity>
 
   </a-scene>
 
   <script>
-    let head = document.getElementById('head');
-    let skull = document.getElementById('skull');
+    const head = document.getElementById("head");
+    const skull = document.getElementById("skull");
+    const playButton = document.getElementById("playAnimation");
+    const toggleSwitch = document.getElementById("modelToggle");
 
-    // Define 3D model URLs for both targets
-    let head_normal = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head%20(no%20animation).glb?v=1736479108551";
-    let head_labeled = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/asset.glb?v=1736055281951";
-    
-    let skull_normal = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/skull_jaw_animated.glb?v=1737047600479";
-    let skull_labeled = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/SKULL.glb?v=1735542854531";
+    // Model URLs
+    const headNormal = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head%20(no%20animation).glb?v=1736479108551";
+    const headLabeled = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/asset.glb?v=1736055281951";
+    const skullStatic = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/SKULL.glb?v=1735542854531";
+    const skullAnimated = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/skull_jaw_animated.glb?v=1737047600479";
 
-    // Store the previous model states for both targets
-    let previousHead = head_normal;
-    let previousSkull = skull_normal;
+    // Initial state
+    let labelOn = false;
+    let skullStaticVisible = true;
 
-    // Start with initial models
-    head.setAttribute('gltf-model', head_normal);
-    skull.setAttribute('gltf-model', skull_normal);
+    head.setAttribute("gltf-model", headNormal);
+    skull.setAttribute("gltf-model", skullStatic);
 
-    // Toggle models when the slider is toggled
-    document.getElementById('modelToggle').addEventListener('change', function () {
-      // Toggle models for targetIndex: 0
-      if (head.getAttribute('gltf-model') === head_normal) {
-        previousHead = head_normal;
-        head.setAttribute('gltf-model', head_labeled);
+    // Toggle models
+    toggleSwitch.addEventListener("change", () => {
+      labelOn = toggleSwitch.checked;
+
+      // Head model toggle
+      if (labelOn) {
+        head.setAttribute("gltf-model", headLabeled);
       } else {
-        head.setAttribute('gltf-model', previousHead);
+        head.setAttribute("gltf-model", headNormal);
       }
 
-      // Toggle models for targetIndex: 1
-      if (skull.getAttribute('gltf-model') === skull_normal) {
-        previousSkull = skull_normal;
-        skull.setAttribute('gltf-model', skull_labeled);
-      } else {
-        skull.setAttribute('gltf-model', previousSkull);
+      // Skull visibility logic
+      updateSkullVisibility();
+    });
+
+    // Play animation button
+    playButton.addEventListener("click", () => {
+      if (skullStaticVisible && !labelOn) {
+        skull.setAttribute("gltf-model", skullAnimated);
+        skull.setAttribute("animation-mixer", "clip: default;");
+        playButton.disabled = true;
       }
     });
+
+    // Update skull visibility
+    function updateSkullVisibility() {
+      if (!labelOn) {
+        skullStaticVisible = true;
+        skull.setAttribute("gltf-model", skullStatic);
+        playButton.disabled = false;
+      } else {
+        skullStaticVisible = false;
+        skull.setAttribute("gltf-model", "");
+        playButton.disabled = true;
+      }
+    }
   </script>
 </body>
 </html>
