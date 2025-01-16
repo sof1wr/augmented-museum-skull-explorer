@@ -1,127 +1,208 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <title>AR Anatomy App</title>
-  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/gh/donmccurdy/aframe-extras@v7.0.0/dist/aframe-extras.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
-</head>
-<body>
-  <a-scene mindar-image="imageTargetSrc: https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/targets.mind?v=1736479101926; filterMinCF: 0.0005; filterBeta: 0.002;" 
-           color-space="sRGB" 
-           renderer="colorManagement: true, physicallyCorrectLights" 
-           vr-mode-ui="enabled: false" 
-           device-orientation-permission-ui="enabled: false">
-    <a-assets>
-      <!-- Links to your 3D models -->
-      <a-asset-item id="skull" src="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/SKULL%203D.glb?v=1735542854531"></a-asset-item>
-      <a-asset-item id="head" src="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head%20(no%20animation).glb?v=1736479108551"></a-asset-item>
-    </a-assets>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+    />
+    <title>AR Camera - MindAR</title>
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/donmccurdy/aframe-extras@v7.0.0/dist/aframe-extras.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  </head>
+  <body>
+    <a-scene
+      mindar-image="imageTargetSrc: https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/targets.mind?v=1736479101926; filterMinCF: 0.0005; filterBeta: 0.002;"
+      color-space="sRGB"
+      renderer="colorManagement: true, physicallyCorrectLights"
+      vr-mode-ui="enabled: false"
+      device-orientation-permission-ui="enabled: false"
+      emitevents="true"
+    >
+      <a-assets>
+        <!-- Links to your 3D models -->
+        <a-asset-item
+          id="skull"
+          src="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/SKULL%203D.glb?v=1735542854531"
+        ></a-asset-item>
+        <a-asset-item
+          id="head"
+          src="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head%20(no%20animation).glb?v=1736479108551"
+        ></a-asset-item>
+      </a-assets>
 
-    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+      <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 
-    <!-- Entities for each target -->
-    <a-entity mindar-image-target="targetIndex: 0" stable="true" gesture-detector>
-      <a-gltf-model rotation="0 90 0" position="0 0 0" scale="0.1 0.1 0.1" src="#head" animation-mixer></a-gltf-model>
-    </a-entity>
+      <!-- Entities for each target -->
+      <a-entity
+        mindar-image-target="targetIndex: 0"
+        stable="true"
+        gesture-detector
+      >
+        <a-gltf-model
+          rotation="0 90 0"
+          position="0 0 0"
+          scale="0.1 0.1 0.1"
+          src="#head"
+          animation-mixer
+          gesture-detector
+        ></a-gltf-model>
+      </a-entity>
 
-    <a-entity mindar-image-target="targetIndex: 1" stable="true" gesture-detector>
-      <a-gltf-model rotation="0 0 0" position="0 -0.25 0" scale="0.5 0.5 0.5" src="#skull" animation-mixer></a-gltf-model>
-    </a-entity>
-  </a-scene>
-  
-  <script>
-    // Gesture Detector Component for Rotation & Zoom
-    AFRAME.registerComponent('gesture-detector', {
-      schema: { enabled: { default: true }, sensitivity: { default: 0.5 }, zoomSpeed: { default: 0.01 } },
-      init: function () {
-        this.isDragging = false;
-        this.startX = 0;
-        this.startY = 0;
-        this.startRotation = { x: 0, y: 0 };
-        this.startScale = 0.1; // Initial scale
+      <a-entity
+        mindar-image-target="targetIndex: 1"
+        stable="true"
+        gesture-detector
+      >
+        <a-gltf-model
+          rotation="0 0 0"
+          position="0 -0.25 0"
+          scale="0.5 0.5 0.5"
+          src="#skull"
+          animation-mixer
+          gesture-detector
+        ></a-gltf-model>
+      </a-entity>
+    </a-scene>
 
-        // Mouse Events (Rotation)
-        this.el.sceneEl.addEventListener('mousedown', (e) => this.onStart(e));
-        this.el.sceneEl.addEventListener('mousemove', (e) => this.onMove(e));
-        this.el.sceneEl.addEventListener('mouseup', (e) => this.onEnd(e));
+    <script>
+      // Handle Marker 1
+      const imageTargetSrc = document.getElementById("imageTargetSrc");
+      const model1 = document.getElementById("skull");
 
-        // Touch Events (Rotation & Pinch-Zoom)
-        this.el.sceneEl.addEventListener('touchstart', (e) => this.onTouchStart(e));
-        this.el.sceneEl.addEventListener('touchmove', (e) => this.onTouchMove(e));
-        this.el.sceneEl.addEventListener('touchend', () => this.onEnd());
+      marker1.addEventListener("markerFound", () => {
+        model1.setAttribute("visible", true);
+      });
 
-        // Mouse Wheel (Zoom)
-        this.el.sceneEl.addEventListener('wheel', (e) => this.onZoom(e));
-      },
-      
-      onStart: function (event) {
-        if (this.data.enabled) {
-          this.isDragging = true;
-          this.startX = event.screenX;
-          this.startY = event.screenY;
-          const currentRotation = this.el.getAttribute('rotation');
-          this.startRotation = { x: currentRotation.x, y: currentRotation.y };
-        }
-      },
+      marker1.addEventListener("markerLost", () => {
+        // Keep the model visible when marker is lost
+        model1.setAttribute("arjs-anchor", false);
+        model1.setAttribute("visible", true);
+      });
 
-      onMove: function (event) {
-        if (this.isDragging && this.data.enabled) {
-          const deltaX = event.screenX - this.startX;
-          const deltaY = event.screenY - this.startY;
+      // Handle Marker 2
+      const imageTargetSrc = document.getElementById("imageTargetSrc");
+      const model2 = document.getElementById("head");
 
-          const newRotation = {
-            x: this.startRotation.x - deltaY * this.data.sensitivity, 
-            y: this.startRotation.y + deltaX * this.data.sensitivity, 
-          };
+      marker2.addEventListener("markerFound", () => {
+        model2.setAttribute("visible", true);
+      });
 
-          this.el.setAttribute('rotation', newRotation);
-        }
-      },
+      marker2.addEventListener("markerLost", () => {
+        // Keep the model visible when marker is lost
+        model2.setAttribute("arjs-anchor", false);
+        model2.setAttribute("visible", true);
+      });
 
-      onTouchStart: function (event) {
-        if (event.touches.length === 2) {
-          // Pinch start
-          this.startDistance = this.getTouchDistance(event.touches);
-          this.startScale = this.el.getAttribute('scale').x;
-        } else {
-          // Single touch (Rotation)
-          this.onStart(event.touches[0]);
-        }
-      },
+      // Gesture Detector Component for Rotation & Zoom
+      AFRAME.registerComponent("gesture-detector", {
+        schema: {
+          enabled: { default: true },
+          sensitivity: { default: 0.5 },
+          zoomSpeed: { default: 0.01 },
+        },
+        init: function () {
+          this.isDragging = false;
+          this.startX = 0;
+          this.startY = 0;
+          this.startRotation = { x: 0, y: 0 };
+          this.startScale = 1;
 
-      onTouchMove: function (event) {
-        if (event.touches.length === 2) {
-          // Handle pinch zoom
-          const newDistance = this.getTouchDistance(event.touches);
-          const scaleFactor = newDistance / this.startDistance;
-          const newScale = Math.min(Math.max(this.startScale * scaleFactor, 0.05), 1.5); // Limit zoom
-          this.el.setAttribute('scale', `${newScale} ${newScale} ${newScale}`);
-        } else {
-          // Single touch (Rotation)
-          this.onMove(event.touches[0]);
-        }
-      },
+          // Mouse Events (Rotation)
+          this.el.sceneEl.addEventListener("mousedown", (e) => this.onStart(e));
+          this.el.sceneEl.addEventListener("mousemove", (e) => this.onMove(e));
+          this.el.sceneEl.addEventListener("mouseup", () => this.onEnd());
 
-      onZoom: function (event) {
-        const scale = this.el.getAttribute('scale').x;
-        let newScale = scale + (event.deltaY * -this.data.zoomSpeed);
-        newScale = Math.min(Math.max(newScale, 0.05), 1.5); // Limit zoom
-        this.el.setAttribute('scale', `${newScale} ${newScale} ${newScale}`);
-      },
+          // Touch Events (Rotation & Pinch-Zoom)
+          this.el.sceneEl.addEventListener("touchstart", (e) =>
+            this.onTouchStart(e)
+          );
+          this.el.sceneEl.addEventListener("touchmove", (e) =>
+            this.onTouchMove(e)
+          );
+          this.el.sceneEl.addEventListener("touchend", () => this.onEnd());
 
-      getTouchDistance: function (touches) {
-        const dx = touches[0].clientX - touches[1].clientX;
-        const dy = touches[0].clientY - touches[1].clientY;
-        return Math.sqrt(dx * dx + dy * dy);
-      },
+          // Mouse Wheel (Zoom)
+          this.el.sceneEl.addEventListener("wheel", (e) => this.onZoom(e));
+        },
 
-      onEnd: function () {
-        this.isDragging = false;
-      },
-    });
-  </script>
-</body>
+        onStart: function (event) {
+          if (this.data.enabled) {
+            this.isDragging = true;
+            this.startX = event.screenX;
+            this.startY = event.screenY;
+            const currentRotation = this.el.getAttribute("rotation");
+            this.startRotation = { x: currentRotation.x, y: currentRotation.y };
+          }
+        },
+
+        onMove: function (event) {
+          if (this.isDragging && this.data.enabled) {
+            const deltaX = event.screenX - this.startX;
+            const deltaY = event.screenY - this.startY;
+
+            const newRotation = {
+              x: this.startRotation.x - deltaY * this.data.sensitivity,
+              y: this.startRotation.y + deltaX * this.data.sensitivity,
+            };
+
+            this.el.setAttribute("rotation", newRotation);
+          }
+        },
+
+        onTouchStart: function (event) {
+          if (event.touches.length === 2) {
+            // Pinch start
+            this.startDistance = this.getTouchDistance(event.touches);
+            this.startScale = this.el.getAttribute("scale").x;
+          } else {
+            // Single touch (Rotation)
+            this.onStart(event.touches[0]);
+          }
+        },
+
+        onTouchMove: function (event) {
+          if (event.touches.length === 2) {
+            // Handle pinch zoom
+            const newDistance = this.getTouchDistance(event.touches);
+            const scaleFactor = newDistance / this.startDistance;
+            const newScale = Math.min(
+              Math.max(this.startScale * scaleFactor, 0.1),
+              2
+            ); // Limit zoom
+            this.el.setAttribute("scale", {
+              x: newScale,
+              y: newScale,
+              z: newScale,
+            });
+          } else {
+            // Single touch (Rotation)
+            this.onMove(event.touches[0]);
+          }
+        },
+
+        onZoom: function (event) {
+          const scale = this.el.getAttribute("scale").x;
+          let newScale = scale + event.deltaY * -this.data.zoomSpeed;
+          newScale = Math.min(Math.max(newScale, 0.1), 2); // Limit zoom
+          this.el.setAttribute("scale", {
+            x: newScale,
+            y: newScale,
+            z: newScale,
+          });
+        },
+
+        getTouchDistance: function (touches) {
+          const dx = touches[0].clientX - touches[1].clientX;
+          const dy = touches[0].clientY - touches[1].clientY;
+          return Math.sqrt(dx * dx + dy * dy);
+        },
+
+        onEnd: function () {
+          this.isDragging = false;
+        },
+      });
+    </script>
+  </body>
 </html>
