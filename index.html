@@ -236,7 +236,7 @@
   const jawButton = document.getElementById("showJaw");
 
   // Model URLs
-  const head_normal = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head%20(no%20animation).glb?v=1736479108551";
+  const head_normal = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head%20(no%20animation).glb?v=17364791085519";
   const head_labeled = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/SKULL.glb?v=1735542854531";
   const skull_normal = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/SKULL.glb?v=1735542854531";
   const skull_labeled = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head%20(no%20animation).glb?v=1736479108551";
@@ -292,6 +292,17 @@ skullTarget.addEventListener("targetLost", () => {
   jawButtonContainer.style.display = "none"; // Hide the button
   jawEntity.setAttribute("visible", "true"); // Hide the jaw model
 });
+  
+jawButton.addEventListener("click", () => {
+  console.log("Jaw model button clicked.");
+  jawEntity.setAttribute("gltf-model", jawModelURL); // Set the model URL
+  jawEntity.setAttribute("visible", "true"); // Make it visible
+jawEntity.setAttribute("position", "0 1 -2"); // Adjust for better visibility
+  jawEntity.setAttribute("scale", "0.1 0.1 0.1"); // Adjust scale
+  console.log("Jaw model attributes updated.");
+  console.log("Jaw entity attributes:", jawEntity.getAttribute("gltf-model"), jawEntity.getAttribute("visible"));
+});
+
 
 </script>
   </body>
