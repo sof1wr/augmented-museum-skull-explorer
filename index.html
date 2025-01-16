@@ -3,19 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <title>AR CAMERA MIND.JSl</title>
+  <title>AR Anatomy App</title>
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/gh/donmccurdy/aframe-extras@v7.0.0/dist/aframe-extras.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 </head>
 <body>
-
   <a-scene mindar-image="imageTargetSrc: https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/targets.mind?v=1736479101926; filterMinCF: 0.0005; filterBeta: 0.002;" 
-           
-             color-space="sRGB" 
-             renderer="colorManagement: true, physicallyCorrectLights" 
-             vr-mode-ui="enabled: false" 
-             device-orientation-permission-ui="enabled: false">
+           color-space="sRGB" 
+           renderer="colorManagement: true, physicallyCorrectLights" 
+           vr-mode-ui="enabled: false" 
+           device-orientation-permission-ui="enabled: false">
     <a-assets>
       <!-- Links to your 3D models -->
       <a-asset-item id="skull" src="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/SKULL%203D.glb?v=1735542854531"></a-asset-item>
@@ -25,16 +23,16 @@
     <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 
     <!-- Entities for each target -->
-    <a-entity mindar-image-target="targetIndex: 0" stable="true">
+    <a-entity mindar-image-target="targetIndex: 0" stable="true" gesture-detector>
       <a-gltf-model rotation="0 90 0" position="0 0 0" scale="0.1 0.1 0.1" src="#head" animation-mixer></a-gltf-model>
     </a-entity>
 
-    <a-entity mindar-image-target="targetIndex: 1" stable="true">
+    <a-entity mindar-image-target="targetIndex: 1" stable="true" gesture-detector>
       <a-gltf-model rotation="0 0 0" position="0 -0.25 0" scale="0.5 0.5 0.5" src="#skull" animation-mixer></a-gltf-model>
     </a-entity>
   </a-scene>
   
-    <script>
+  <script>
     // Gesture Detector Component for Rotation & Zoom
     AFRAME.registerComponent('gesture-detector', {
       schema: { enabled: { default: true }, sensitivity: { default: 0.5 }, zoomSpeed: { default: 0.01 } },
@@ -100,7 +98,7 @@
           const newDistance = this.getTouchDistance(event.touches);
           const scaleFactor = newDistance / this.startDistance;
           const newScale = Math.min(Math.max(this.startScale * scaleFactor, 0.05), 1.5); // Limit zoom
-          this.el.setAttribute('scale', ${newScale} ${newScale} ${newScale});
+          this.el.setAttribute('scale', `${newScale} ${newScale} ${newScale}`);
         } else {
           // Single touch (Rotation)
           this.onMove(event.touches[0]);
@@ -111,7 +109,7 @@
         const scale = this.el.getAttribute('scale').x;
         let newScale = scale + (event.deltaY * -this.data.zoomSpeed);
         newScale = Math.min(Math.max(newScale, 0.05), 1.5); // Limit zoom
-        this.el.setAttribute('scale', ${newScale} ${newScale} ${newScale});
+        this.el.setAttribute('scale', `${newScale} ${newScale} ${newScale}`);
       },
 
       getTouchDistance: function (touches) {
@@ -125,6 +123,5 @@
       },
     });
   </script>
-
 </body>
 </html>
