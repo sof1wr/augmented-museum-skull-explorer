@@ -131,6 +131,30 @@
       #close-popup:hover {
         background-color: darkred;
       }
+      
+  /* Style for the Jaw Button */
+  #jawButtonContainer {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+  }
+
+  #showJaw {
+    padding: 15px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    background-color: #28a745;
+    color: white;
+    cursor: pointer;
+  }
+
+  #showJaw:hover {
+    background-color: #218838;
+  }
     </style>
   </head>
   <body>
@@ -156,6 +180,11 @@
       </video>
       <button id="close-popup">Close</button>
     </div>
+    
+    <!-- Jaw Model Button -->
+<div id="jawButtonContainer" style="display: none;">
+  <button id="showJaw">Click Here</button>
+</div>
 
     <a-scene
       mindar-image="imageTargetSrc: https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/targets.mind?v=1736479101926; 
@@ -186,6 +215,11 @@
           scale="0.5 0.5 0.5"
         ></a-gltf-model>
       </a-entity>
+      
+      <!-- Jaw Model -->
+<a-entity id="jawModel" position="0 1 -2" visible="false">
+  <a-gltf-model rotation="0 0 0" scale="0.3 0.3 0.3"></a-gltf-model>
+</a-entity>
     </a-scene>
     
 
@@ -199,6 +233,10 @@
   const closePopup = document.getElementById("close-popup");
   const skullTarget = document.querySelector('[mindar-image-target="targetIndex: 1"]');
   const headTarget = document.querySelector('[mindar-image-target="targetIndex: 0"]');
+  const jawButtonContainer = document.getElementById("jawButtonContainer");
+  const jawButton = document.getElementById("showJaw");
+  const jawEntity = document.getElementById("jawModel");
+  const skullEntity = document.getElementById("skull");
 
   // Model URLs
   const head_normal = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head%20(no%20animation).glb?v=1736479108551";
@@ -206,6 +244,8 @@
   const skull_normal = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/SKULL.glb?v=1735542854531";
   const skull_labeled = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head%20(no%20animation).glb?v=1736479108551";
   const skull_animated = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/skull_jaw_animated.glb?v=1737047600479";
+    const jaw =
+    "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/jaw.glb?v=1737040339379";
 
   // Initialize models
   head.setAttribute("gltf-model", head_normal);
@@ -246,6 +286,36 @@
 
   // Ensure that the Play Animation button is always visible
   playAnimation.style.display = "block";  // Force it to always be visible
+  
+  // Check if the skull model is loaded successfully
+  skullEntity.addEventListener("model-loaded", () => {
+    console.log("Skull model loaded.");
+    jawButtonContainer.style.display = "block"; // Show the button
+  });
+
+  // Log an error if the model fails to load
+  skullEntity.addEventListener("model-error", () => {
+    console.error("Failed to load skull model.");
+  });
+
+  // Fallback: Show the button after a delay if the event doesn't fire
+  setTimeout(() => {
+    if (skullEntity.object3D.children.length > 0) {
+      console.log("Skull model appears to be loaded (fallback).");
+      jawButtonContainer.style.display = "block";
+    }
+  }, 3000); // Adjust delay based on model load time
+
+  // Handle button click to show the jaw model
+  jawButton.addEventListener("click", () => {
+    if (jawModelURL) {
+      jawEntity.setAttribute("gltf-model", jawModelURL); // Set jaw model
+      jawEntity.setAttribute("visible", "true"); // Make jaw model visible
+      alert("Jaw model displayed!");
+    } else {
+      alert("Jaw model URL is missing!");
+    }
+  });
 </script>
 
 
