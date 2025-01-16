@@ -1,71 +1,180 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <title>AR Camera - MindAR</title>
-  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/gh/donmccurdy/aframe-extras@v7.0.0/dist/aframe-extras.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
-</head>
-<body>
-
-  <a-scene mindar-image="imageTargetSrc: https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/targets.mind?v=1736479101926; filterMinCF: 0.0005; filterBeta: 0.002;" 
-           color-space="sRGB" 
-           renderer="colorManagement: true, physicallyCorrectLights" 
-           vr-mode-ui="enabled: false" 
-           device-orientation-permission-ui="enabled: false"
-           emitevents="true">
-    <a-assets>
-      <!-- Links to your 3D models -->
-      <a-asset-item id="skull" src="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/skull_jaw_animated.glb?v=1737047600479"></a-asset-item>
-      <a-asset-item id="labeled-skull" src="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/SKULL.glb?v=1735542854531"></a-asset-item>
-      <a-asset-item id="head" src="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head%20(no%20animation).glb?v=1736479108551"></a-asset-item>
-      <a-asset-item id="labeled-head" src="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/asset.glb?v=1736055281951"></a-asset-item>
-    </a-assets>
-
-    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
-
-    <!-- Entities for each target -->
-    <a-entity mindar-image-target="targetIndex: 0" stable="true" gesture-detector>
-      <a-gltf-model id="model-head" rotation="0 90 0" position="0 0 0" scale="0.1 0.1 0.1" src="#head" animation-mixer gesture-detector></a-gltf-model>
-    </a-entity>
-
-    <a-entity mindar-image-target="targetIndex: 1" stable="true" gesture-detector>
-      <a-gltf-model id="model-skull" rotation="0 0 0" position="0 -0.25 0" scale="0.5 0.5 0.5" src="#skull" animation-mixer gesture-detector></a-gltf-model>
-    </a-entity>
-  </a-scene>
-  
-  <!-- Toggle Button -->
-  <button id="toggle-labels" style="position: fixed; top: 10px; left: 10px; z-index: 100;">Toggle Labels</button>
-
-  <script>
-    // Toggle Label Button Logic
-    const toggleButton = document.getElementById('toggle-labels');
-    const modelHead = document.getElementById('model-head');
-    const modelSkull = document.getElementById('model-skull');
-
-    // Model URLs
-    const models = {
-      head: {
-        unlabeled: '#head',
-        labeled: '#labeled-head'
-      },
-      skull: {
-        unlabeled: '#skull',
-        labeled: '#labeled-skull'
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+    />
+    <title>AR Camera - MindAR</title>
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/donmccurdy/aframe-extras@v7.0.0/dist/aframe-extras.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+    <style>
+      /* Slider Label */
+      .switch-label {
+        margin-right: 10px;
+        color: white;
+        font-size: 16px;
       }
-    };
 
-    let labelsEnabled = false; // Start without labels
+      /* Slider Toggle */
+      .switch {
+        position: relative;
+        display: inline-block;
+        width: 50px;
+        height: 25px;
+      }
 
-    toggleButton.addEventListener('click', () => {
-      labelsEnabled = !labelsEnabled;
+      .switch input {
+        display: none;
+      }
 
-      // Update models based on toggle state
-      modelHead.setAttribute('gltf-model', labelsEnabled ? models.head.labeled : models.head.unlabeled);
-      modelSkull.setAttribute('gltf-model', labelsEnabled ? models.skull.labeled : models.skull.unlabeled);
-    });
-  </script>
-</body>
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: red;
+        transition: 0.4s;
+        border-radius: 25px;
+      }
+
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 19px;
+        width: 19px;
+        left: 3px;
+        bottom: 3px;
+        background-color: white;
+        transition: 0.4s;
+        border-radius: 50%;
+      }
+
+      input:checked + .slider {
+        background-color: green;
+      }
+
+      input:checked + .slider:before {
+        transform: translateX(25px);
+      }
+    </style>
+  </head>
+  <body>
+    <a-scene
+      mindar-image="imageTargetSrc: https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/targets.mind?v=1736479101926; filterMinCF: 0.0001; filterBeta: 0.0015;"
+      color-space="sRGB"
+      renderer="colorManagement: true, physicallyCorrectLights"
+      vr-mode-ui="enabled: false"
+      device-orientation-permission-ui="enabled: false"
+      emitevents="true"
+    >
+      <a-assets>
+        <!-- Links to your 3D models -->
+        <a-asset-item
+          id="skull"
+          src="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/skull_jaw_animated.glb?v=1737047600479"
+        ></a-asset-item>
+        <a-asset-item
+          id="labeled-skull"
+          src="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/SKULL.glb?v=1735542854531"
+        ></a-asset-item>
+        <a-asset-item
+          id="head"
+          src="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head%20(no%20animation).glb?v=1736479108551"
+        ></a-asset-item>
+        <a-asset-item
+          id="labeled-head"
+          src="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/asset.glb?v=1736055281951"
+        ></a-asset-item>
+      </a-assets>
+
+      <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+      <!-- Entities for each target -->
+      <a-entity
+        mindar-image-target="targetIndex: 0"
+        stable="true"
+        gesture-detector
+      >
+        <a-gltf-model
+          id="model-head"
+          rotation="0 90 0"
+          position="0 0 0"
+          scale="0.1 0.1 0.1"
+          src="#head"
+          animation-mixer
+        ></a-gltf-model>
+      </a-entity>
+
+      <a-entity
+        mindar-image-target="targetIndex: 1"
+        stable="true"
+        gesture-detector
+      >
+        <a-gltf-model
+          id="model-skull"
+          rotation="0 0 0"
+          position="0 -0.25 0"
+          scale="0.5 0.5 0.5"
+          src="#skull"
+          animation-mixer
+        ></a-gltf-model>
+      </a-entity>
+    </a-scene>
+
+    <!-- Slider Toggle Container -->
+    <div class="switch-container">
+      <span class="switch-label">Switch Models</span>
+      <label class="switch">
+        <input type="checkbox" id="modelToggle" />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <script>
+      let model0 = document.getElementById('model0');
+      let model1 = document.getElementById('model1');
+
+      // Define 3D model URLs for both targets
+      let model0A = "https://cdn.glitch.global/59785df9-049c-4a7a-b31c-2aa2f19a4065/male%20latest%20trust%20me.glb?v=1736428305677";
+      let model0B = "https://cdn.glitch.global/59785df9-049c-4a7a-b31c-2aa2f19a4065/malemodellabel(uat).glb?v=1737040335854";
+
+      let model1A = "https://cdn.glitch.global/59785df9-049c-4a7a-b31c-2aa2f19a4065/female_pelvis_section_2blend(3).glb?v=1736428328417";
+      let model1B = "https://cdn.glitch.global/59785df9-049c-4a7a-b31c-2aa2f19a4065/femalemodelwithlabel(uat)glb.glb?v=1737038392177";
+
+
+
+      // Store the previous model states for both targets
+      let previousModel0 = model0A;
+      let previousModel1 = model1A;
+
+      // Start with initial models
+      model0.setAttribute('gltf-model', model0A);
+      model1.setAttribute('gltf-model', model1A);
+
+      // Toggle models when the slider is toggled
+      document.getElementById('modelToggle').addEventListener('change', function () {
+        // Toggle models for targetIndex: 0
+        if (model0.getAttribute('gltf-model') === model0A) {
+          previousModel0 = model0A;
+          model0.setAttribute('gltf-model', model0B);
+        } else {
+          model0.setAttribute('gltf-model', previousModel0);
+        }
+
+        // Toggle models for targetIndex: 1
+        if (model1.getAttribute('gltf-model') === model1A) {
+          previousModel1 = model1A;
+          model1.setAttribute('gltf-model', model1B);
+        } else {
+          model1.setAttribute('gltf-model', previousModel1);
+        }
+      });
+      });
+    </script>
+  </body>
 </html>
