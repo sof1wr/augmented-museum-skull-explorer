@@ -221,11 +221,10 @@
   <a-gltf-model rotation="0 0 0" scale="0.1 0.1 0.1"></a-gltf-model>
 </a-entity>
     </a-scene>
-    
-
 <script>
   const head = document.getElementById("head");
   const skull = document.getElementById("skull");
+  const jawEntity = document.getElementById("jawModel");
   const labelToggle = document.getElementById("labelToggle");
   const playAnimation = document.getElementById("playAnimation");
   const animationContent = document.getElementById("animation-content");
@@ -235,8 +234,6 @@
   const headTarget = document.querySelector('[mindar-image-target="targetIndex: 0"]');
   const jawButtonContainer = document.getElementById("jawButtonContainer");
   const jawButton = document.getElementById("showJaw");
-  const jawEntity = document.getElementById("jawModel");
-  const skullEntity = document.getElementById("skull");
 
   // Model URLs
   const head_normal = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head%20(no%20animation).glb?v=1736479108551";
@@ -244,8 +241,7 @@
   const skull_normal = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/SKULL.glb?v=1735542854531";
   const skull_labeled = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head%20(no%20animation).glb?v=1736479108551";
   const skull_animated = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/skull_jaw_animated.glb?v=1737047600479";
-    const jawModelURL =
-    "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/jaw.glb?v=1737040339379";
+  const jawModelURL = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head%20(no%20animation).glb?v=17364791085519";
 
   // Initialize models
   head.setAttribute("gltf-model", head_normal);
@@ -297,45 +293,6 @@ skullTarget.addEventListener("targetLost", () => {
   jawEntity.setAttribute("visible", "true"); // Hide the jaw model
 });
 
-// Log when the skull model is loaded
-skullEntity.addEventListener("model-loaded", () => {
-  console.log("Skull model loaded successfully.");
-});
-
-// Log error if the skull model fails to load
-skullEntity.addEventListener("model-error", () => {
-  console.error("Failed to load skull model.");
-});
-
-// Handle jaw button click
-jawButton.addEventListener("click", () => {
-  if (jawModelURL) {
-    jawEntity.setAttribute("gltf-model", jawModelURL); // Load the jaw model
-    jawEntity.setAttribute("visible", "true"); // Show the jaw model
-    setTimeout(() => {
-  skullEntity.setAttribute("visible", "false");
-}, 500);
-    skullEntity.setAttribute("visible", "false"); // Hide the skull model
-    console.log("Jaw model displayed!");
-    
-  } else {
-    console.error("Jaw model URL is missing!");
-  }
-});
-
-  
-  jawEntity.addEventListener("model-loaded", () => {
-  console.log("Jaw model loaded successfully!");
-});
-
-jawEntity.addEventListener("model-error", () => {
-  console.error("Failed to load jaw model.");
-});
-
-
-
 </script>
-
-
   </body>
 </html>
