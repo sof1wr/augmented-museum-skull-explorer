@@ -3,12 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <title>Switch, Rotate and Zoom 3D Model</title>
+  <title>AR CAMERA MIND.JSl</title>
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/gh/donmccurdy/aframe-extras@v7.0.0/dist/aframe-extras.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+</head>
+<body>
 
-  <script>
+  <a-scene mindar-image="imageTargetSrc: https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/targets.mind?v=1736479101926; filterMinCF: 0.0005; filterBeta: 0.002;" 
+           
+             color-space="sRGB" 
+             renderer="colorManagement: true, physicallyCorrectLights" 
+             vr-mode-ui="enabled: false" 
+             device-orientation-permission-ui="enabled: false">
+    <a-assets>
+      <!-- Links to your 3D models -->
+      <a-asset-item id="skull" src="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/SKULL%203D.glb?v=1735542854531"></a-asset-item>
+      <a-asset-item id="head" src="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head%20(no%20animation).glb?v=1736479108551"></a-asset-item>
+    </a-assets>
+
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+    <!-- Entities for each target -->
+    <a-entity mindar-image-target="targetIndex: 0" stable="true">
+      <a-gltf-model rotation="0 90 0" position="0 0 0" scale="0.1 0.1 0.1" src="#head" animation-mixer></a-gltf-model>
+    </a-entity>
+
+    <a-entity mindar-image-target="targetIndex: 1" stable="true">
+      <a-gltf-model rotation="0 0 0" position="0 -0.25 0" scale="0.5 0.5 0.5" src="#skull" animation-mixer></a-gltf-model>
+    </a-entity>
+  </a-scene>
+  
+    <script>
     // Gesture Detector Component for Rotation & Zoom
     AFRAME.registerComponent('gesture-detector', {
       schema: { enabled: { default: true }, sensitivity: { default: 0.5 }, zoomSpeed: { default: 0.01 } },
@@ -97,48 +123,6 @@
       onEnd: function () {
         this.isDragging = false;
       },
-    });
-  </script>
-
-</head>
-<body>
-
-<a-scene mindar-image="imageTargetSrc: https://cdn.glitch.global/9659e204-7625-4389-bbee-5f7461614a37/targets.mind?v=1736477386448; 
-  filterMinCF: 0.0005; filterBeta: 0.002;" 
-  color-space="sRGB" 
-  renderer="colorManagement: true, physicallyCorrectLights" 
-  vr-mode-ui="enabled: false" 
-  device-orientation-permission-ui="enabled: false">
-
-  <a-camera position="0 1.5 3" look-controls="enabled: false"></a-camera>
-
-  <!-- Target and model -->
-  <a-entity mindar-image-target="targetIndex: 1" stabilized="true">
-    <a-gltf-model id="model" rotation="0 0 0" position="0 0 0" scale="0.1 0.1 0.1"
-      animation-mixer gesture-detector>
-    </a-gltf-model>
-  </a-entity>
-
-</a-scene>
-
-
-  <script>
-    let model = document.getElementById('model');
-
-    // Define 3D model URLs
-    let model1 = "https://cdn.glitch.global/9659e204-7625-4389-bbee-5f7461614a37/cross%20section%20w%20rbc.glb?v=1736477373450";
-    let model2 = "https://cdn.glitch.global/159f4660-58cd-4e2e-950f-e56989d8058b/heart%20full%20THE%20ONE%20YAYAY.glb?v=1737021329477";
-
-    let currentModel = model1; // Start with model1
-    model.setAttribute('gltf-model', currentModel); // Set the initial model
-
-    document.addEventListener('click', function () {
-      currentModel = (currentModel === model1) ? model2 : model1; // Toggle models
-      model.setAttribute('gltf-model', currentModel); // Update model
-    });
-
-    document.querySelector('a-scene').addEventListener('loaded', function () {
-      document.getElementById('loadingMessage').setAttribute('visible', 'false');
     });
   </script>
 
