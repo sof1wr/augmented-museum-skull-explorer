@@ -11,14 +11,34 @@
     <script src="https://cdn.jsdelivr.net/gh/donmccurdy/aframe-extras@v7.0.0/dist/aframe-extras.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
     <style>
-      /* Slider Label */
+      body {
+        margin: 0;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+      }
+
+      /* Position the toggle container */
+      .switch-container {
+        position: absolute;
+        bottom: 10px; /* Adjust for better placement */
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        background-color: rgba(0, 0, 0, 0.7);
+        padding: 10px 20px;
+        border-radius: 25px;
+        z-index: 1000; /* Ensure it is above the AR scene */
+      }
+
+      /* Text label for the toggle */
       .switch-label {
         margin-right: 10px;
         color: white;
         font-size: 16px;
       }
 
-      /* Slider Toggle */
+      /* Toggle switch styling */
       .switch {
         position: relative;
         display: inline-block;
@@ -73,13 +93,12 @@
       emitevents="true"
     >
       <a-assets>
-        <!-- Links to your 3D models -->
         <a-asset-item
           id="skull"
           src="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/skull_jaw_animated.glb?v=1737047600479"
         ></a-asset-item>
         <a-asset-item
-          id="labeled-skull"
+          id="skull-labeled"
           src="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/SKULL.glb?v=1735542854531"
         ></a-asset-item>
         <a-asset-item
@@ -87,46 +106,35 @@
           src="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head%20(no%20animation).glb?v=1736479108551"
         ></a-asset-item>
         <a-asset-item
-          id="labeled-head"
+          id="head-labeled"
           src="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/asset.glb?v=1736055281951"
         ></a-asset-item>
       </a-assets>
 
       <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 
-      <!-- Entities for each target -->
-      <a-entity
-        mindar-image-target="targetIndex: 0"
-        stable="true"
-        gesture-detector
-      >
+      <a-entity mindar-image-target="targetIndex: 0" stable="true">
         <a-gltf-model
-          id="model-head"
+          id="head-model"
           rotation="0 90 0"
           position="0 0 0"
           scale="0.1 0.1 0.1"
           src="#head"
-          animation-mixer
         ></a-gltf-model>
       </a-entity>
 
-      <a-entity
-        mindar-image-target="targetIndex: 1"
-        stable="true"
-        gesture-detector
-      >
+      <a-entity mindar-image-target="targetIndex: 1" stable="true">
         <a-gltf-model
-          id="model-skull"
+          id="skull-model"
           rotation="0 0 0"
           position="0 -0.25 0"
           scale="0.5 0.5 0.5"
           src="#skull"
-          animation-mixer
         ></a-gltf-model>
       </a-entity>
     </a-scene>
 
-    <!-- Slider Toggle Container -->
+    <!-- Toggle Switch -->
     <div class="switch-container">
       <span class="switch-label">Switch Models</span>
       <label class="switch">
@@ -136,45 +144,44 @@
     </div>
 
     <script>
-      let model0 = document.getElementById('model0');
-      let model1 = document.getElementById('model1');
+      const headModel = document.getElementById("head-model");
+      const skullModel = document.getElementById("skull-model");
 
-      // Define 3D model URLs for both targets
-      let model0A = "https://cdn.glitch.global/59785df9-049c-4a7a-b31c-2aa2f19a4065/male%20latest%20trust%20me.glb?v=1736428305677";
-      let model0B = "https://cdn.glitch.global/59785df9-049c-4a7a-b31c-2aa2f19a4065/malemodellabel(uat).glb?v=1737040335854";
+      // URLs for models
+      const models = {
+        head: {
+          default: "#head",
+          labeled: "#head-labeled",
+        },
+        skull: {
+          default: "#skull",
+          labeled: "#skull-labeled",
+        },
+      };
 
-      let model1A = "https://cdn.glitch.global/59785df9-049c-4a7a-b31c-2aa2f19a4065/female_pelvis_section_2blend(3).glb?v=1736428328417";
-      let model1B = "https://cdn.glitch.global/59785df9-049c-4a7a-b31c-2aa2f19a4065/femalemodelwithlabel(uat)glb.glb?v=1737038392177";
+      let labelsEnabled = false;
 
+      document
+        .getElementById("modelToggle")
+        .addEventListener("change", function () {
+          labelsEnabled = !labelsEnabled;
 
+          headModel.setAttribute(
+            "gltf-model",
+            labelsEnabled ? models.head.labeled : models.head.default
+          );
 
-      // Store the previous model states for both targets
-      let previousModel0 = model0A;
-      let previousModel1 = model1A;
+          skullModel.setAttribute(
+            "gltf-model",
+            labelsEnabled ? models.skull.labeled : models.skull.default
+          );
 
-      // Start with initial models
-      model0.setAttribute('gltf-model', model0A);
-      model1.setAttribute('gltf-model', model1A);
-
-      // Toggle models when the slider is toggled
-      document.getElementById('modelToggle').addEventListener('change', function () {
-        // Toggle models for targetIndex: 0
-        if (model0.getAttribute('gltf-model') === model0A) {
-          previousModel0 = model0A;
-          model0.setAttribute('gltf-model', model0B);
-        } else {
-          model0.setAttribute('gltf-model', previousModel0);
-        }
-
-        // Toggle models for targetIndex: 1
-        if (model1.getAttribute('gltf-model') === model1A) {
-          previousModel1 = model1A;
-          model1.setAttribute('gltf-model', model1B);
-        } else {
-          model1.setAttribute('gltf-model', previousModel1);
-        }
-      });
-      });
+          console.log(
+            `Models updated: Head = ${
+              labelsEnabled ? "Labeled" : "Default"
+            }, Skull = ${labelsEnabled ? "Labeled" : "Default"}`
+          );
+        });
     </script>
   </body>
 </html>
