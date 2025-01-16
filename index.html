@@ -188,61 +188,73 @@
       </a-entity>
     </a-scene>
 
-    <script>
-      const head = document.getElementById("head");
-      const skull = document.getElementById("skull");
-      const labelToggle = document.getElementById("labelToggle");
-      const playAnimation = document.getElementById("playAnimation");
-      const animationContent = document.getElementById("animation-content");
-      const animationVideo = document.getElementById("animation-video");
-      const closePopup = document.getElementById("close-popup");
+<script>
+  const head = document.getElementById("head");
+  const skull = document.getElementById("skull");
+  const labelToggle = document.getElementById("labelToggle");
+  const playAnimation = document.getElementById("playAnimation");
+  const animationContent = document.getElementById("animation-content");
+  const animationVideo = document.getElementById("animation-video");
+  const closePopup = document.getElementById("close-popup");
+  const skullTarget = document.querySelector('[mindar-image-target="targetIndex: 1"]');
+  const headTarget = document.querySelector('[mindar-image-target="targetIndex: 0"]');
 
-      // Model URLs
-      const head_normal =
-        "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head%20(no%20animation).glb?v=1736479108551";
-      const head_labeled =
-        "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/SKULL.glb?v=1735542854531";
-      const skull_normal =
-        "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/SKULL.glb?v=1735542854531";
-      const skull_labeled =
-        "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head%20(no%20animation).glb?v=1736479108551";
-      const skull_animated =
-        "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/skull_jaw_animated.glb?v=1737047600479";
+  // Model URLs
+  const head_normal = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head%20(no%20animation).glb?v=1736479108551";
+  const head_labeled = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/SKULL.glb?v=1735542854531";
+  const skull_normal = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/SKULL.glb?v=1735542854531";
+  const skull_labeled = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head%20(no%20animation).glb?v=1736479108551";
+  const skull_animated = "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/skull_jaw_animated.glb?v=1737047600479";
 
-      // Initialize models
+  // Initialize models
+  head.setAttribute("gltf-model", head_normal);
+  skull.setAttribute("gltf-model", skull_normal);
+
+  // Label Toggle Behavior
+  labelToggle.addEventListener("change", () => {
+    if (labelToggle.checked) {
+      head.setAttribute("gltf-model", head_labeled);
+      skull.setAttribute("gltf-model", skull_labeled);
+    } else {
       head.setAttribute("gltf-model", head_normal);
       skull.setAttribute("gltf-model", skull_normal);
+    }
+  });
 
-      // Label Toggle Behavior
-      labelToggle.addEventListener("change", () => {
-        if (labelToggle.checked) {
-          head.setAttribute("gltf-model", head_labeled);
-          skull.setAttribute("gltf-model", skull_labeled);
-        } else {
-          head.setAttribute("gltf-model", head_normal);
-          skull.setAttribute("gltf-model", skull_normal);
-        }
-      });
+  // Play Animation Button Logic
+  playAnimation.addEventListener("click", () => {
+    // Check if the head target is visible
+    if (headTarget.object3D.visible) {
+      // Open popup video player for head
+      animationContent.style.display = "block";
+    }
+    // Check if the skull target is visible and labels are off
+    else if (skullTarget.object3D.visible && !labelToggle.checked) {
+      // Switch to animated model for skull
+      skull.setAttribute("gltf-model", skull_animated);
+    } else {
+      alert("Turn off labels to view the animation on the skull!");
+    }
+  });
 
-      // Play Animation Button Logic
-      playAnimation.addEventListener("click", () => {
-        const isHeadVisible = head.getAttribute("visible");
-        const isSkullVisible = skull.getAttribute("visible");
+  // Close Popup
+  closePopup.addEventListener("click", () => {
+    animationContent.style.display = "none";
+    animationVideo.pause();
+  });
 
-        if (isHeadVisible) {
-          // Show popup for head animation
-          animationContent.style.display = "block";
-        } else if (isSkullVisible) {
-          // Switch to animated model for skull
-          skull.setAttribute("gltf-model", skull_animated);
-        }
-      });
+  // Show/Hide Play Animation Button Based on Target Visibility
+  function toggleAnimationButtonVisibility() {
+    if (headTarget.object3D.visible || skullTarget.object3D.visible) {
+      playAnimation.style.display = "block"; // Show the button if any target is visible
+    } else {
+      playAnimation.style.display = "none"; // Hide the button if neither target is visible
+    }
+  }
 
-      // Close Popup
-      closePopup.addEventListener("click", () => {
-        animationContent.style.display = "none";
-        animationVideo.pause();
-      });
-    </script>
+  // Watch for model visibility changes
+  setInterval(toggleAnimationButtonVisibility, 500);
+</script>
+
   </body>
 </html>
