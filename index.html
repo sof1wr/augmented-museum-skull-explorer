@@ -18,7 +18,6 @@
       renderer="colorManagement: true, physicallyCorrectLights"
       vr-mode-ui="enabled: false"
       device-orientation-permission-ui="enabled: false"
-      emitevents="true"
     >
       <a-assets>
         <!-- Links to your 3D models -->
@@ -35,64 +34,52 @@
       <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 
       <!-- Entities for each target -->
-      <a-entity
-        mindar-image-target="targetIndex: 0"
-        stable="true"
-        gesture-detector
-      >
+      <a-entity mindar-image-target="targetIndex: 0" id="target1">
         <a-gltf-model
+          id="model1"
           rotation="0 90 0"
           position="0 0 0"
           scale="0.1 0.1 0.1"
           src="#head"
           animation-mixer
-          gesture-detector
         ></a-gltf-model>
       </a-entity>
 
-      <a-entity
-        mindar-image-target="targetIndex: 1"
-        stable="true"
-        gesture-detector
-      >
+      <a-entity mindar-image-target="targetIndex: 1" id="target2">
         <a-gltf-model
+          id="model2"
           rotation="0 0 0"
           position="0 -0.25 0"
           scale="0.5 0.5 0.5"
           src="#skull"
           animation-mixer
-          gesture-detector
         ></a-gltf-model>
       </a-entity>
     </a-scene>
 
     <script>
-      // Handle Marker 1
-      const imageTargetSrc = document.getElementById("imageTargetSrc");
-      const model1 = document.getElementById("skull");
+      // Handle Target 1 (Head)
+      const target1 = document.getElementById("target1");
+      const model1 = document.getElementById("model1");
 
-      marker1.addEventListener("markerFound", () => {
+      target1.addEventListener("targetFound", () => {
         model1.setAttribute("visible", true);
       });
 
-      marker1.addEventListener("markerLost", () => {
-        // Keep the model visible when marker is lost
-        model1.setAttribute("arjs-anchor", false);
-        model1.setAttribute("visible", true);
+      target1.addEventListener("targetLost", () => {
+        model1.setAttribute("visible", true); // Keep the model visible
       });
 
-      // Handle Marker 2
-      const imageTargetSrc = document.getElementById("imageTargetSrc");
-      const model2 = document.getElementById("head");
+      // Handle Target 2 (Skull)
+      const target2 = document.getElementById("target2");
+      const model2 = document.getElementById("model2");
 
-      marker2.addEventListener("markerFound", () => {
+      target2.addEventListener("targetFound", () => {
         model2.setAttribute("visible", true);
       });
 
-      marker2.addEventListener("markerLost", () => {
-        // Keep the model visible when marker is lost
-        model2.setAttribute("arjs-anchor", false);
-        model2.setAttribute("visible", true);
+      target2.addEventListener("targetLost", () => {
+        model2.setAttribute("visible", true); // Keep the model visible
       });
 
       // Gesture Detector Component for Rotation & Zoom
