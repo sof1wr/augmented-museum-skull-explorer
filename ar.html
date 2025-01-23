@@ -61,8 +61,7 @@
           const newDistance = this.getTouchDistance(event.touches);
           const scaleFactor = newDistance / this.startDistance;
           const newScale = Math.min(Math.max(this.startScale * scaleFactor, 0.05), 1.5);
-          this.el.setAttribute('scale', '${newScale} ${newScale} ${newScale}');
-        } else {
+this.el.setAttribute('scale', { x: newScale, y: newScale, z: newScale });        } else {
           this.onMove(event.touches[0]);
         }
       },
@@ -70,7 +69,6 @@
         const scale = this.el.getAttribute('scale').x;
         let newScale = scale + (event.deltaY * -this.data.zoomSpeed);
         newScale = Math.min(Math.max(newScale, 0.05), 1.5);
-        this.el.setAttribute('scale', '${newScale} ${newScale} ${newScale}');
       },
       getTouchDistance: function (touches) {
         const dx = touches[0].clientX - touches[1].clientX;
@@ -240,13 +238,13 @@
       const headNormal =
         "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head_normal.glb?v=1737072280271";
       const headLabeled =
-        "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head_labelled.glb?v=1737072277405";
+        "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/labeledhead2glb.glb?v=1737671176118";
       const skullNormal =
         "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/skull_normal.glb?v=1737070740862";
       const skullLabeled =
-        "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/skull_labeled.glb?v=1737070744426";
+        "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/skulalab2.glb?v=1737671620927";
       const headAnim =
-        "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head%20animation.glb?v=1737576469572";
+        "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/headAnimated2.glb?v=1737671111490";
       const skullAnim =
         "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/skull_animated.glb?v=1737047600479";
       const jaw_model =
