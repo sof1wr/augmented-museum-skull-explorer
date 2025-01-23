@@ -1,51 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-  <title>Lock Zoom</title>
-
-<body>
-  
-  
-</body>
-
-  <title>Switch, Rotate, and Zoom 3D Models</title>
-  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/gh/donmccurdy/aframe-extras@v7.0.0/dist/aframe-extras.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
-  <style>
-    body {
-      margin: 0;
-      overflow: hidden;
-      font-family: 'Poppins', sans-serif;
-    }
-
-    #quizButton {
-      position: absolute;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      padding: 15px 30px;
-      font-size: 20px;
-      font-weight: bold;
-      color: white;
-      background-color: #ff7043; /* Lime green color */
-      border: none;
-      border-radius: 10px;
-      box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
-      cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s;
-      z-index: 1000; /* Ensure the button is always on top */
-    }
-
-    #quizButton:hover {
-      transform: scale(1.05);
-      box-shadow: 0px 6px 8px rgba(0, 0, 0, 0.3);
-    }
-  </style>
-  <script>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, user-scalable=no, maximum-scale=1, minimum-scale=1"
+    />
+    <meta name="screen-orientation" content="portrait" />
+    <meta name="x5-orientation" content="portrait" />
+    <meta name="x5-fullscreen" content="true" />
+    <meta name="full-screen" content="yes" />
+    <title>AR Camera</title>
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/donmccurdy/aframe-extras@v7.0.0/dist/aframe-extras.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+    <link rel="stylesheet" href="ar.css" />
+    <script>
     AFRAME.registerComponent('gesture-detector', {
       schema: { enabled: { default: true }, sensitivity: { default: 0.5 }, zoomSpeed: { default: 0.01 } },
       init: function () {
@@ -91,7 +61,7 @@
           const newDistance = this.getTouchDistance(event.touches);
           const scaleFactor = newDistance / this.startDistance;
           const newScale = Math.min(Math.max(this.startScale * scaleFactor, 0.05), 1.5);
-          this.el.setAttribute('scale', ${newScale} ${newScale} ${newScale});
+          this.el.setAttribute('scale', '${newScale} ${newScale} ${newScale}');
         } else {
           this.onMove(event.touches[0]);
         }
@@ -100,7 +70,7 @@
         const scale = this.el.getAttribute('scale').x;
         let newScale = scale + (event.deltaY * -this.data.zoomSpeed);
         newScale = Math.min(Math.max(newScale, 0.05), 1.5);
-        this.el.setAttribute('scale', ${newScale} ${newScale} ${newScale});
+        this.el.setAttribute('scale', '${newScale} ${newScale} ${newScale}');
       },
       getTouchDistance: function (touches) {
         const dx = touches[0].clientX - touches[1].clientX;
@@ -112,41 +82,328 @@
       },
     });
   </script>
-</head>
-<body>
-  <a-scene mindar-image="imageTargetSrc: https://cdn.glitch.global/159f4660-58cd-4e2e-950f-e56989d8058b/targets%20(2).mind?v=1737056231301; filterMinCF: 0.0005; filterBeta: 0.002;" color-space="sRGB" renderer="colorManagement: true, physicallyCorrectLights" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
-    <a-camera position="0 1.5 3" look-controls="enabled: false"></a-camera>
 
-    <a-entity mindar-image-target="targetIndex: 0" stabilized="true">
-      <a-gltf-model id="model1" rotation="0 0 0" position="0 0 0" scale="0.1 0.1 0.1" animation-mixer gesture-detector></a-gltf-model>
-    </a-entity>
 
-    <a-entity mindar-image-target="targetIndex: 1" stabilized="true">
-      <a-gltf-model id="model2" rotation="0 0 0" position="0 0 0" scale="0.1 0.1 0.1" animation-mixer gesture-detector></a-gltf-model>
-    </a-entity>
-  </a-scene>
 
-  <!-- Quiz Button -->
-  <button id="quizButton" onclick="window.location.href='quiz.html'">QUIZ</button>
+  </head>
+  <body>
+    <!-- Header Box -->
+    <div id="header-box">AR Camera</div>
+    
+    <!-- Return Button -->
+<button id="returnButton" onclick="window.location.href='index.html'"> ➜ </button>
 
-  <script>
-    const models = {
-      marker1: ["https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head_normal.glb?v=1737072280271", "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head_labelled.glb?v=1737072277405"],
-      marker2: ["https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/skull_normal.glb?v=1737070740862", "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/skull_labeled.glb?v=1737070744426"]
-    };
+    <!-- Control Container for switch and buttons -->
+    <div class="control-container">
+      <button id="manualButton" class="button">i</button>
+      <label class="switch-label" for="modelToggle">Label</label>
+      <label class="switch">
+        <input type="checkbox" id="modelToggle" />
+        <span class="slider"></span>
+      </label>
+      <button id="animationButton" class="button">▶︎</button>
+    </div>
 
-    let currentModel1 = 0;
-    let currentModel2 = 0;
+    <!-- Manual Popup -->
+    <div id="manualPopup" class="popup-content">
+      <h3>Manual</h3>
+      <ul>
+        <li>Toggle between labeled and normal models using the switch.</li>
+        <li>Activate animations by clicking the ▶︎ button.</li>
+        <li>Explore detailed jaw anatomy using the Jaw button.</li>
+        <li>Rotate the model by clicking and dragging.</li>
+        <li>Zoom in/out using pinch or mouse wheel (range: 0.05x to 1.5x).</li>
+      </ul>
+    </div>
 
-    document.getElementById('model1').setAttribute('gltf-model', models.marker1[currentModel1]);
-    document.getElementById('model2').setAttribute('gltf-model', models.marker2[currentModel2]);
+    <!-- Jaw Button -->
+    <button id="jawButton" class="button">Jaw</button>
 
-    document.addEventListener('click', function () {
-      currentModel1 = 1 - currentModel1;
-      currentModel2 = 1 - currentModel2;
-      document.getElementById('model1').setAttribute('gltf-model', models.marker1[currentModel1]);
-      document.getElementById('model2').setAttribute('gltf-model', models.marker2[currentModel2]);
-    });
-  </script>
-</body>
+    <!-- Quiz Button -->
+    <button
+      id="quizButton"
+      class="button"
+      onclick="window.location.href='quiz.html'"
+    >
+      Quiz
+    </button>
+
+    <a-scene
+      mindar-image="imageTargetSrc: https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/targets.mind?v=1736479101926; 
+    filterMinCF: 0.0005; filterBeta: 0.002;"
+      color-space="sRGB"
+      renderer="colorManagement: true, physicallyCorrectLights"
+      vr-mode-ui="enabled: false"
+      device-orientation-permission-ui="enabled: false"
+    >
+      <a-camera position="0 1.5 3" look-controls="enabled: false"></a-camera>
+
+      <a-entity
+        mindar-image-target="targetIndex: 0"
+        stabilized="true"
+        keepvisibleonlost
+      >
+        <!-- Head Model (normal + animated) -->
+        <a-gltf-model
+          id="headModel"
+          rotation="0 0 0"
+          position="0 0 0"
+          scale="0.1 0.1 0.1"
+          animation-mixer
+          gesture-detector
+          visible="false"
+        ></a-gltf-model>
+        <a-gltf-model
+          id="headAnimated"
+          position="0 0 0"
+          scale="0.1 0.1 0.1"
+          animation-mixer
+          gesture-detector
+          visible="false"
+        ></a-gltf-model>
+      </a-entity>
+
+      <!-- Skull Model (normal + animated) -->
+      <a-entity
+        mindar-image-target="targetIndex: 1"
+        stabilized="true"
+        keepvisibleonlost
+      >
+        <a-gltf-model
+          id="skullModel"
+          rotation="0 0 0"
+          position="0 0 0"
+          scale="0.5 0.5 0.5"
+          animation-mixer
+          gesture-detector
+          visible="false"
+        ></a-gltf-model>
+        <a-gltf-model
+          id="skullAnimated"
+          position="0 0 0"
+          scale="0.5 0.5 0.5"
+          animation-mixer
+          gesture-detector
+          visible="false"
+        ></a-gltf-model>
+      </a-entity>
+
+      <!-- Labeled Head Model -->
+      <a-gltf-model
+        id="headModelLabeled"
+        rotation="0 0 0"
+        position="0 0 0"
+        scale="0.1 0.1 0.1"
+        animation-mixer
+        gesture-detector
+        visible="false"
+      ></a-gltf-model>
+
+      <!-- Labeled Skull Model -->
+      <a-gltf-model
+        id="skullModelLabeled"
+        rotation="0 0 0"
+        position="0 0 0"
+        scale="0.5 0.5 0.5"
+        animation-mixer
+        gesture-detector
+        visible="false"
+      ></a-gltf-model>
+
+      <!-- Jaw Model -->
+      <a-entity
+        id="jawModel"
+        gltf-model="https://cdn.glitch.global/.../jaw_labeledd.glb"
+        animation-mixer
+        gesture-detector
+        visible="false"
+      ></a-entity>
+    </a-scene>
+
+    <script>
+      const animationButton = document.getElementById("animationButton");
+      const modelToggle = document.getElementById("modelToggle");
+
+      const headModel = document.getElementById("headModel");
+      const skullModel = document.getElementById("skullModel");
+      const headModelLabeled = document.getElementById("headModelLabeled");
+      const skullModelLabeled = document.getElementById("skullModelLabeled");
+      const headAnimated = document.getElementById("headAnimated");
+      const skullAnimated = document.getElementById("skullAnimated");
+      const skullTarget = document.querySelector(
+        '[mindar-image-target="targetIndex: 1"]'
+      );
+      const jawButton = document.getElementById("jawButton");
+      jawButton.style.display = "none"; // Hide by default
+
+      // Define 3D model URLs for both head and skull
+      const headNormal =
+        "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head_normal.glb?v=1737072280271";
+      const headLabeled =
+        "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head_labelled.glb?v=1737072277405";
+      const skullNormal =
+        "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/skull_normal.glb?v=1737070740862";
+      const skullLabeled =
+        "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/skull_labeled.glb?v=1737070744426";
+      const headAnim =
+        "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head%20animation.glb?v=1737576469572";
+      const skullAnim =
+        "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/skull_animated.glb?v=1737047600479";
+      const jaw_model =
+        "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/jaw_labeledd.glb?v=1737067541286";
+
+      // Set initial models
+      headModel.setAttribute("gltf-model", headNormal);
+      skullModel.setAttribute("gltf-model", skullNormal);
+      headModelLabeled.setAttribute("gltf-model", headLabeled);
+      skullModelLabeled.setAttribute("gltf-model", skullLabeled);
+      headAnimated.setAttribute("gltf-model", headAnim);
+      skullAnimated.setAttribute("gltf-model", skullAnim);
+
+      // Event listener for model toggle switch to switch between normal and labeled models
+      document
+        .getElementById("modelToggle")
+        .addEventListener("change", function () {
+          // Toggle head model
+          if (headModel.getAttribute("gltf-model") === headNormal) {
+            headModel.setAttribute("gltf-model", headLabeled);
+          } else {
+            headModel.setAttribute("gltf-model", headNormal);
+          }
+
+          // Toggle skull model
+          if (skullModel.getAttribute("gltf-model") === skullNormal) {
+            skullModel.setAttribute("gltf-model", skullLabeled);
+          } else {
+            skullModel.setAttribute("gltf-model", skullNormal);
+          }
+        });
+
+      // Event listeners to set models' visibility once loaded
+      headModel.addEventListener("model-loaded", () => {
+        headModel.setAttribute("visible", "true");
+      });
+
+      skullModel.addEventListener("model-loaded", () => {
+        skullModel.setAttribute("visible", "true");
+      });
+      headModelLabeled.addEventListener("model-loaded", () => {
+        headModelLabeled.setAttribute("visible", "false");
+      });
+
+      skullModelLabeled.addEventListener("model-loaded", () => {
+        skullModelLabeled.setAttribute("visible", "false");
+      });
+
+      jawModel.addEventListener("model-loaded", () => {
+        jawModel.setAttribute("visible", "false"); // Keep it hidden by default
+      });
+
+      // Animation Button Logic
+      let isAnimationMode = false;
+
+      // Disable animation button when toggle is on
+      modelToggle.addEventListener("change", function () {
+        if (modelToggle.checked) {
+          animationButton.disabled = true;
+          animationButton.style.opacity = "0.5"; // Indicate disabled state visually
+        } else {
+          animationButton.disabled = false;
+          animationButton.style.opacity = "1"; // Restore normal state
+        }
+      });
+
+      // Animation Button Logic
+      animationButton.addEventListener("click", () => {
+        if (!modelToggle.checked) {
+          isAnimationMode = !isAnimationMode;
+
+          if (isAnimationMode) {
+            headModel.setAttribute("visible", "false");
+            skullModel.setAttribute("visible", "false");
+            headAnimated.setAttribute("visible", "true");
+            skullAnimated.setAttribute("visible", "true");
+            animationButton.textContent = "↻";
+            
+            jawButton.disabled = true;
+      jawButton.style.opacity = "0.5"; // Indicate disabled state visually
+            
+          } else {
+            headModel.setAttribute("visible", "true");
+            skullModel.setAttribute("visible", "true");
+            headAnimated.setAttribute("visible", "false");
+            skullAnimated.setAttribute("visible", "false");
+            animationButton.textContent = "▶︎";
+            
+                  // Enable jaw button when animation is off
+      jawButton.disabled = false;
+      jawButton.style.opacity = "1"; // Restore normal state
+          }
+        }
+      });
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const skullTarget = document.querySelector(
+          '[mindar-image-target="targetIndex: 1"]'
+        );
+        const jawButton = document.getElementById("jawButton");
+        const skull = document.getElementById("skullModel");
+        const jawModel = document.getElementById("jawModel"); // Get the jaw model element
+
+        jawButton.style.display = "none"; // Hide by default
+
+        // Preload models but set them as invisible
+        jawModel.setAttribute("visible", "false");
+        skull.setAttribute("visible", "false");
+
+        if (skullTarget) {
+          skullTarget.addEventListener("targetFound", () => {
+            jawButton.style.display = "block"; // Show the button when target found
+          });
+
+          skullTarget.addEventListener("targetLost", () => {
+            jawButton.style.display = "none"; // Hide the button when target lost
+          });
+
+          let isJawModelDisplayed = false;
+
+          jawButton.addEventListener("click", () => {
+            if (!isJawModelDisplayed) {
+              // Show the jaw model and switch to jaw view
+              skull.setAttribute("gltf-model", jaw_model); // Load jaw model
+              skull.setAttribute("scale", "0.1 0.1 0.1"); // Adjust scale for jaw
+              jawModel.setAttribute("visible", "true"); // Make jaw visible
+              jawButton.textContent = "Skull"; // Update button text
+              isJawModelDisplayed = true;
+            } else {
+              // Show the normal skull model
+              skull.setAttribute("gltf-model", skullNormal); // Load the normal skull model
+              skull.setAttribute("scale", "0.5 0.5 0.5"); // Reset scale
+              jawModel.setAttribute("visible", "false"); // Hide jaw model
+              jawButton.textContent = "Jaw"; // Update button text back to "Jaw"
+              isJawModelDisplayed = false;
+            }
+          });
+        } else {
+          console.error("Skull target not found!");
+        }
+      });
+      const manualButton = document.getElementById("manualButton");
+      const manualPopup = document.getElementById("manualPopup");
+      const closePopup = document.getElementById("closePopup");
+
+      // Toggle popup visibility when the Manual button is clicked
+      manualButton.addEventListener("click", () => {
+        const isVisible = manualPopup.style.display === "block";
+        manualPopup.style.display = isVisible ? "none" : "block";
+      });
+
+      // Hide the popup when the Close button is clicked
+      closePopup.addEventListener("click", () => {
+        manualPopup.style.display = "none";
+      });
+      
+    </script>
+    
+  </body>
 </html>
