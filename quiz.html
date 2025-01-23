@@ -16,58 +16,91 @@
   <body>
     <!-- Quiz Section Selection -->
     <div id="quiz-section" class="container">
-<h2 class="title quiz-title">Quiz</h2>
+      <h2 class="title quiz-title">Quiz</h2>
       <div class="quiz-grid">
         <div class="quiz-item" onclick="startQuiz('facial')">
-          <img src="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head%20icon.png?v=1736365880175 " alt="Facial Expressions Icon" />
+          <img
+            src="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head%20icon.png?v=1736365880175 "
+            alt="Facial Expressions Icon"
+          />
           <h3>Head</h3>
         </div>
         <div class="quiz-item" onclick="startQuiz('skull')">
-          <img src="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/skull%20icon.png?v=1733415136523" alt="Skull Icon" />
+          <img
+            src="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/skull%20icon.png?v=1733415136523"
+            alt="Skull Icon"
+          />
           <h3>Skull</h3>
         </div>
         <div class="quiz-item" onclick="startQuiz('jaw')">
-          <img src="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/jaw%20icon.png?v=1737643979599" alt="Jaw Icon" />
+          <img
+            src="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/jaw%20icon.png?v=1737643979599"
+            alt="Jaw Icon"
+          />
           <h3>Jaw</h3>
         </div>
         <div class="quiz-item" onclick="startQuiz('challenge')">
-          <img src="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/challenge2.png?v=1737651794784" alt="Challenge Icon" />
+          <img
+            src="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/challenge2.png?v=1737651794784"
+            alt="Challenge Icon"
+          />
           <h3>Challenge</h3>
         </div>
       </div>
-<button class="small-button back-to-ar-choose-section" onclick="window.location.href='index.html'">
-  Back to AR
-</button>
+      <button
+        class="small-button back-to-ar-choose-section"
+        onclick="window.location.href='ar.html'"
+      >
+        Back to AR
+      </button>
     </div>
-    
+
     <!-- Quiz Scene -->
-<div id="quiz" class="container hidden">
-  <div id="progress-container">
-    <div id="progress-bar"></div>
-  </div>
-  <h2 class="question-header" id="question-header">Question 1</h2>
-  <p id="question-text"></p>
-  <div id="options-container"></div>
-  <button class="button" id="next-button" onclick="nextQuestion()">Next</button>
-</div>
+    <div id="quiz" class="container hidden">
+      <div id="progress-container">
+        <div id="progress-bar"></div>
+      </div>
+      <h2 class="question-header" id="question-header">Question 1</h2>
+      <p id="question-text"></p>
+      <div id="options-container"></div>
+      <button class="button" id="next-button" onclick="nextQuestion()">
+        Next
+      </button>
+    </div>
 
+    <!-- Result Scene -->
+    <div id="result" class="container hidden">
+      <h2 class="title results-title">You scored:</h2>
+      <p class="score" id="result-score"></p>
+      <p class="result-message" id="result-message"></p>
 
-<!-- Result Scene -->
-<div id="result" class="container hidden">
-  <h2 class="title results-title">You scored:</h2>
-  <p class="score" id="result-score"></p>
-  <p class="result-message" id="result-message"></p>
-  
-  
+      <!-- Buttons Container -->
+      <div class="buttons-container">
+        <button class="small-button" id="try-again" onclick="retryQuiz()">
+          Try Again
+        </button>
+        <button
+          class="small-button"
+          id="choose-section"
+          onclick="window.location.href='quiz.html'"
+        >
+          Choose Section
+        </button>
+        <button
+          class="small-button"
+          id="back-to-ar-result"
+          onclick="window.location.href='ar.html'"
+        >
+          Back to AR
+        </button>
+      </div>
+    </div>
 
-  <!-- Buttons Container -->
-  <div class="buttons-container">
-    <button class="small-button" id="try-again" onclick="retryQuiz()">Try Again</button>
-    <button class="small-button" id="choose-section" onclick="window.location.href='quiz.html'">Choose Section</button>
-    <button class="small-button" id="back-to-ar-result" onclick="window.location.href='index.html'">Back to AR</button>
-  </div>
-</div>
-
+    <audio
+      id="background-audio"
+      src="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/tech-quiz-thinking-time-243083.mp3?v=1737663563013"
+      loop
+    ></audio>
 
     <script>
       const quizData = {
@@ -92,6 +125,36 @@
             ],
             correct: 0,
           },
+          {
+            question: "Which muscle is labelled below the eye?",
+            options: [
+              "Zygomaticus major",
+              "Orbicularis oculi",
+              "Buccinator",
+              "Masseter",
+            ],
+            correct: 1,
+          },
+          {
+            question: "What muscle is labelled at the lateral side of the jaw?",
+            options: [
+              "Masseter",
+              "Temporalis",
+              "Orbicularis oris",
+              "Buccinator",
+            ],
+            correct: 0,
+          },
+          {
+            question: "Which muscle is labelled in the lower chin area?",
+            options: [
+              "Mentalis",
+              "Buccinator",
+              "Depressor anguli oris",
+              "Orbicularis oris",
+            ],
+            correct: 0,
+          },
         ],
         skull: [
           {
@@ -105,36 +168,104 @@
             correct: 0,
           },
           {
+            question: "What is the labelled hole in the centre of the chin?",
+            options: [
+              "Mental foramen",
+              "Mandibular foramen",
+              "Infraorbital foramen",
+              "Nasal foramen",
+            ],
+            correct: 0,
+          },
+          {
             question: "What is the labelled bone forming the lower jaw?",
             options: ["Mandible", "Maxilla", "Zygomatic bone", "Nasal bone"],
             correct: 0,
           },
-        ],
-        jaw: [
           {
-            question:
-              "What structure is labelled connecting the angular vein and the supratrochlear vein?",
-            options: [
-              "Supraorbital vein",
-              "Deep facial vein",
-              "Retromandibular vein",
-              "Facial vein",
-            ],
+            question: "What bone is labelled surrounding the nose?",
+            options: ["Maxilla", "Nasal bone", "Zygomatic bone", "Mandible"],
+            correct: 1,
+          },
+          {
+            question: "What labelled structure is part of the cheekbone?",
+            options: ["Zygomatic bone", "Maxilla", "Mandible", "Temporal bone"],
+            correct: 0,
+          },
+          {
+            question: "What structure is labelled in the upper jaw?",
+            options: ["Maxilla", "Mandible", "Zygomatic bone", "Nasal bone"],
             correct: 0,
           },
           {
             question:
-              "Which vein is labelled as running along the mandibular region?",
+              "What bone is labelled forming the posterior portion of the skull?",
             options: [
-              "Facial vein",
-              "Retromandibular vein",
-              "Deep facial vein",
-              "Mastoid emissary vein",
+              "Occipital bone",
+              "Frontal bone",
+              "Temporal bone",
+              "Parietal bone",
             ],
-            correct: 1,
+            correct: 0,
+          },
+          {
+            question: "What labelled structure forms the nasal septum?",
+            options: ["Vomer", "Maxilla", "Zygomatic bone", "Nasal bone"],
+            correct: 0,
+          },
+          {
+            question:
+              "What bone is labelled forming the upper lateral portion of the orbit?",
+            options: ["Zygomatic bone", "Maxilla", "Nasal bone", "Mandible"],
+            correct: 0,
           },
         ],
-        challenge: [],
+        jaw: [
+
+          {
+            question: "What labelled muscle assists in closing the jaw?",
+            options: [
+              "Masseter",
+              "Orbicularis oris",
+              "Buccinator",
+              "Temporalis",
+            ],
+            correct: 0,
+          },
+          {
+            question: "What bone structure is labelled forming the lower jaw?",
+            options: ["Maxilla", "Zygomatic bone", "Mandible", "Temporal bone"],
+            correct: 2,
+          },
+          {
+            question:
+              "Which labelled structure is responsible for jaw movement?",
+            options: [
+              "Mandibular condyle",
+              "Maxilla",
+              "Zygomatic process",
+              "Parietal bone",
+            ],
+            correct: 0,
+          },
+          {
+            question: "What labelled muscle assists in opening the jaw?",
+            options: ["Digastric", "Buccinator", "Masseter", "Mentalis"],
+            correct: 0,
+          },
+          {
+            question:
+              "What labelled structure is a canal located in the mandible?",
+            options: [
+              "Mandibular canal",
+              "Mental foramen",
+              "Infraorbital canal",
+              "Zygomatic canal",
+            ],
+            correct: 0,
+          },
+        ],
+        challenge: [], // Combine all questions here if needed
       };
 
       let currentQuiz = [];
@@ -144,89 +275,107 @@
       function selectQuizSection() {
         showScene("quiz-section");
       }
-
-      function startQuiz(section) {
-        currentQuiz = quizData[section];
-        if (section === "challenge") {
-          currentQuiz = [
-            ...quizData.facial,
-            ...quizData.skull,
-            ...quizData.jaw,
-          ];
-        }
-        currentQuestionIndex = 0;
-        correctAnswers = 0;
-        loadQuestion();
-        showScene("quiz");
-      }
-
-function loadQuestion() {
-  const question = currentQuiz[currentQuestionIndex];
-
-  // Update the question text and header
-  document.getElementById("question-header").textContent = `Question ${
-    currentQuestionIndex + 1
-  }`;
-  document.getElementById("question-text").textContent = question.question;
-
-  // Clear and add new options
-  const optionsContainer = document.getElementById("options-container");
-  optionsContainer.innerHTML = "";
-  question.options.forEach((option, index) => {
-    const button = document.createElement("button");
-    button.classList.add("button");
-    button.textContent = option;
-    button.onclick = () => handleAnswer(index);
-    optionsContainer.appendChild(button);
-  });
-
-  document.getElementById("next-button").style.display = "none";
-
-  // Update the progress bar
-  const progressBar = document.getElementById("progress-bar");
-  const progress = ((currentQuestionIndex + 1) / currentQuiz.length) * 100;
-  progressBar.style.width = `${progress}%`;
-}
-function handleAnswer(selectedIndex) {
-  const question = currentQuiz[currentQuestionIndex];
-  const buttons = document.querySelectorAll("#options-container .button");
-
-  buttons.forEach((button, index) => {
-    button.disabled = true;
-    if (index === question.correct) {
-      button.style.backgroundColor = "green";
-    } else {
-      button.style.backgroundColor = "red";
-    }
-  });
-
-  if (selectedIndex === question.correct) {
-    correctAnswers++;
+function startQuiz(section) {
+  // Play background audio when entering the quiz
+  const audio = document.getElementById("background-audio");
+  audio.play();
+  
+  currentQuiz = quizData[section];
+  if (section === "challenge") {
+    currentQuiz = [
+      ...quizData.facial,
+      ...quizData.skull,
+      ...quizData.jaw,
+    ];
   }
 
-  // Show and style the Next button
-  const nextButton = document.getElementById("next-button");
-  nextButton.style.display = "block"; // Show Next button
-  nextButton.style.position = "absolute"; // Position the button absolutely
-  nextButton.style.right = "10px"; // Position it 10px from the right edge of the container
-  nextButton.style.width = "100px"; // Set a shorter width
-  nextButton.style.top = "90%"; // Lower the Next button (adjust the percentage or pixels as needed)
+  // Shuffle the quiz questions
+  shuffleArray(currentQuiz);
 
-  // Create and style the Return button
-  const returnButton = document.createElement("button");
-  returnButton.classList.add("button");
-  returnButton.textContent = "Return";
-  returnButton.onclick = () => window.location.href = 'quiz.html'; // Navigate back to quiz section page
-
-  returnButton.style.position = "absolute"; // Position the button absolutely
-  returnButton.style.left = "10px"; // Position it 10px from the left edge of the container
-  returnButton.style.width = "100px"; // Set a similar width as the Next button
-  returnButton.style.top = "90%"; // Lower the Return button (adjust the percentage or pixels as needed)
-
-  // Append the Return button to the quiz container directly
-  const quizContainer = document.getElementById("quiz"); // The container where the question is displayed
-  quizContainer.appendChild(returnButton); // Append the Return button here
+  currentQuestionIndex = 0;
+  correctAnswers = 0;
+  loadQuestion();
+  showScene("quiz");
 }
+
+// Function to shuffle an array using Fisher-Yates algorithm
+function shuffleArray(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+}
+
+
+      function loadQuestion() {
+        const question = currentQuiz[currentQuestionIndex];
+
+        // Update the question text and header
+        document.getElementById("question-header").textContent = `Question ${
+          currentQuestionIndex + 1
+        }`;
+        document.getElementById("question-text").textContent =
+          question.question;
+
+        // Clear and add new options
+        const optionsContainer = document.getElementById("options-container");
+        optionsContainer.innerHTML = "";
+        question.options.forEach((option, index) => {
+          const button = document.createElement("button");
+          button.classList.add("button");
+          button.textContent = option;
+          button.onclick = () => handleAnswer(index);
+          optionsContainer.appendChild(button);
+        });
+
+        document.getElementById("next-button").style.display = "none";
+
+        // Update the progress bar
+        const progressBar = document.getElementById("progress-bar");
+        const progress =
+          ((currentQuestionIndex + 1) / currentQuiz.length) * 100;
+        progressBar.style.width = `${progress}%`;
+      }
+      function handleAnswer(selectedIndex) {
+        const question = currentQuiz[currentQuestionIndex];
+        const buttons = document.querySelectorAll("#options-container .button");
+
+        buttons.forEach((button, index) => {
+          button.disabled = true;
+          if (index === question.correct) {
+            button.style.backgroundColor = "green";
+          } else {
+            button.style.backgroundColor = "red";
+          }
+        });
+
+        if (selectedIndex === question.correct) {
+          correctAnswers++;
+        }
+
+        // Show and style the Next button
+        const nextButton = document.getElementById("next-button");
+        nextButton.style.display = "block"; // Show Next button
+        nextButton.style.position = "absolute"; // Position the button absolutely
+        nextButton.style.right = "10px"; // Position it 10px from the right edge of the container
+        nextButton.style.width = "100px"; // Set a shorter width
+        nextButton.style.top = "90%"; // Lower the Next button (adjust the percentage or pixels as needed)
+
+        // Create and style the Return button
+        const returnButton = document.createElement("button");
+        returnButton.classList.add("button");
+        returnButton.textContent = "Return";
+        returnButton.onclick = () => (window.location.href = "quiz.html"); // Navigate back to quiz section page
+
+        returnButton.style.position = "absolute"; // Position the button absolutely
+        returnButton.style.left = "10px"; // Position it 10px from the left edge of the container
+        returnButton.style.width = "100px"; // Set a similar width as the Next button
+        returnButton.style.top = "90%"; // Lower the Return button (adjust the percentage or pixels as needed)
+
+        // Append the Return button to the quiz container directly
+        const quizContainer = document.getElementById("quiz"); // The container where the question is displayed
+        quizContainer.appendChild(returnButton); // Append the Return button here
+      }
 
       function nextQuestion() {
         currentQuestionIndex++;
@@ -263,21 +412,19 @@ function handleAnswer(selectedIndex) {
       }
 
       function retryQuiz() {
-  currentQuestionIndex = 0; // Reset question index
-  correctAnswers = 0; // Reset score
-  loadQuestion(); // Reload the first question
-  showScene("quiz"); // Show the quiz scene
-}
+        currentQuestionIndex = 0; // Reset question index
+        correctAnswers = 0; // Reset score
+        loadQuestion(); // Reload the first question
+        showScene("quiz"); // Show the quiz scene
+      }
 
-      
       function showScene(sceneId) {
-  const scenes = document.querySelectorAll(".container");
-  scenes.forEach((scene) => {
-    scene.classList.add("hidden");
-  });
-  document.getElementById(sceneId).classList.remove("hidden");
-}
-
+        const scenes = document.querySelectorAll(".container");
+        scenes.forEach((scene) => {
+          scene.classList.add("hidden");
+        });
+        document.getElementById(sceneId).classList.remove("hidden");
+      }
     </script>
   </body>
 </html>

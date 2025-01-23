@@ -1,134 +1,162 @@
-      /* Header Box Styles */
-      #header-box {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 60px; /* Adjust as needed */
-        background-color: rgba(0, 0, 0, 0.8);
-        color: white;
-        font-size: 24px;
-        text-align: center;
-        line-height: 60px; /* Matches height for vertical centering */
-        font-family: "Inter", sans-serif;
-        font-weight: 700;
-        z-index: 1500; /* Ensure it's above other elements */
-      }
+/* MAIN MENU STYLES */
 
-      /* Container for switch and buttons */
-      .control-container {
-        position: absolute;
-        top: 80px; /* Adjust below the header */
-        left: 50%;
-        transform: translateX(-50%);
-        display: flex;
-        align-items: center;
-        gap: 20px;
-        z-index: 1000;
-      }
+/* General body styles */
+body {
+  font-family: "Montserrat", sans-serif;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(to right, #7c4c84, #562b5f);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start; /* Adjust alignment to make space for the logo */
+  height: 100vh;
+  color: white;
+}
 
-      /* Button Styles */
-      .button {
-        font-family: "Inter", sans-serif;
-        font-weight: 700;
-        padding: 10px 30px;
-        background-color: rgba(0, 0, 0, 0.7);
-        color: white;
-        font-size: 16px;
-        border: none;
-        cursor: pointer;
-        transition: 0.5s;
-        box-shadow: 0 0 20px #eee;
-        border-radius: 10px;
-      }
+/* App Logo (Positioned outside the menu container) */
+#logo-container {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1500;
+}
 
-      /* Jaw Button */
-      #jawButton {
-        position: absolute;
-        top: 130px;
-        left: 50%;
-        transform: translateX(-50%);
-        z-index: 2000;
-        display: none; /* Initially hidden */
-      }
+#logo {
+  width: 290px; /* Adjust the size of the logo */
+}
 
-      /* Quiz Button */
-      #quizButton {
-        position: absolute;
-        bottom: 30px;
-        left: 50%;
-        transform: translateX(-50%);
-        z-index: 2000;
-      }
+/* Main Menu Container */
+#main-menu {
+  text-align: center;
+  padding: 20px;
+  background-color: rgba(0, 0, 0, 0.6);
+  border-radius: 25px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  width: 70%; /* Reduced width to increase gaps on the sides */
+  max-width: 600px; /* Maintain the maximum width */
+  border: 4px solid #7c4c84; /* Dark purple border */
+  z-index: 1000;
+  margin-top: 25px; /* Maintain spacing from the logo */
+}
 
-      /* Manual Button */
-      #manualButton {
-        font-family: "Inter", sans-serif;
-        font-weight: 700;
-        padding: 10px 30px;
-        background-color: rgba(0, 0, 0, 0.7);
-        color: white;
-        font-size: 16px;
-        border: none;
-        cursor: pointer;
-        transition: 0.5s;
-        box-shadow: 0 0 20px #eee;
-        border-radius: 10px;
-      }
+/* App Title (Main Title) */
+#app-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffd700;
+  text-align: center;
+  margin-top: 300px; /* Space below the logo */
+  margin-bottom: 5px; /* Small margin between the two titles */
+}
 
-      /* Switch Label */
-      .switch-label {
-        color: white;
-        font-size: 16px;
-        font-family: "Inter", sans-serif;
-        font-weight: 700;
-        text-transform: uppercase;
-      }
+/* App Subtitle (Second Part) */
+#app-subtitle {
+  font-size: 1.7rem; /* Slightly smaller font for the subtitle */
+  font-weight: 700;
+  color: #ffd700;
+  text-align: center;
+  margin-top: 0px;
+  margin-bottom: 30px; /* Space between the subtitle and menu */
+}
 
-      /* Slider Toggle */
-      .switch {
-        position: relative;
-        display: inline-block;
-        width: 50px;
-        height: 25px;
-      }
+/* Menu Buttons Container */
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
 
-      .switch input {
-        display: none;
-      }
+/* Button Styles */
+.menu-button {
+  background-color: #e8b1f2;
+  color: #572c60;
+  font-size: 18px;
+  font-weight: 700;
+  padding: 15px 25px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: 0.3s;
+  width: 200px; /* Set a fixed width for consistency */
+  margin: 0 auto;
+}
 
-      /* Slider Track */
-      .slider {
-        position: absolute;
-        cursor: pointer;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background-color: red;
-        transition: 0.4s;
-        border-radius: 25px;
-      }
+/* Button Hover Effects */
+.menu-button:hover {
+  background-color: #562b5f;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
 
-      /* Slider Knob */
-      .slider:before {
-        position: absolute;
-        content: "";
-        height: 19px;
-        width: 19px;
-        left: 3px;
-        bottom: 3px;
-        background-color: white;
-        transition: 0.4s;
-        border-radius: 50%;
-      }
+/* Mobile responsiveness: Make buttons stack on smaller screens */
+@media (max-width: 768px) {
+  .menu-buttons {
+    flex-direction: column;
+  }
+}
+/* ATTRIBUTION STYLE */
 
-      /* Change background color when checked */
-      input:checked + .slider {
-        background-color: green;
-      }
+#attribution-section {
+  background-color: rgba(0, 0, 0, 0.7);
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  margin-top: 20px;
 
-      /* Move slider knob when checked */
-      input:checked + .slider:before {
-        transform: translateX(25px);
-      }
+  /* Flexbox to center the content */
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Horizontally centers the content */
+  justify-content: center; /* Vertically centers the content */
+  text-align: center; /* Centers the text inside */
+}
+
+/* Heading styling */
+#attribution-section h1, #attribution-section h2 {
+  color: #ffd700;
+  margin: 30px 0 10px 0; /* Increased top margin for more space above the title */
+}
+
+/* List styling */
+ul {
+  text-align: left;
+  list-style-type: none;
+  padding: 0;
+}
+
+/* List item styling */
+ul li {
+  font-size: 1rem;
+  margin: 10px 0;
+}
+
+a {
+  color: #ffd700;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Button styling for the back button */
+#attribution-section .menu-button {
+  background-color: #e8b1f2;
+  color: #572c60;
+  font-size: 18px;
+  font-weight: 700;
+  padding: 15px 25px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: 0.3s;
+  width: 200px;
+  margin-top: 20px; 
+}
+
+#attribution-section .menu-button:hover {
+  background-color: #562b5f;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+

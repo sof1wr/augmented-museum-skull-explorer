@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <title>Lock Zoom</title>
+
+<body>
+  
+  
+</body>
+
+  <title>Switch, Rotate, and Zoom 3D Models</title>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/donmccurdy/aframe-extras@v7.0.0/dist/aframe-extras.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    #quizButton {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 15px 30px;
+      font-size: 20px;
+      font-weight: bold;
+      color: white;
+      background-color: #ff7043; /* Lime green color */
+      border: none;
+      border-radius: 10px;
+      box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      z-index: 1000; /* Ensure the button is always on top */
+    }
+
+    #quizButton:hover {
+      transform: scale(1.05);
+      box-shadow: 0px 6px 8px rgba(0, 0, 0, 0.3);
+    }
+  </style>
+  <script>
+    AFRAME.registerComponent('gesture-detector', {
+      schema: { enabled: { default: true }, sensitivity: { default: 0.5 }, zoomSpeed: { default: 0.01 } },
+      init: function () {
+        this.isDragging = false;
+        this.startX = 0;
+        this.startY = 0;
+        this.startRotation = { x: 0, y: 0 };
+        this.startScale = 0.1;
+        this.el.sceneEl.addEventListener('mousedown', (e) => this.onStart(e));
+        this.el.sceneEl.addEventListener('mousemove', (e) => this.onMove(e));
+        this.el.sceneEl.addEventListener('mouseup', () => this.onEnd());
+        this.el.sceneEl.addEventListener('touchstart', (e) => this.onTouchStart(e));
+        this.el.sceneEl.addEventListener('touchmove', (e) => this.onTouchMove(e));
+        this.el.sceneEl.addEventListener('touchend', () => this.onEnd());
+        this.el.sceneEl.addEventListener('wheel', (e) => this.onZoom(e));
+      },
+      onStart: function (event) {
+        if (this.data.enabled) {
+          this.isDragging = true;
+          this.startX = event.screenX;
+          this.startY = event.screenY;
+          const currentRotation = this.el.getAttribute('rotation');
+          this.startRotation = { x: currentRotation.x, y: currentRotation.y };
+        }
+      },
+      onMove: function (event) {
+        if (this.isDragging && this.data.enabled) {
+          const deltaX = event.screenX - this.startX;
+          const deltaY = event.screenY - this.startY;
+          this.el.setAttribute('rotation', { x: this.startRotation.x - deltaY * this.data.sensitivity, y: this.startRotation.y + deltaX * this.data.sensitivity });
+        }
+      },
+      onTouchStart: function (event) {
+        if (event.touches.length === 2) {
+          this.startDistance = this.getTouchDistance(event.touches);
+          this.startScale = this.el.getAttribute('scale').x;
+        } else {
+          this.onStart(event.touches[0]);
+        }
+      },
+      onTouchMove: function (event) {
+        if (event.touches.length === 2) {
+          const newDistance = this.getTouchDistance(event.touches);
+          const scaleFactor = newDistance / this.startDistance;
+          const newScale = Math.min(Math.max(this.startScale * scaleFactor, 0.05), 1.5);
+          this.el.setAttribute('scale', ${newScale} ${newScale} ${newScale});
+        } else {
+          this.onMove(event.touches[0]);
+        }
+      },
+      onZoom: function (event) {
+        const scale = this.el.getAttribute('scale').x;
+        let newScale = scale + (event.deltaY * -this.data.zoomSpeed);
+        newScale = Math.min(Math.max(newScale, 0.05), 1.5);
+        this.el.setAttribute('scale', ${newScale} ${newScale} ${newScale});
+      },
+      getTouchDistance: function (touches) {
+        const dx = touches[0].clientX - touches[1].clientX;
+        const dy = touches[0].clientY - touches[1].clientY;
+        return Math.sqrt(dx * dx + dy * dy);
+      },
+      onEnd: function () {
+        this.isDragging = false;
+      },
+    });
+  </script>
+</head>
+<body>
+  <a-scene mindar-image="imageTargetSrc: https://cdn.glitch.global/159f4660-58cd-4e2e-950f-e56989d8058b/targets%20(2).mind?v=1737056231301; filterMinCF: 0.0005; filterBeta: 0.002;" color-space="sRGB" renderer="colorManagement: true, physicallyCorrectLights" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+    <a-camera position="0 1.5 3" look-controls="enabled: false"></a-camera>
+
+    <a-entity mindar-image-target="targetIndex: 0" stabilized="true">
+      <a-gltf-model id="model1" rotation="0 0 0" position="0 0 0" scale="0.1 0.1 0.1" animation-mixer gesture-detector></a-gltf-model>
+    </a-entity>
+
+    <a-entity mindar-image-target="targetIndex: 1" stabilized="true">
+      <a-gltf-model id="model2" rotation="0 0 0" position="0 0 0" scale="0.1 0.1 0.1" animation-mixer gesture-detector></a-gltf-model>
+    </a-entity>
+  </a-scene>
+
+  <!-- Quiz Button -->
+  <button id="quizButton" onclick="window.location.href='quiz.html'">QUIZ</button>
+
+  <script>
+    const models = {
+      marker1: ["https://cdn.glitch.global/159f4660-58cd-4e2e-950f-e56989d8058b/animationheartdecimate.glb?v=1737642918714", "https://cdn.glitch.global/159f4660-58cd-4e2e-950f-e56989d8058b/heart%20full%20yayay%20labled.glb?v=1737071644591"],
+      marker2: ["https://cdn.glitch.global/159f4660-58cd-4e2e-950f-e56989d8058b/cross%20section%20with%20rbc%20FINALll%20unlabled.glb?v=1737050540871", "https://cdn.glitch.global/159f4660-58cd-4e2e-950f-e56989d8058b/cross%20section%20with%20rbc%20FINALll.glb?v=1737050395313"]
+    };
+
+    let currentModel1 = 0;
+    let currentModel2 = 0;
+
+    document.getElementById('model1').setAttribute('gltf-model', models.marker1[currentModel1]);
+    document.getElementById('model2').setAttribute('gltf-model', models.marker2[currentModel2]);
+
+    document.addEventListener('click', function () {
+      currentModel1 = 1 - currentModel1;
+      currentModel2 = 1 - currentModel2;
+      document.getElementById('model1').setAttribute('gltf-model', models.marker1[currentModel1]);
+      document.getElementById('model2').setAttribute('gltf-model', models.marker2[currentModel2]);
+    });
+  </script>
+</body>
+</html>

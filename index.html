@@ -1,303 +1,104 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, user-scalable=no, maximum-scale=1, minimum-scale=1"
-    />
-    <meta name="screen-orientation" content="portrait" />
-    <meta name="x5-orientation" content="portrait" />
-    <meta name="x5-fullscreen" content="true" />
-    <meta name="full-screen" content="yes" />
-    <title>Augmented Anatomy: Head and Skull Explorer</title>
-    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/donmccurdy/aframe-extras@v7.0.0/dist/aframe-extras.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
-    <link rel="stylesheet" href="index.css" />
-  </head>
-  <body>
-    <!-- Header Box -->
-    <div id="header-box">AR Camera</div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Augmented Anatomy: Head and Skull Explorer</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <!-- App Logo (Outside the container) -->
+  <div id="logo-container">
+    <img id="logo" src="https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/app%20icon.png?v=1737657171608" alt="App Logo" />
+  </div>
 
-    <!-- Control Container for switch and buttons -->
-    <div class="control-container">
-      <button id="manualButton" class="button">i</button>
-      <label class="switch-label" for="modelToggle">Label</label>
-      <label class="switch">
-        <input type="checkbox" id="modelToggle" />
-        <span class="slider"></span>
-      </label>
-      <button id="animationButton" class="button">Animation</button>
+  <!-- App Title (Separate from the menu) -->
+  <h1 id="app-title">Augmented Anatomy:</h1>
+  <h2 id="app-subtitle">Head and Skull Explorer</h2>
+
+  <!-- Main Menu Container with Dark Purple Border -->
+  <div id="main-menu">
+    <!-- Menu Buttons Container -->
+    <div class="menu-buttons">
+      <button class="menu-button" onclick="window.location.href='ar.html'">AR Camera</button>
+      <button class="menu-button" onclick="window.location.href='quiz.html'">Quiz</button>
+      <button class="menu-button" onclick="toggleAttribution()">Attribution</button> <!-- Show/Hide Attribution -->
     </div>
+  </div>
 
-    <!-- Jaw Button -->
-    <button id="jawButton" class="button">Jaw</button>
+<!-- Attribution Content (Initially Hidden) -->
+<div id="attribution-section" class="attribution-content" style="display:none;">
+  <!-- Back Button to Return to Main Menu -->
+  <div class="back-button-container">
+    <button class="menu-button" onclick="goBackToMenu()">Return</button>
+  </div>
 
-    <!-- Quiz Button -->
-    <button
-      id="quizButton"
-      class="button"
-      onclick="window.location.href='quiz.html'"
-    >
-      Quiz
-    </button>
+  <!-- Attribution Content -->
+  <h1>Attribution</h1>
 
-    <a-scene
-      mindar-image="imageTargetSrc: https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/targets.mind?v=1736479101926; 
-    filterMinCF: 0.0005; filterBeta: 0.002;"
-      color-space="sRGB"
-      renderer="colorManagement: true, physicallyCorrectLights"
-      vr-mode-ui="enabled: false"
-      device-orientation-permission-ui="enabled: false"
-    >
-      <a-camera position="0 1.5 3" look-controls="enabled: false"></a-camera>
+  <p>This project uses several third-party libraries, resources, and icons. Below are the acknowledgements:</p>
 
-      <a-entity
-        mindar-image-target="targetIndex: 0"
-        stabilized="true"
-        keepvisibleonlost
-      >
-        <!-- Head Model (normal + animated) -->
-        <a-gltf-model
-          id="headModel"
-          rotation="0 0 0"
-          position="0 0 0"
-          scale="0.1 0.1 0.1"
-          animation-mixer
-          gesture-detector
-          visible="false"
-        ></a-gltf-model>
-        <a-gltf-model
-          id="headAnimated"
-          position="0 0 0"
-          scale="0.1 0.1 0.1"
-          animation-mixer
-          gesture-detector
-          visible="false"
-        ></a-gltf-model>
-      </a-entity>
+  <!-- Contributor Section -->
+  <h2>Contributors</h2>
+  <ul>
+    <li><strong>Prof. Dr. Rahamita Wirza:</strong> Course Coordinator for Augmented Reality SKM3315</li>
+    <li><strong>Dr. Siti Saleha:</strong> Content Expert</li>
+    <li><strong>Dr. Nurul Huda:</strong> Content Expert</li>
+    <li><strong>Dr. Zainal:</strong> Supervisor</li>
+    <li><strong>Mr. Phang:</strong> Lab Demonstrator</li>
+  </ul>
 
-      <!-- Skull Model (normal + animated) -->
-      <a-entity
-        mindar-image-target="targetIndex: 1"
-        stabilized="true"
-        keepvisibleonlost
-      >
-        <a-gltf-model
-          id="skullModel"
-          rotation="0 0 0"
-          position="0 0 0"
-          scale="0.5 0.5 0.5"
-          animation-mixer
-          gesture-detector
-          visible="false"
-        ></a-gltf-model>
-        <a-gltf-model
-          id="skullAnimated"
-          position="0 0 0"
-          scale="0.5 0.5 0.5"
-          animation-mixer
-          gesture-detector
-          visible="false"
-        ></a-gltf-model>
-      </a-entity>
+  <!-- External Resources Section -->
+  <h2>External Resources</h2>
+  <ul>
+    <li><strong>Logo Icons:</strong> Created using Canva. Canva is an online design tool for creating logos, graphics, and various types of digital designs. Since all the logos used were created within Canva, no external attribution is required unless specific assets from Canva that require acknowledgment were used.</li>
+    <li><strong>3D Models:</strong>
+      <ul>
+        <li><strong>Jaw:</strong> The 3D model of the jaw was sourced from the <strong>University of Dundee, School of Dentistry</strong>. Visit the model <a href="https://sketchfab.com/3d-models/mandible-7a3c3b99916e481197e6f18fda107c15" target="_blank">here</a>.</li>
+        <li><strong>Animated Skull:</strong> This 3D model of an animated skull (Articular Disc of the TMJ) was created by the <strong>University of Dundee, School of Dentistry</strong>. Visit the model <a href="https://sketchfab.com/3d-models/articular-disc-tmj-a2c3d9bd82274fa187ee482bbe750d78" target="_blank">here</a>.</li>
+        <li><strong>Head Muscle:</strong> The 3D model was obtained from TurboSquid, created by the user <strong>CIEPL</strong>. Visit the model <a href="https://www.turbosquid.com/3d-models/human-anatomy-muscular-system-head-left-lateral-superficial-view-2215511" target="_blank">here</a>.</li>
+      </ul>
+    </li>
+    <li><strong>Blender:</strong> Blender is a free and open-source 3D creation suite that was used to model, texture, and render 3D anatomy models, as well as for animation creation in this project.</li>
+  </ul>
 
-      <!-- Labeled Head Model -->
-      <a-gltf-model
-        id="headModelLabeled"
-        rotation="0 0 0"
-        position="0 0 0"
-        scale="0.1 0.1 0.1"
-        animation-mixer
-        gesture-detector
-        visible="false"
-      ></a-gltf-model>
+  <!-- Open Source Libraries Section -->
+  <h2>Open Source Libraries</h2>
+  <ul>
+    <li><strong>A-Frame:</strong> <a href="https://aframe.io/" target="_blank">A-Frame Library</a> – A web framework for building virtual reality experiences using HTML and JavaScript.</li>
+    <li><strong>AR Mind:</strong> <a href="https://github.com/AR-Mind" target="_blank">AR Mind Library</a> – An augmented reality (AR) library that integrates seamlessly with web technologies, enabling the use of AR features in the project.</li>
+    <li><strong>Glitch.com:</strong> <a href="https://glitch.com/" target="_blank">Glitch</a> – A platform for building and hosting web applications, used to host and deploy the code for the augmented reality project.</li>
+  </ul>
 
-      <!-- Labeled Skull Model -->
-      <a-gltf-model
-        id="skullModelLabeled"
-        rotation="0 0 0"
-        position="0 0 0"
-        scale="0.5 0.5 0.5"
-        animation-mixer
-        gesture-detector
-        visible="false"
-      ></a-gltf-model>
+  <!-- License Information Section -->
+  <h2>License</h2>
+  <p>No specific license – This project is not using a predefined license. For more information, visit the <a href="https://opensource.org/licenses/MIT" target="_blank">MIT License</a>.</p>
+</div>
 
-      <!-- Jaw Model -->
-      <a-entity
-        id="jawModel"
-        gltf-model="https://cdn.glitch.global/.../jaw_labeledd.glb"
-        animation-mixer
-        gesture-detector
-        visible="false"
-      ></a-entity>
-    </a-scene>
 
-    <script>
-      const animationButton = document.getElementById("animationButton");
-      const modelToggle = document.getElementById("modelToggle");
+  <script>
+// Function to toggle the attribution section visibility
+function toggleAttribution() {
+  const attributionSection = document.getElementById('attribution-section');
+  const attributionButton = document.querySelector('button[onclick="toggleAttribution()"]');
+  
+  if (attributionSection.style.display === 'none') {
+    attributionSection.style.display = 'block';
+    attributionSection.style.pointerEvents = 'auto'; // Enable interactions when visible
+    attributionButton.disabled = true; // Disable the Attribution button when the section is visible
+  } else {
+    attributionSection.style.display = 'none';
+    attributionSection.style.pointerEvents = 'none'; // Disable interactions when hidden
+    attributionButton.disabled = false; // Enable the Attribution button when the section is hidden
+  }
+}
 
-      const headModel = document.getElementById("headModel");
-      const skullModel = document.getElementById("skullModel");
-      const headModelLabeled = document.getElementById("headModelLabeled");
-      const skullModelLabeled = document.getElementById("skullModelLabeled");
-      const headAnimated = document.getElementById("headAnimated");
-      const skullAnimated = document.getElementById("skullAnimated");
-      const skullTarget = document.querySelector(
-        '[mindar-image-target="targetIndex: 1"]'
-      );
-      const jawButton = document.getElementById("jawButton");
-      jawButton.style.display = "none"; // Hide by default
+// Function to go back to the main menu (hides attribution)
+function goBackToMenu() {
+  document.getElementById('attribution-section').style.display = 'none';
+  document.querySelector('button[onclick="toggleAttribution()"]').disabled = false; // Enable the Attribution button again
+}
 
-      // Define 3D model URLs for both head and skull
-      const headNormal =
-        "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head_normal.glb?v=1737072280271";
-      const headLabeled =
-        "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head_labelled.glb?v=1737072277405";
-      const skullNormal =
-        "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/skull_normal.glb?v=1737070740862";
-      const skullLabeled =
-        "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/skull_labeled.glb?v=1737070744426";
-      const headAnim =
-        "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head%20animation.glb?v=1737576469572";
-      const skullAnim =
-        "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/skull_animated.glb?v=1737047600479";
-      const jaw_model =
-        "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/jaw_labeledd.glb?v=1737067541286";
-
-      // Set initial models
-      headModel.setAttribute("gltf-model", headNormal);
-      skullModel.setAttribute("gltf-model", skullNormal);
-      headModelLabeled.setAttribute("gltf-model", headLabeled);
-      skullModelLabeled.setAttribute("gltf-model", skullLabeled);
-      headAnimated.setAttribute("gltf-model", headAnim);
-      skullAnimated.setAttribute("gltf-model", skullAnim);
-
-      // Event listener for model toggle switch to switch between normal and labeled models
-      document
-        .getElementById("modelToggle")
-        .addEventListener("change", function () {
-          // Toggle head model
-          if (headModel.getAttribute("gltf-model") === headNormal) {
-            headModel.setAttribute("gltf-model", headLabeled);
-          } else {
-            headModel.setAttribute("gltf-model", headNormal);
-          }
-
-          // Toggle skull model
-          if (skullModel.getAttribute("gltf-model") === skullNormal) {
-            skullModel.setAttribute("gltf-model", skullLabeled);
-          } else {
-            skullModel.setAttribute("gltf-model", skullNormal);
-          }
-        });
-
-      // Event listeners to set models' visibility once loaded
-      headModel.addEventListener("model-loaded", () => {
-        headModel.setAttribute("visible", "true");
-      });
-
-      skullModel.addEventListener("model-loaded", () => {
-        skullModel.setAttribute("visible", "true");
-      });
-      headModelLabeled.addEventListener("model-loaded", () => {
-        headModelLabeled.setAttribute("visible", "false");
-      });
-
-      skullModelLabeled.addEventListener("model-loaded", () => {
-        skullModelLabeled.setAttribute("visible", "false");
-      });
-
-      jawModel.addEventListener("model-loaded", () => {
-        jawModel.setAttribute("visible", "false"); // Keep it hidden by default
-      });
-
-      // Animation Button Logic
-      let isAnimationMode = false;
-
-      // Disable animation button when toggle is on
-      modelToggle.addEventListener("change", function () {
-        if (modelToggle.checked) {
-          animationButton.disabled = true;
-          animationButton.style.opacity = "0.5"; // Indicate disabled state visually
-        } else {
-          animationButton.disabled = false;
-          animationButton.style.opacity = "1"; // Restore normal state
-        }
-      });
-
-      // Animation Button Logic
-      animationButton.addEventListener("click", () => {
-        if (!modelToggle.checked) {
-          isAnimationMode = !isAnimationMode;
-
-          if (isAnimationMode) {
-            headModel.setAttribute("visible", "false");
-            skullModel.setAttribute("visible", "false");
-            headAnimated.setAttribute("visible", "true");
-            skullAnimated.setAttribute("visible", "true");
-            animationButton.textContent = "Back";
-          } else {
-            headModel.setAttribute("visible", "true");
-            skullModel.setAttribute("visible", "true");
-            headAnimated.setAttribute("visible", "false");
-            skullAnimated.setAttribute("visible", "false");
-            animationButton.textContent = "Animation";
-          }
-        }
-      });
-
-      document.addEventListener("DOMContentLoaded", function () {
-        const skullTarget = document.querySelector(
-          '[mindar-image-target="targetIndex: 1"]'
-        );
-        const jawButton = document.getElementById("jawButton");
-        const skull = document.getElementById("skullModel");
-        const jawModel = document.getElementById("jawModel"); // Get the jaw model element
-
-        jawButton.style.display = "none"; // Hide by default
-
-        // Preload models but set them as invisible
-        jawModel.setAttribute("visible", "false");
-        skull.setAttribute("visible", "false");
-
-        if (skullTarget) {
-          skullTarget.addEventListener("targetFound", () => {
-            jawButton.style.display = "block"; // Show the button when target found
-          });
-
-          skullTarget.addEventListener("targetLost", () => {
-            jawButton.style.display = "none"; // Hide the button when target lost
-          });
-
-          let isJawModelDisplayed = false;
-
-          jawButton.addEventListener("click", () => {
-            if (!isJawModelDisplayed) {
-              // Show the jaw model and switch to jaw view
-              skull.setAttribute("gltf-model", jaw_model); // Load jaw model
-              skull.setAttribute("scale", "0.1 0.1 0.1"); // Adjust scale for jaw
-              jawModel.setAttribute("visible", "true"); // Make jaw visible
-              jawButton.textContent = "Skull"; // Update button text
-              isJawModelDisplayed = true;
-            } else {
-              // Show the normal skull model
-              skull.setAttribute("gltf-model", skullNormal); // Load the normal skull model
-              skull.setAttribute("scale", "0.5 0.5 0.5"); // Reset scale
-              jawModel.setAttribute("visible", "false"); // Hide jaw model
-              jawButton.textContent = "Jaw"; // Update button text back to "Jaw"
-              isJawModelDisplayed = false;
-            }
-          });
-        } else {
-          console.error("Skull target not found!");
-        }
-      });
-
-      // Gesture Detector Component for Rotation & Zoom
-      AFRAME.registerComponent("gesture-detector", {});
-    </script>
-  </body>
+  </script>
+</body>
 </html>
