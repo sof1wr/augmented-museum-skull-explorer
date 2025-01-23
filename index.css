@@ -1,21 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, user-scalable=no, maximum-scale=1, minimum-scale=1"
-    />
-    <meta name="screen-orientation" content="portrait" />
-    <meta name="x5-orientation" content="portrait" />
-    <meta name="x5-fullscreen" content="true" />
-    <meta name="full-screen" content="yes" />
-    <title>Augmented Anatomy: Head and Skull Explorer</title>
-    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/donmccurdy/aframe-extras@v7.0.0/dist/aframe-extras.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
-
-    <style>
       /* Header Box Styles */
       #header-box {
         position: absolute;
@@ -58,7 +40,6 @@
         transition: 0.5s;
         box-shadow: 0 0 20px #eee;
         border-radius: 10px;
-        text-transform: uppercase;
       }
 
       /* Jaw Button */
@@ -67,6 +48,7 @@
         top: 130px;
         left: 50%;
         transform: translateX(-50%);
+        z-index: 2000;
         display: none; /* Initially hidden */
       }
 
@@ -76,15 +58,22 @@
         bottom: 30px;
         left: 50%;
         transform: translateX(-50%);
+        z-index: 2000;
       }
 
-      /* Popup Button */
-      #popupButton {
-        font-size: 20px;
-        background: none;
-        border: none;
+      /* Manual Button */
+      #manualButton {
+        font-family: "Inter", sans-serif;
+        font-weight: 700;
+        padding: 10px 30px;
+        background-color: rgba(0, 0, 0, 0.7);
         color: white;
+        font-size: 16px;
+        border: none;
         cursor: pointer;
+        transition: 0.5s;
+        box-shadow: 0 0 20px #eee;
+        border-radius: 10px;
       }
 
       /* Switch Label */
@@ -143,27 +132,3 @@
       input:checked + .slider:before {
         transform: translateX(25px);
       }
-    </style>
-  </head>
-  <body>
-    <!-- Header Box -->
-    <div id="header-box">AR Camera</div>
-
-    <!-- Control Container for switch and buttons -->
-    <div class="control-container">
-      <label class="switch-label" for="modelToggle">Label</label>
-      <label class="switch">
-        <input type="checkbox" id="modelToggle" />
-        <span class="slider"></span>
-      </label>
-      <button id="animationButton" class="button">Animation</button>
-      <button id="popupButton" class="button">ⓘ</button>
-    </div>
-
-    <!-- Jaw Button -->
-    <button id="jawButton" class="button">Jaw</button>
-
-    <!-- Quiz Button -->
-    <a href="quiz.html"><button id="quizButton" class="button">Quiz</button></a>
-  </body>
-</html>

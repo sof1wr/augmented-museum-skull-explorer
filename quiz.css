@@ -1,0 +1,356 @@
+/* General Body Styling */
+/* Sets default styles for the body element, including background gradient, font, color, and box-sizing. */
+body {
+  margin: 0;
+  font-family: "Montserrat", sans-serif;
+  background: linear-gradient(to bottom, #7c4c84, #562b5f);
+  color: #ffffff;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Container for Main Content */
+.container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  text-align: center;
+  padding: 15px; /* Reduced padding to save space */
+  box-sizing: border-box;
+  max-width: 100%; 
+  overflow-x: hidden;
+  gap: 25px; 
+    animation: fadeIn 1s ease-in-out;
+}
+
+/* Hide sections using this class */
+.container.hidden {
+  display: none;
+}
+
+/* Logo Image Styling */
+.logo img {
+  max-width: 250px; 
+  height: auto;
+  margin-bottom: 20px;
+}
+
+/* General Title Styling (Shared Styles) */
+.title {
+  font-size: 48px !important; 
+  font-weight: bold !important;
+  letter-spacing: 2px !important;
+  color: #edb232; 
+  text-align: center; 
+  text-transform: uppercase;
+  margin: 20px 0; 
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); 
+}
+
+/* Specific Positioning for Quiz Title */
+.quiz-title {
+  position: relative;
+  top: 150px; 
+  left: 0px; 
+  text-align: center;
+}
+
+/* Specific Positioning for Results Title */
+.results-title {
+  text-align: center;
+  margin-top: 20px;
+}
+
+/* Button Styling */
+.button {
+  margin: 10px;
+  padding: 15px 20px;
+  width: 80%;
+  max-width: 300px;
+  background: #e8b1f2;
+  color: #562b5f;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Button Hover Effect */
+.button:hover {
+  transform: scale(1.05);
+    animation: button-glow 1s ease-in-out infinite;
+
+}
+
+/* Small Button Styling */
+.small-button {
+  margin: 5px;
+  padding: 10px 15px;
+  width: 60%;
+  max-width: 200px;
+  background: #f4d7f9;
+  color: #562b5f;
+  border: none;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: static; /* Remove absolute positioning */
+}
+
+/* Small Button Hover Effect */
+.small-button:hover {
+  transform: scale(1.05);
+}
+.small-button:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.small-button:active {
+  transform: none; 
+}
+
+/* Buttons Container */
+.buttons-container {
+  display: flex;
+  flex-direction: column; /* Stack buttons vertically */
+  align-items: center; /* Center horizontally */
+  justify-content: center; /* Center vertically */
+  gap: 10px; /* Add minimal spacing between buttons */
+  height: auto;
+}
+
+
+/* Styling for "Back to AR" button in the result scene */
+#back-to-ar-result,
+#try-again,
+#choose-section {
+  margin: 0; /* Remove default margins */
+  padding: 12px 18px;
+  width: 600%;
+  max-width: 200px;
+  background: #f4d7f9;
+  color: #562b5f;
+  border: none;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Add hover effects (optional, for consistency) */
+#back-to-ar-result:hover,
+#try-again:hover,
+#choose-section:hover {
+  transform: scale(1.05);
+}
+
+/* Styling for the "Back to AR" button on the Choose Section page */
+.back-to-ar-choose-section {
+  position: absolute; 
+  left: 50%;
+  bottom: 100px;
+  transform: translateX(-50%); 
+  outline: none; 
+}
+
+.back-to-ar-choose-section:focus,
+.back-to-ar-choose-section:active {
+  outline: none; 
+  transform: translateX(-50%); 
+}
+
+
+/* Question Header Styling */
+#quiz .question-header {
+  font-size: 36px !important;
+    font-weight: bold;
+  margin-bottom: 1px; /* Minimized bottom margin */
+  font-weight: bold !important;
+  color: #edb232 !important;
+  text-align: center; 
+}
+
+/* Question Text Styling */
+#question-text {
+  font-size: 18px; /* Adjusted font size to save space */
+  margin-bottom: 10px; /* Minimized gap below */
+  font-weight: normal;
+  color: #ffffff; 
+  text-align: center; 
+}
+
+
+/* Result Message Styling */
+.result-message {
+  font-size: 20px; 
+  text-align: center; 
+  margin: 10px auto; /* Reduced top and bottom margins */
+  max-width: 80%; 
+  line-height: 1.4; /* Slightly tightened line height */
+}
+
+.score {
+  font-size: 32px;
+  font-weight: bold;
+  color: #ffffff;
+  background: #edb232;
+  padding: 20px;
+  border-radius: 50%;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 10px 0;
+  animation: score-circle-animation 1s ease-in-out, pulse 1.5s infinite ease-in-out;
+}
+
+/* Grid Layout for Quiz Section */
+.quiz-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* Always 2 columns */
+  gap: 15px; /* Reduced gap between grid items */
+  width: 100%;
+  max-width: 600px;
+  margin: auto;
+  padding: 10px; /* Minimized padding to save space */
+  box-sizing: border-box;  
+}
+
+/* Quiz Item Styling */
+.quiz-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: linear-gradient(145deg, #e8b1f2, #f9e7bf);
+  color: #562b5f;
+  border-radius: 15px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+   margin-bottom: 15px;
+}
+
+/* Quiz Item Hover Effect */
+.quiz-item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Quiz Item Image Styling */
+.quiz-item img {
+  width: 80px !important;
+  height: 80px !important;
+  margin-bottom: 10px;
+}
+
+/* Quiz Item Title Styling */
+.quiz-item h3 {
+  font-size: 18px !important;
+  margin: 0;
+  color: #572c60;
+}
+
+/* Media Query for Smaller Devices */
+@media (max-width: 480px) {
+  .title {
+    font-size: 28px; /* Adjust title size for smaller screens */
+    letter-spacing: 1px;
+  }
+  .question-header {
+    font-size: 18px; /* Reduce question header size */
+  }
+  .score {
+    font-size: 28px; /* Adjust score font size */
+  }
+  .quiz-item img {
+    width: 50px; /* Smaller icon for mobile */
+    height: 50px;
+  }
+  .quiz-item h3 {
+    font-size: 14px; /* Adjust text size of quiz items */
+  }
+}
+
+/* Progress Bar Container (positioned above the question header) */
+#progress-container {
+  width: 90%; /* Leave space on the left and right */
+  height: 12px; /* Slightly shorter to save vertical space */
+  background-color: #e0e0e0; /* Light gray background */
+  border-radius: 50px; /* Full curve for a cylinder shape */
+  margin: 5px auto 10px auto; /* Minimized top and bottom spacing */
+  overflow: hidden; /* Keep the fill inside the container */
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+}
+
+/* Progress Bar Fill */
+#progress-bar {
+  height: 100%;
+  width: 0; /* Start at 0% */
+  background: linear-gradient(to right, #edb232, #ff6f61); 
+  border-radius: 50px; /* Match container for a smooth fill */
+  transition: width 0.3s ease; /* Smooth animation when updating */
+}
+
+@keyframes score-circle-animation {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes button-glow {
+  0% { box-shadow: 0 0 10px rgba(255, 255, 255, 0.2); }
+  50% { box-shadow: 0 0 20px rgba(255, 255, 255, 0.4); }
+  100% { box-shadow: 0 0 10px rgba(255, 255, 255, 0.2); }
+}
+
+@keyframes fill-progress {
+  0% { width: 0; }
+  100% { width: 100%; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+

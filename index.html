@@ -4,159 +4,44 @@
     <meta charset="UTF-8" />
     <meta
       name="viewport"
-      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+      content="width=device-width, initial-scale=1, user-scalable=no, maximum-scale=1, minimum-scale=1"
     />
-    <title>Reproduction System</title>
+    <meta name="screen-orientation" content="portrait" />
+    <meta name="x5-orientation" content="portrait" />
+    <meta name="x5-fullscreen" content="true" />
+    <meta name="full-screen" content="yes" />
+    <title>Augmented Anatomy: Head and Skull Explorer</title>
     <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/donmccurdy/aframe-extras@v7.0.0/dist/aframe-extras.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
-
-    <style>
-      /* Style for container holding the "Play Animation" and "Display Jaw" buttons */
-      .button-container {
-        position: absolute;
-        font-family: "Inter", sans-serif;
-        top: 25px;
-        right: 10px;
-        z-index: 1000;
-      }
-
-      /* General styles for all buttons inside the .button-container (e.g., Play Animation, Display Jaw) */
-      button {
-        padding: 10px 20px;
-        font-size: 16px;
-        font-weight: 700;
-        border: none;
-        border-radius: 5px;
-        background-color: #007bff;
-        color: white;
-        cursor: pointer;
-        margin-bottom: 10px;
-      }
-
-      button:hover {
-        background-color: #0056b3;
-      }
-
-      /* Label Toggle */
-      .switch-container {
-        position: absolute;
-        font-family: "Inter", sans-serif;
-        top: 75px;
-        left: 10px;
-        z-index: 1000;
-        display: flex;
-        align-items: center;
-      }
-
-      .switch-label {
-        margin-right: 10px;
-        color: white;
-        font-size: 16px;
-      }
-
-      .switch {
-        position: relative;
-        display: inline-block;
-        width: 50px;
-        height: 25px;
-      }
-
-      .switch input {
-        display: none;
-      }
-
-      .slider {
-        position: absolute;
-        cursor: pointer;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background-color: red;
-        transition: 0.4s;
-        border-radius: 25px;
-      }
-
-      .slider:before {
-        position: absolute;
-        content: "";
-        height: 19px;
-        width: 19px;
-        left: 3px;
-        bottom: 3px;
-        background-color: white;
-        transition: 0.4s;
-        border-radius: 50%;
-      }
-
-      input:checked + .slider {
-        background-color: green;
-      }
-
-      input:checked + .slider:before {
-        transform: translateX(25px);
-      }
-
-      /* Popup Styles */
-      #animation-content {
-        display: none;
-        position: fixed;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        z-index: 2000;
-        background-color: white;
-        padding: 20px;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-        border-radius: 10px;
-      }
-
-      #animation-content video {
-        display: block;
-        margin: 0 auto;
-        max-width: 100%;
-      }
-
-      #close-popup {
-        display: block;
-        margin: 10px auto;
-        padding: 5px 10px;
-        font-size: 14px;
-        background-color: red;
-        color: white;
-        border: none;
-        border-radius: 5px;
-        cursor: pointer;
-      }
-
-      #close-popup:hover {
-        background-color: darkred;
-      }
-    </style>
+    <link rel="stylesheet" href="index.css" />
   </head>
   <body>
-    <!-- Label Toggle -->
-    <div class="switch-container">
-      <span class="switch-label">Label Toggle</span>
+    <!-- Header Box -->
+    <div id="header-box">AR Camera</div>
+
+    <!-- Control Container for switch and buttons -->
+    <div class="control-container">
+      <button id="manualButton" class="button">i</button>
+      <label class="switch-label" for="modelToggle">Label</label>
       <label class="switch">
-        <input type="checkbox" id="labelToggle" />
+        <input type="checkbox" id="modelToggle" />
         <span class="slider"></span>
       </label>
+      <button id="animationButton" class="button">Animation</button>
     </div>
 
-    <!-- Animation Button -->
-    <div class="button-container">
-      <button id="playAnimation">Play Animation</button>
-      <button id="jawButton" style="display: none">Display Jaw</button>
-    </div>
-    <!-- Popup Content -->
-    <div id="animation-content">
-      <video id="animation-video" width="320" height="240" controls>
-        <source src="animation.mp4" type="video/mp4" />
-        Your browser does not support the video tag.
-      </video>
-      <button id="close-popup">Close</button>
-    </div>
+    <!-- Jaw Button -->
+    <button id="jawButton" class="button">Jaw</button>
+
+    <!-- Quiz Button -->
+    <button
+      id="quizButton"
+      class="button"
+      onclick="window.location.href='quiz.html'"
+    >
+      Quiz
+    </button>
 
     <a-scene
       mindar-image="imageTargetSrc: https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/targets.mind?v=1736479101926; 
@@ -168,117 +53,251 @@
     >
       <a-camera position="0 1.5 3" look-controls="enabled: false"></a-camera>
 
-      <!-- Head Model -->
-      <a-entity mindar-image-target="targetIndex: 0" stabilized="true">
+      <a-entity
+        mindar-image-target="targetIndex: 0"
+        stabilized="true"
+        keepvisibleonlost
+      >
+        <!-- Head Model (normal + animated) -->
         <a-gltf-model
-          id="head"
+          id="headModel"
           rotation="0 0 0"
           position="0 0 0"
           scale="0.1 0.1 0.1"
+          animation-mixer
+          gesture-detector
+          visible="false"
+        ></a-gltf-model>
+        <a-gltf-model
+          id="headAnimated"
+          position="0 0 0"
+          scale="0.1 0.1 0.1"
+          animation-mixer
+          gesture-detector
+          visible="false"
         ></a-gltf-model>
       </a-entity>
 
-      <!-- Skull Model -->
-      <a-entity mindar-image-target="targetIndex: 1" stabilized="true">
+      <!-- Skull Model (normal + animated) -->
+      <a-entity
+        mindar-image-target="targetIndex: 1"
+        stabilized="true"
+        keepvisibleonlost
+      >
         <a-gltf-model
-          id="skull"
+          id="skullModel"
           rotation="0 0 0"
           position="0 0 0"
           scale="0.5 0.5 0.5"
           animation-mixer
+          gesture-detector
+          visible="false"
+        ></a-gltf-model>
+        <a-gltf-model
+          id="skullAnimated"
+          position="0 0 0"
+          scale="0.5 0.5 0.5"
+          animation-mixer
+          gesture-detector
+          visible="false"
         ></a-gltf-model>
       </a-entity>
+
+      <!-- Labeled Head Model -->
+      <a-gltf-model
+        id="headModelLabeled"
+        rotation="0 0 0"
+        position="0 0 0"
+        scale="0.1 0.1 0.1"
+        animation-mixer
+        gesture-detector
+        visible="false"
+      ></a-gltf-model>
+
+      <!-- Labeled Skull Model -->
+      <a-gltf-model
+        id="skullModelLabeled"
+        rotation="0 0 0"
+        position="0 0 0"
+        scale="0.5 0.5 0.5"
+        animation-mixer
+        gesture-detector
+        visible="false"
+      ></a-gltf-model>
+
+      <!-- Jaw Model -->
+      <a-entity
+        id="jawModel"
+        gltf-model="https://cdn.glitch.global/.../jaw_labeledd.glb"
+        animation-mixer
+        gesture-detector
+        visible="false"
+      ></a-entity>
     </a-scene>
 
     <script>
-      const head = document.getElementById("head");
-      const skull = document.getElementById("skull");
-      const labelToggle = document.getElementById("labelToggle");
-      const playAnimation = document.getElementById("playAnimation");
-      const animationContent = document.getElementById("animation-content");
-      const animationVideo = document.getElementById("animation-video");
-      const closePopup = document.getElementById("close-popup");
+      const animationButton = document.getElementById("animationButton");
+      const modelToggle = document.getElementById("modelToggle");
+
+      const headModel = document.getElementById("headModel");
+      const skullModel = document.getElementById("skullModel");
+      const headModelLabeled = document.getElementById("headModelLabeled");
+      const skullModelLabeled = document.getElementById("skullModelLabeled");
+      const headAnimated = document.getElementById("headAnimated");
+      const skullAnimated = document.getElementById("skullAnimated");
       const skullTarget = document.querySelector(
         '[mindar-image-target="targetIndex: 1"]'
-      );
-      const headTarget = document.querySelector(
-        '[mindar-image-target="targetIndex: 0"]'
       );
       const jawButton = document.getElementById("jawButton");
       jawButton.style.display = "none"; // Hide by default
 
-      // Model URLs
-      const head_normal =
+      // Define 3D model URLs for both head and skull
+      const headNormal =
         "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head_normal.glb?v=1737072280271";
-      const head_labeled =
+      const headLabeled =
         "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head_labelled.glb?v=1737072277405";
-      const skull_normal =
+      const skullNormal =
         "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/skull_normal.glb?v=1737070740862";
-      const skull_labeled =
+      const skullLabeled =
         "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/skull_labeled.glb?v=1737070744426";
-      const skull_animated =
-        "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/skull_jaw_animated.glb?v=1737047600479";
+      const headAnim =
+        "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/head%20animation.glb?v=1737576469572";
+      const skullAnim =
+        "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/skull_animated.glb?v=1737047600479";
       const jaw_model =
         "https://cdn.glitch.global/c77a983d-cb5d-4c50-bb6a-0301f24cd1cc/jaw_labeledd.glb?v=1737067541286";
 
-      // Initialize models
-      head.setAttribute("gltf-model", head_normal);
-      skull.setAttribute("gltf-model", skull_normal);
+      // Set initial models
+      headModel.setAttribute("gltf-model", headNormal);
+      skullModel.setAttribute("gltf-model", skullNormal);
+      headModelLabeled.setAttribute("gltf-model", headLabeled);
+      skullModelLabeled.setAttribute("gltf-model", skullLabeled);
+      headAnimated.setAttribute("gltf-model", headAnim);
+      skullAnimated.setAttribute("gltf-model", skullAnim);
 
-      // Label Toggle Behavior
-      labelToggle.addEventListener("change", () => {
-        if (labelToggle.checked) {
-          head.setAttribute("gltf-model", head_labeled);
-          skull.setAttribute("gltf-model", skull_labeled);
+      // Event listener for model toggle switch to switch between normal and labeled models
+      document
+        .getElementById("modelToggle")
+        .addEventListener("change", function () {
+          // Toggle head model
+          if (headModel.getAttribute("gltf-model") === headNormal) {
+            headModel.setAttribute("gltf-model", headLabeled);
+          } else {
+            headModel.setAttribute("gltf-model", headNormal);
+          }
+
+          // Toggle skull model
+          if (skullModel.getAttribute("gltf-model") === skullNormal) {
+            skullModel.setAttribute("gltf-model", skullLabeled);
+          } else {
+            skullModel.setAttribute("gltf-model", skullNormal);
+          }
+        });
+
+      // Event listeners to set models' visibility once loaded
+      headModel.addEventListener("model-loaded", () => {
+        headModel.setAttribute("visible", "true");
+      });
+
+      skullModel.addEventListener("model-loaded", () => {
+        skullModel.setAttribute("visible", "true");
+      });
+      headModelLabeled.addEventListener("model-loaded", () => {
+        headModelLabeled.setAttribute("visible", "false");
+      });
+
+      skullModelLabeled.addEventListener("model-loaded", () => {
+        skullModelLabeled.setAttribute("visible", "false");
+      });
+
+      jawModel.addEventListener("model-loaded", () => {
+        jawModel.setAttribute("visible", "false"); // Keep it hidden by default
+      });
+
+      // Animation Button Logic
+      let isAnimationMode = false;
+
+      // Disable animation button when toggle is on
+      modelToggle.addEventListener("change", function () {
+        if (modelToggle.checked) {
+          animationButton.disabled = true;
+          animationButton.style.opacity = "0.5"; // Indicate disabled state visually
         } else {
-          head.setAttribute("gltf-model", head_normal);
-          skull.setAttribute("gltf-model", skull_normal);
+          animationButton.disabled = false;
+          animationButton.style.opacity = "1"; // Restore normal state
         }
       });
 
-      // Play Animation Button Logic
-      playAnimation.addEventListener("click", () => {
-        // Check if the head model is visible
-        if (headTarget.object3D.visible) {
-          // Open popup video player for head
-          animationContent.style.display = "block";
+      // Animation Button Logic
+      animationButton.addEventListener("click", () => {
+        if (!modelToggle.checked) {
+          isAnimationMode = !isAnimationMode;
+
+          if (isAnimationMode) {
+            headModel.setAttribute("visible", "false");
+            skullModel.setAttribute("visible", "false");
+            headAnimated.setAttribute("visible", "true");
+            skullAnimated.setAttribute("visible", "true");
+            animationButton.textContent = "Back";
+          } else {
+            headModel.setAttribute("visible", "true");
+            skullModel.setAttribute("visible", "true");
+            headAnimated.setAttribute("visible", "false");
+            skullAnimated.setAttribute("visible", "false");
+            animationButton.textContent = "Animation";
+          }
         }
-        // Check if the skull model is visible and labels are off
-        else if (skullTarget.object3D.visible && !labelToggle.checked) {
-          // Switch to animated model for skull
-          skull.setAttribute("gltf-model", skull_animated);
+      });
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const skullTarget = document.querySelector(
+          '[mindar-image-target="targetIndex: 1"]'
+        );
+        const jawButton = document.getElementById("jawButton");
+        const skull = document.getElementById("skullModel");
+        const jawModel = document.getElementById("jawModel"); // Get the jaw model element
+
+        jawButton.style.display = "none"; // Hide by default
+
+        // Preload models but set them as invisible
+        jawModel.setAttribute("visible", "false");
+        skull.setAttribute("visible", "false");
+
+        if (skullTarget) {
+          skullTarget.addEventListener("targetFound", () => {
+            jawButton.style.display = "block"; // Show the button when target found
+          });
+
+          skullTarget.addEventListener("targetLost", () => {
+            jawButton.style.display = "none"; // Hide the button when target lost
+          });
+
+          let isJawModelDisplayed = false;
+
+          jawButton.addEventListener("click", () => {
+            if (!isJawModelDisplayed) {
+              // Show the jaw model and switch to jaw view
+              skull.setAttribute("gltf-model", jaw_model); // Load jaw model
+              skull.setAttribute("scale", "0.1 0.1 0.1"); // Adjust scale for jaw
+              jawModel.setAttribute("visible", "true"); // Make jaw visible
+              jawButton.textContent = "Skull"; // Update button text
+              isJawModelDisplayed = true;
+            } else {
+              // Show the normal skull model
+              skull.setAttribute("gltf-model", skullNormal); // Load the normal skull model
+              skull.setAttribute("scale", "0.5 0.5 0.5"); // Reset scale
+              jawModel.setAttribute("visible", "false"); // Hide jaw model
+              jawButton.textContent = "Jaw"; // Update button text back to "Jaw"
+              isJawModelDisplayed = false;
+            }
+          });
         } else {
-          alert("Turn off labels to view the animation on the skull!");
+          console.error("Skull target not found!");
         }
       });
 
-      // Close Popup
-      closePopup.addEventListener("click", () => {
-        animationContent.style.display = "none";
-        animationVideo.pause();
-      });
-
-      // Ensure that the Play Animation button is always visible
-      playAnimation.style.display = "block"; // Force it to always be visible
-
-      // Hide the jaw button by default
-      jawButton.style.display = "none";
-
-      // Add event listener for when the skull's image target is found
-      skullTarget.addEventListener("targetFound", () => {
-        jawButton.style.display = "block"; // Show the button
-      });
-
-      // Add event listener for when the skull's image target is lost
-      skullTarget.addEventListener("targetLost", () => {
-        jawButton.style.display = "none"; // Hide the button
-      });
-
-      // Event listener for the jaw button click
-      jawButton.addEventListener("click", () => {
-        skull.setAttribute("gltf-model", jaw_model); // Load the jaw model
-        skull.setAttribute("scale", "0.1 0.1 0.1"); // Adjust the scale if needed
-      });
+      // Gesture Detector Component for Rotation & Zoom
+      AFRAME.registerComponent("gesture-detector", {});
     </script>
   </body>
 </html>
